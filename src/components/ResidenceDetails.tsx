@@ -7,11 +7,7 @@ import {
   Dog,
   Cat,
   ClipboardCheck,
-  Banknote,
-  CalendarDays,
-  FileText,
-  Ruler,
-  Sparkles,
+  ChevronDown,
   Boxes,
   BedDouble,
   Armchair,
@@ -24,7 +20,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import AiRenderBadge from '@/components/AiRenderBadge';
-import { PRICE_FROM, PRICE_TO, UNITS } from '@/data/propertyFacts';
+import { BOOKING_FEE, PRICE_FROM, PRICE_TO } from '@/data/propertyFacts';
 import { TR } from '@/lib/translations';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -48,9 +44,8 @@ const ESSENTIAL_ICONS = [
 // Residences section (ResidencesSection.tsx, scroll-animated) and the
 // standalone /residence page (ResidencePage.tsx, page-load animated). One
 // content source so the numbers and copy can't drift between the two.
-// data-decision-summary / data-decision-item / data-pet-fee are asserted by
-// tools/test-landing-critical.mjs against the homepage render — keep them.
-const ResidenceDetails: React.FC = () => {
+// Price, lease terms and pet fee stay visible without repeating them in a summary card.
+const ResidenceDetails: React.FC<{ showInteriorImage?: boolean }> = ({ showInteriorImage = true }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const sqmRef    = useRef<HTMLSpanElement>(null);
   const unitsRef  = useRef<HTMLSpanElement>(null);
@@ -95,20 +90,6 @@ const ResidenceDetails: React.FC = () => {
         },
       });
 
-      const features = rootRef.current.querySelectorAll('.ess-item');
-      gsap.from(features, {
-        y: 15,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.05,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: features[0] as Element,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-      });
-
       if (sqmRef.current) {
         const el = sqmRef.current;
         const obj = { val: 21 };
@@ -149,147 +130,6 @@ const ResidenceDetails: React.FC = () => {
   return (
     <div ref={rootRef}>
       <div className="container-main">
-        {/* Decision summary: surface the facts people need before starting a
-            LINE conversation. Unknown values stay explicitly on LINE rather
-            than being guessed or presented as real-time availability. */}
-        <div
-          className="mb-10 md:mb-16 lg:mb-20 rounded-2xl card-surface backdrop-blur-sm p-6 md:p-10"
-          data-decision-summary
-          aria-labelledby="decision-summary-title"
-        >
-          <div className="max-w-3xl mb-7 md:mb-10">
-            <h3 id="decision-summary-title" className="font-serif text-3xl md:text-[40px] sec-text mb-3">
-              {r.decisionTitle[lang]}
-            </h3>
-            <p className="font-sans text-base font-light leading-relaxed sec-text-70">
-              {r.decisionIntro[lang]}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
-            {[
-              {
-                icon: <Banknote size={19} strokeWidth={1.5} aria-hidden="true" />,
-                label: r.decisionPriceLabel[lang],
-                value: `${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')}${lang === 'th' ? ' บาท/เดือน' : ' THB/month'}`,
-                detail: r.decisionPriceDetail[lang],
-              },
-              {
-                icon: <Ruler size={19} strokeWidth={1.5} aria-hidden="true" />,
-                label: r.decisionSizeLabel[lang],
-                value: lang === 'th' ? `${UNITS[0].sqm} ตร.ม.` : `${UNITS[0].sqm} sqm`,
-                detail: r.decisionSizeDetail[lang],
-              },
-              {
-                icon: <FileText size={19} strokeWidth={1.5} aria-hidden="true" />,
-                label: r.decisionLeaseLabel[lang],
-                value: r.contractValue[lang],
-                detail: r.decisionLeaseDetail[lang],
-              },
-              {
-                icon: <CalendarDays size={19} strokeWidth={1.5} aria-hidden="true" />,
-                label: r.decisionMoveinLabel[lang],
-                value: r.availableValue[lang],
-                detail: r.decisionMoveinDetail[lang],
-              },
-              {
-                icon: <Sparkles size={19} strokeWidth={1.5} aria-hidden="true" />,
-                label: r.decisionIncludedLabel[lang],
-                value: lang === 'th' ? 'รวมบริการหลัก' : 'Core services included',
-                detail: r.decisionIncludedDetail[lang],
-              },
-            ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-sage-green/20 bg-pure-white/40 p-4 md:p-5" data-decision-item>
-                <div className="flex items-center gap-2 text-sage-green mb-3">
-                  {item.icon}
-                  <span className="font-sans text-[11px] uppercase tracking-[0.14em] sec-text-60">{item.label}</span>
-                </div>
-                <p className="font-serif text-xl md:text-2xl sec-text leading-tight mb-2">{item.value}</p>
-                <p className="font-sans text-sm font-light leading-relaxed sec-text-70">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-6 md:mt-8 font-sans text-sm italic text-sage-green leading-relaxed max-w-3xl">
-            {r.decisionCostNote[lang]}
-          </p>
-        </div>
-
-        {/* Three Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 md:mb-16 lg:mb-20">
-          {/* Suitable For */}
-          <div className="res-card card-surface backdrop-blur-sm rounded-xl p-8 md:p-12">
-            <h3 className="font-serif text-2xl md:text-[32px] sec-text mb-6">
-              {r.suitableForTitle[lang]}
-            </h3>
-            <ul className="space-y-3">
-              {suitableFor.map((item) => (
-                <li key={item} className="flex items-center gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sage-green flex-shrink-0" />
-                  <span className="font-sans text-base font-light sec-text">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Space & Layout */}
-          <div className="res-card card-surface backdrop-blur-sm rounded-xl p-8 md:p-12">
-            <h3 className="font-serif text-2xl md:text-[32px] sec-text mb-4">
-              {r.spaceTitle[lang]}
-            </h3>
-            <div className="flex items-baseline gap-2 mb-2">
-              <span ref={sqmRef} className="font-serif text-6xl md:text-7xl lg:text-[80px] sec-text leading-none">
-                25.2
-              </span>
-              <span className="font-sans text-base sec-text-60">{r.sqm[lang]}</span>
-            </div>
-            <div className="w-full h-px my-4" style={{ background: 'var(--sec-border)' }} />
-            <p className="font-sans text-base font-light sec-text mb-1">{r.bedroom[lang]}</p>
-            <p className="font-sans text-base font-light sec-text mb-5">{r.kitchen[lang]}</p>
-            <div className="flex items-center gap-2">
-              <span className="inline-block bg-subtle-taupe/20 sec-text text-[11px] font-sans px-2.5 py-1 rounded-full">
-                <span ref={unitsRef}>20</span> {r.unitsTotal[lang]}
-              </span>
-              <span className="inline-block bg-subtle-taupe/20 sec-text text-[11px] font-sans px-2.5 py-1 rounded-full">
-                <span ref={floorsRef}>4</span> {r.floors[lang]}
-              </span>
-            </div>
-          </div>
-
-          {/* Terms */}
-          <div className="res-card card-surface backdrop-blur-sm rounded-xl p-8 md:p-12">
-            <h3 className="font-serif text-2xl md:text-[32px] sec-text mb-8">
-              {r.termsTitle[lang]}
-            </h3>
-            <ul className="flex flex-col gap-5">
-              <li className="flex flex-col gap-1">
-                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.contractLabel[lang]}</span>
-                <span className="font-sans text-base font-light sec-text">{r.contractValue[lang]}</span>
-              </li>
-              <li className="flex flex-col gap-1">
-                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.moveinLabel[lang]}</span>
-                <span className="font-sans text-base font-light sec-text">{r.moveinValue[lang]}</span>
-              </li>
-              <li className="flex flex-col gap-1">
-                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.availableLabel[lang]}</span>
-                <span className="font-sans text-base font-light sec-text">{r.availableValue[lang]}</span>
-              </li>
-              <li className="flex flex-col gap-1">
-                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.utilitiesLabel[lang]}</span>
-                <span className="font-sans text-base font-light sec-text">{r.utilitiesValue[lang]}</span>
-              </li>
-              <li className="flex flex-col gap-1">
-                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.parkingLabel[lang]}</span>
-                <span className="font-sans text-base font-light sec-text">{r.parkingValue[lang]}</span>
-              </li>
-            </ul>
-            <div className="w-full h-px mt-8 mb-5" style={{ background: 'var(--sec-border)' }} />
-            <p className="font-sans text-sm italic text-sage-green leading-relaxed">
-              {r.allinclusive[lang]}
-            </p>
-          </div>
-        </div>
-
         {/* Pricing — by floor, every unit pet-friendly */}
         <div className="mb-10 md:mb-16 lg:mb-20">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
@@ -302,7 +142,7 @@ const ResidenceDetails: React.FC = () => {
             <PawPrint size={18} className="text-sage-green flex-shrink-0" />
             <p className="font-sans text-sm font-light leading-snug">
               <span className="font-medium text-sage-green">{r.petsEverywhere[lang]}</span>
-              <span className="sec-text-70"> — {r.petsEverywhereSub[lang]}</span>
+              <span className="hidden md:inline sec-text-70"> — {r.petsEverywhereSub[lang]}</span>
               <span className="sec-text-70" data-pet-fee> · {r.petFeeNote[lang]}</span>
             </p>
           </div>
@@ -331,11 +171,88 @@ const ResidenceDetails: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl sec-border border card-surface backdrop-blur-sm p-7 md:p-10">
+          <div className="pt-2 md:pt-4">
             <p className="font-sans text-[16px] font-light leading-relaxed sec-text-80 max-w-[640px]">
               {r.privateBody[lang]}
             </p>
           </div>
+        </div>
+
+        {/* Three Info Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-6 mb-10 md:mb-16 lg:mb-20">
+          {/* Space & Layout */}
+          <div className="res-card card-surface backdrop-blur-sm rounded-xl p-6 md:p-12">
+            <h3 className="font-serif text-2xl md:text-[32px] sec-text mb-4">
+              {r.spaceTitle[lang]}
+            </h3>
+            <div className="flex items-baseline gap-2 mb-2">
+              <span ref={sqmRef} className="font-serif text-6xl md:text-7xl lg:text-[80px] sec-text leading-none">
+                25.2
+              </span>
+              <span className="font-sans text-base sec-text-60">{r.sqm[lang]}</span>
+            </div>
+            <div className="w-full h-px my-4" style={{ background: 'var(--sec-border)' }} />
+            <p className="font-sans text-base font-light sec-text mb-1">{r.bedroom[lang]}</p>
+            <p className="font-sans text-base font-light sec-text mb-5">{r.kitchen[lang]}</p>
+            <div className="flex items-center gap-2">
+              <span className="inline-block bg-subtle-taupe/20 sec-text text-[11px] font-sans px-2.5 py-1 rounded-full">
+                <span ref={unitsRef}>20</span> {r.unitsTotal[lang]}
+              </span>
+              <span className="inline-block bg-subtle-taupe/20 sec-text text-[11px] font-sans px-2.5 py-1 rounded-full">
+                <span ref={floorsRef}>4</span> {r.floors[lang]}
+              </span>
+            </div>
+          </div>
+
+          {/* Terms */}
+          <div className="res-card card-surface backdrop-blur-sm rounded-xl p-6 md:p-12">
+            <h3 className="font-serif text-2xl md:text-[32px] sec-text mb-8">
+              {r.termsTitle[lang]}
+            </h3>
+            <ul className="flex flex-col gap-5">
+              <li className="flex flex-col gap-1">
+                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.contractLabel[lang]}</span>
+                <span className="font-sans text-base font-light sec-text">{r.contractValue[lang]}</span>
+              </li>
+              <li className="flex flex-col gap-1">
+                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.moveinLabel[lang]}</span>
+                <span className="font-sans text-base font-light sec-text">{r.moveinValue[lang]}</span>
+                <span className="font-sans text-sm sec-text-70">{lang === 'th' ? `เงินจอง ${BOOKING_FEE} บาท หักจากค่าเช่าเดือนแรก` : `${BOOKING_FEE} THB booking fee credited to the first month’s rent`}</span>
+              </li>
+              <li className="flex flex-col gap-1">
+                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.availableLabel[lang]}</span>
+                <span className="font-sans text-base font-light sec-text">{r.availableValue[lang]}</span>
+              </li>
+              <li className="flex flex-col gap-1">
+                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.utilitiesLabel[lang]}</span>
+                <span className="font-sans text-base font-light sec-text">{r.utilitiesValue[lang]}</span>
+              </li>
+              <li className="flex flex-col gap-1">
+                <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.parkingLabel[lang]}</span>
+                <span className="font-sans text-base font-light sec-text">{r.parkingValue[lang]}</span>
+              </li>
+            </ul>
+            <div className="w-full h-px mt-8 mb-5" style={{ background: 'var(--sec-border)' }} />
+            <p className="font-sans text-sm italic text-sage-green leading-relaxed">
+              {r.allinclusive[lang]}
+            </p>
+          </div>
+          {/* Suitable For */}
+          <details className="res-card card-surface backdrop-blur-sm rounded-xl p-6 md:p-12 group" onToggle={() => ScrollTrigger.refresh()}>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-serif text-2xl md:text-[32px] sec-text [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">
+              {r.suitableForTitle[lang]}
+              <ChevronDown size={20} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="mt-6 flex flex-wrap gap-2 md:block md:space-y-3">
+              {suitableFor.map((item) => (
+                <li key={item} className="flex items-center gap-3 rounded-full border sec-border px-3 py-1.5 md:rounded-none md:border-0 md:p-0">
+                  <span className="hidden md:block w-1.5 h-1.5 rounded-full bg-sage-green flex-shrink-0" />
+                  <span className="font-sans text-base font-light sec-text">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+
         </div>
 
         {/* Pets we welcome — the size test in one glance, then what it feels
@@ -345,24 +262,29 @@ const ResidenceDetails: React.FC = () => {
           aria-labelledby="pets-welcome-heading"
           className="pets-welcome res-card card-surface backdrop-blur-sm rounded-xl mb-10 md:mb-16 lg:mb-20 overflow-hidden"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div className="p-8 md:p-12 lg:pr-10 flex flex-col justify-between gap-8 lg:border-r sec-border">
+          <div>
+            <div className="p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
               <div>
                 <p className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em] mb-4">{pw.label[lang]}</p>
                 <h3 id="pets-welcome-heading" className="font-serif text-2xl md:text-[32px] sec-text leading-[1.2]">
                   {pw.title[lang]}
                 </h3>
+                <p className="mt-3 font-sans text-base font-light leading-relaxed sec-text-80">{pw.species[lang]}</p>
               </div>
-              <p className="flex items-end gap-3" data-pet-weight>
-                <span className="font-serif text-[88px] md:text-[112px] leading-[0.8] text-sage-green tabular-nums">{pw.weightNum[lang]}</span>
+              <p className="flex shrink-0 items-end gap-3 md:max-w-xs" data-pet-weight>
+                <span className="font-serif text-[64px] md:text-[88px] leading-[0.8] text-sage-green tabular-nums">{pw.weightNum[lang]}</span>
                 <span className="pb-1 font-sans text-sm font-light sec-text-70 leading-snug">
                   <span className="block font-serif text-2xl sec-text">{pw.weightUnit[lang]}</span>
                   {pw.weightCaption[lang]}
                 </span>
               </p>
             </div>
-            <div className="p-8 md:p-12 lg:pl-10 lg:py-12 border-t lg:border-t-0 sec-border">
-              <p className="font-sans text-base font-light leading-relaxed sec-text-80 mb-8">{pw.lead[lang]}</p>
+            <details className="group px-6 py-4 md:px-10 md:py-5 border-t sec-border" onToggle={() => ScrollTrigger.refresh()}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-sans text-base sec-text [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">
+                {pw.detailsLabel[lang]}
+                <ChevronDown size={20} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="mt-6 font-sans text-base font-light leading-relaxed sec-text-80 mb-8">{pw.lead[lang]}</p>
               <ul className="flex flex-col gap-6">
                 {petGroups.map((g, i) => {
                   const Icon = PET_GROUP_ICONS[i] ?? PawPrint;
@@ -371,13 +293,13 @@ const ResidenceDetails: React.FC = () => {
                       <Icon size={22} strokeWidth={1.5} className="text-sage-green flex-shrink-0 mt-[3px]" />
                       <div>
                         <p className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.16em] mb-1">{g.title}</p>
-                        <p className="font-sans text-[15px] font-light leading-relaxed sec-text">{g.body}</p>
+                        <p className="font-sans text-base font-light leading-relaxed sec-text">{g.body}</p>
                       </div>
                     </li>
                   );
                 })}
               </ul>
-            </div>
+            </details>
           </div>
         </section>
 
@@ -386,7 +308,7 @@ const ResidenceDetails: React.FC = () => {
             from the top of this section to the Journal thumbnails).
             room-view-out shows the desk / pantry / built-ins the specs above
             describe. object-contain on card-surface per the never-crop rule. */}
-        <div className="relative mb-10 md:mb-16 h-64 md:h-96 overflow-hidden rounded-2xl card-surface">
+        {showInteriorImage && <div className="relative mb-10 md:mb-16 h-64 md:h-96 overflow-hidden rounded-2xl card-surface">
           <img
             src="/assets/room-view-out.jpg"
             alt={lang === 'th' ? 'มุมมองภายในห้อง — โต๊ะทำงานยาว ตู้เก็บของอเนกประสงค์ และเฟอร์นิเจอร์บิลต์อิน' : 'Room interior — long desk, multi-purpose storage cabinet and built-in furniture'}
@@ -394,14 +316,17 @@ const ResidenceDetails: React.FC = () => {
             className="h-full w-full object-contain"
           />
           <AiRenderBadge className="absolute bottom-2.5 right-2.5" />
-        </div>
+        </div>}
 
         {/* In-Room Essentials */}
-        <div className="essentials-card card-surface backdrop-blur-sm rounded-xl p-8 md:p-12 lg:p-16">
-          <h3 className="font-serif text-3xl md:text-[40px] sec-text text-center mb-2">
-            {r.essentialsTitle[lang]}
-          </h3>
-          <p className="font-sans text-base italic sec-text-70 text-center mb-10 md:mb-12">
+        <details className="essentials-card group card-surface backdrop-blur-sm rounded-xl p-6 md:p-10" onToggle={() => ScrollTrigger.refresh()}>
+          <summary className="min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">
+            <h3 className="flex min-h-11 items-center justify-between gap-4 font-serif text-2xl md:text-[32px] sec-text">
+              {r.essentialsTitle[lang]}
+              <ChevronDown size={20} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" />
+            </h3>
+          </summary>
+          <p className="mt-6 font-sans text-base italic sec-text-70 mb-6 md:mb-8">
             {r.essentialsSub[lang]}
           </p>
           {/* 2-col from the smallest screens (audit: 9 single-file rows made
@@ -418,7 +343,7 @@ const ResidenceDetails: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </details>
       </div>
     </div>
   );
