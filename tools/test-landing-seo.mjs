@@ -52,7 +52,8 @@ for (const route of ['/', '/residence', '/places', '/journal', '/links', '/priva
     for (const type of ['WebSite', 'Organization', 'ApartmentComplex', 'FAQPage']) {
       assert(types.includes(type), `homepage must include ${type}`);
     }
-    assert(html.includes('2026-12-01'), 'homepage schema must use December 2026 availability');
+    assert(html.includes('Coming Soon 2027'), 'homepage must use the confirmed year-level opening status');
+    assert(!html.includes('2026-12-01') && !html.includes('2027-03-01'), 'homepage must not publish placeholder booking or move-in dates');
     assert(html.includes('500 บาท/ตัว/เดือน'), 'homepage FAQ schema must include the confirmed 500 THB pet fee');
     assert(html.includes('อพาร์ทเม้นท์สายไหม'), 'homepage must retain the Saimai apartment search phrase');
     assert(html.includes('อพาร์ทเมนท์เลี้ยงสัตว์ได้'), 'homepage must retain the pet-friendly apartment search phrase');
