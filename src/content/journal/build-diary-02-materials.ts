@@ -82,15 +82,15 @@ const article: Article = {
         [
           { th: 'ล็อกและน้ำอุ่น', en: 'Locks and hot water' },
           {
-            th: 'ประตูล็อกดิจิทัลแบบหลายจุด และเครื่องทำน้ำอุ่นที่มีระบบกันลวก',
-            en: 'A multi-point digital door lock, and a water heater with scald protection.',
+            th: 'มีแผนติดตั้งดิจิทัลล็อกก่อนเปิดให้เข้าอยู่ และเลือกเครื่องทำน้ำอุ่นที่มีระบบกันลวก',
+            en: 'A digital door lock is planned before opening, alongside a water heater with scald protection.',
           },
         ],
         [
           { th: 'ทางเข้าตึก', en: 'Entrance' },
           {
-            th: 'ประตูกระจกนิรภัยสองบาน กรอบอะลูมิเนียม กว้างรวม 160 ซม. บานที่เปิดกว้าง 110 ซม. เผื่อวันขนย้าย · ช่องแสงเหนือประตูส่งแสงถึงโถงบันได · ล็อกดิจิทัลเปิดด้วยใบหน้า ลายนิ้วมือ รหัส หรือคีย์การ์ด',
-            en: 'Tempered glass in a two-leaf aluminium frame, 160 cm across; the operable leaf opens to 110 cm for moving day. A transom window lets daylight reach the stairwell, and the digital lock reads a face, a fingerprint, a PIN or a key card.',
+            th: 'ประตูกระจกนิรภัยสองบาน กรอบอะลูมิเนียม กว้างรวม 160 ซม. บานที่เปิดกว้าง 110 ซม. เผื่อวันขนย้าย · ช่องแสงเหนือประตูส่งแสงถึงโถงบันได · มีแผนติดตั้งดิจิทัลล็อกก่อนเปิดให้เข้าอยู่ รุ่นและวิธีเปิดใช้งานจะแจ้งเมื่อยืนยันแล้ว',
+            en: 'Tempered glass in a two-leaf aluminium frame, 160 cm across; the operable leaf opens to 110 cm for moving day. A transom window lets daylight reach the stairwell. A digital door lock is planned before opening; the model and access methods will be shared once confirmed.',
           },
         ],
         [
