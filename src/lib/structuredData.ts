@@ -1,4 +1,4 @@
-import { FAQ_ITEMS, MOVE_IN_LABEL, PARKING_CAPACITY_APPROX, PETS_POLICY, PRICE_FROM, PRICE_TO, PROPERTY } from '@/data/propertyFacts';
+import { FAQ_ITEMS, MOVE_IN_LABEL, PETS_POLICY, PRICE_FROM, PRICE_TO, PROPERTY } from '@/data/propertyFacts';
 
 const siteUrl = PROPERTY.url;
 
@@ -25,7 +25,7 @@ const organizationSchema = {
   name: PROPERTY.name,
   alternateName: ['เนเจอร์ เฮเว่น', PROPERTY.legalName],
   description:
-    `Nature Haven อพาร์ทเมนท์สายไหม บนถนนเฉลิมพงษ์ เลี้ยงสัตว์ได้ทั้งตึกในกรุงเทพฯ. 25.2 sqm one-bedroom homes with a multi-purpose storage cabinet (microwave station, next to the fridge) and a private balcony (with dish sink) — pets welcome throughout the entire building; Wi-Fi, housekeeping, and A/C maintenance included (electricity and water metered separately). ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month by floor, enquiries via LINE. Move-in expected from ${MOVE_IN_LABEL.en}.`,
+    `Nature Haven อพาร์ทเมนท์สายไหม บนถนนเฉลิมพงษ์ เลี้ยงสัตว์ได้ทั้งตึกในกรุงเทพฯ. 25.2 sqm one-bedroom homes with a multi-purpose storage cabinet (microwave station, next to the fridge) and a private balcony (with dish sink) — pets welcome throughout the entire building; Common Wi-Fi with device and usage limits, housekeeping and A/C maintenance included; private internet costs extra and utilities are metered separately. ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month by floor, enquiries via LINE. ${MOVE_IN_LABEL.en}.`,
   url: siteUrl,
   image: `${siteUrl}/og-image-v2.jpg`,
   priceRange: '฿฿',
@@ -55,7 +55,7 @@ export const apartmentComplexSchema = {
   '@id': `${siteUrl}/#apartmentcomplex`,
   name: PROPERTY.name,
   description:
-    'Nature Haven is a newly built 20-unit อพาร์ทเมนท์เลี้ยงสัตว์ได้ on Chaloem Phong Road, Sai Mai, Bangkok. 25.2 sqm homes with 1 bedroom, 1 bathroom, a multi-purpose storage cabinet with a microwave station, and a private balcony — quiet low-density community. Rent includes Wi-Fi, cleaning and A/C maintenance; electricity and water are metered separately. Move-in expected from ' + MOVE_IN_LABEL.en + '.',
+    'Nature Haven is a newly built 20-unit อพาร์ทเมนท์เลี้ยงสัตว์ได้ on Chaloem Phong Road, Sai Mai, Bangkok. 25.2 sqm homes with 1 bedroom, 1 bathroom, a multi-purpose storage cabinet with a microwave station, and a private balcony — quiet low-density community. Rent includes common Wi-Fi with device and usage limits, cleaning and A/C maintenance; private internet costs extra and utilities are metered separately. ' + MOVE_IN_LABEL.en + '.',
   url: siteUrl,
   image: `${siteUrl}/og-image-v2.jpg`,
   address: postalAddress,
@@ -73,14 +73,13 @@ export const apartmentComplexSchema = {
     { '@type': 'LocationFeatureSpecification', name: 'Pet friendly (every floor)', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Quiet, low-density community', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Private balcony', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Free Wi-Fi', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Digital door lock', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Free common Wi-Fi (device and usage limits)', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 CCTV', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Smart resident app', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Housekeeping included', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'A/C maintenance included', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Common garden area', value: true },
-    { '@type': 'LocationFeatureSpecification', name: `Resident parking (enough spaces for all ${PARKING_CAPACITY_APPROX} units)`, value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Free parking for one car per room, subject to capacity', value: true },
   ],
   accommodationFloorPlan: {
     '@type': 'FloorPlan',
@@ -93,12 +92,11 @@ export const apartmentComplexSchema = {
   makesOffer: {
     '@type': 'AggregateOffer',
     name: 'Pet-Friendly Residence — Opening Rate',
-    description: `Every unit is pet-friendly. ${PRICE_FROM.toLocaleString('en-US')} THB/month on floors 3–4, ${PRICE_TO.toLocaleString('en-US')} THB/month on floors 1–2. Wi-Fi, cleaning and A/C maintenance included; electricity and water metered separately.`,
+    description: `Every unit is pet-friendly. ${PRICE_FROM.toLocaleString('en-US')} THB/month on floors 3–4, ${PRICE_TO.toLocaleString('en-US')} THB/month on floors 1–2. Common Wi-Fi with device and usage limits, cleaning and A/C maintenance included; private internet costs extra and utilities are metered separately.`,
     priceCurrency: 'THB',
     lowPrice: String(PRICE_FROM),
     highPrice: String(PRICE_TO),
     offerCount: PROPERTY.totalUnits,
-    availabilityStarts: PROPERTY.availableFrom,
     eligibleDuration: { '@type': 'QuantitativeValue', value: 12, unitCode: 'MON' },
   },
 };
