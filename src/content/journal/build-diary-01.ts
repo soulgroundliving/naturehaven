@@ -54,8 +54,8 @@ const article: Article = {
         [
           { th: 'รวมอยู่ในค่าเช่า', en: 'Included in rent' },
           {
-            th: 'Wi-Fi บริการทำความสะอาดห้อง และดูแลแอร์ ส่วนค่าน้ำค่าไฟแยกตามมิเตอร์ที่ใช้จริง',
-            en: 'Wi-Fi, in-unit cleaning and A/C maintenance. Electricity and water are metered separately, by actual use.',
+            th: 'Wi-Fi ส่วนกลางแบบจำกัด บริการทำความสะอาดห้อง และดูแลแอร์ อินเทอร์เน็ตส่วนตัวมีค่าใช้จ่าย ส่วนน้ำไฟแยกตามมิเตอร์',
+            en: 'Limited common Wi-Fi, in-unit cleaning and A/C maintenance. Private internet costs extra; utilities are metered separately.',
           },
         ],
         [
@@ -68,8 +68,8 @@ const article: Article = {
         [
           { th: 'สัญญาและวันเข้าอยู่', en: 'Lease and move-in' },
           {
-            th: 'สัญญา 12 เดือน ค่าใช้จ่ายวันเข้าอยู่คือค่าจอง เงินประกันความเสียหาย 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน คาดว่าเปิดเข้าอยู่ช่วงมีนาคม 2570',
-            en: 'A twelve-month lease. Move-in costs are a booking fee, a two-month security deposit and one month of advance rent. Move-in is expected to open around March 2027.',
+            th: 'สัญญา 12 เดือน ค่าใช้จ่ายวันเข้าอยู่คือค่าจอง เงินประกันความเสียหาย 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน Coming Soon 2027',
+            en: 'A twelve-month lease. Move-in costs are a booking fee, a two-month security deposit and one month of advance rent. Coming Soon 2027.',
           },
         ],
       ],
