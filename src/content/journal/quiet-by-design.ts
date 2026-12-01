@@ -78,8 +78,8 @@ const article: Article = {
     {
       type: 'p',
       text: {
-        th: 'และยังมีความเงียบอีกชั้นหนึ่ง ไม่ได้อยู่ในผนัง แต่อยู่ในบิล ค่าเช่ารวม Wi-Fi บริการทำความสะอาด และดูแลแอร์ไว้แล้ว ส่วนค่าน้ำค่าไฟคิดตามมิเตอร์จริง',
-        en: 'There is a last, quieter register too — not in the walls, but in the bill. Rent already includes Wi-Fi, cleaning, and air-conditioning service. Electricity and water are simply metered by actual usage.',
+        th: 'และยังมีความเงียบอีกชั้นหนึ่ง ไม่ได้อยู่ในผนัง แต่อยู่ในบิล ค่าเช่ารวม Wi-Fi ส่วนกลางแบบจำกัด บริการทำความสะอาด และดูแลแอร์ ส่วนอินเทอร์เน็ตส่วนตัวมีค่าใช้จ่าย ส่วนค่าน้ำค่าไฟคิดตามมิเตอร์จริง',
+        en: 'There is a last, quieter register too — not in the walls, but in the bill. Rent includes limited common Wi-Fi, cleaning and air-conditioning service; private internet costs extra. Electricity and water are simply metered by actual usage.',
       },
     },
     {
@@ -96,8 +96,8 @@ const article: Article = {
     {
       type: 'p',
       text: {
-        th: 'Nature Haven คาดว่าเปิดให้เข้าอยู่ช่วงมีนาคม 2027 ถ้าสิ่งแรกที่อยากได้ยินตอนกลับบ้านคือความเงียบ ตึกนี้สร้างมาเพื่อสิ่งนั้น',
-        en: 'Nature Haven is expected to open around March 2027. If the first thing you wish to hear on returning home is nothing at all, this is the building made for that wish.',
+        th: 'Nature Haven · Coming Soon 2027 ถ้าสิ่งแรกที่อยากได้ยินตอนกลับบ้านคือความเงียบ ตึกนี้สร้างมาเพื่อสิ่งนั้น',
+        en: 'Nature Haven — Coming Soon 2027. If the first thing you wish to hear on returning home is nothing at all, this is the building made for that wish.',
       },
     },
   ],
