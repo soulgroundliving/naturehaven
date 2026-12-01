@@ -45,32 +45,15 @@ export const PROPERTY = {
   // Terms of service is still the operating company's shared doc — out of
   // scope for the privacy-policy split above (owner asked about privacy only).
   termsUrl: 'https://the-green-haven.vercel.app/terms',
-  // Booking opens December 2026 (availableFrom) and move-in is around March 2027 (moveInFrom) — owner 2026-10-11:
-  // the structure is finished in November 2026, then December–February is the parking area, furniture, utilities,
-  // floors and common areas. (2026-10-08 → 10-11 both were December: she could not confirm anything earlier.)
-  // MONTH-LEVEL ONLY: the day is not confirmed, so '-01' below is a placeholder that only feeds
-  // AggregateOffer.availabilityStarts in structuredData.ts (tools/test-landing-seo.mjs asserts it
-  // stays '2026-12-01', so change that test too if this ever moves) and the month labels. Always
-  // word it "expected" in copy. History: 2026-09-11/12 split Oct booking / 24 Nov move-in;
-  // the 24 Nov day is retired (the Google Business listing still says it — owner edits that).
-  availableFrom: '2026-12-01',
-  moveInFrom: '2027-03-01',
+  // Owner update 2026-11-30: bookings open; the opening month/day is not confirmed.
+  openingYear: 2027,
+  bookingOpen: true,
   totalUnits: 20,
   hasElevator: false,
 } as const;
 
-// Computed display labels for the two dates above — every "November 2026" /
-// "October 2026" shown anywhere on the site should come from these, not be
-// retyped, after a prior bug where the two milestones got mixed up in copy
-// (see the 2026-09-11 owner clarification comment above).
-const TH_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
-const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-function monthYearLabel(iso: string): { en: string; th: string } {
-  const [y, m] = iso.split('-').map(Number);
-  return { en: `${EN_MONTHS[m - 1]} ${y}`, th: `${TH_MONTHS[m - 1]} ${y + 543}` };
-}
-export const MOVE_IN_LABEL = monthYearLabel(PROPERTY.moveInFrom);
-export const AVAILABLE_FROM_LABEL = monthYearLabel(PROPERTY.availableFrom);
+// Year-level public opening status; do not turn it into a made-up date for SEO.
+export const MOVE_IN_LABEL = { en: `Coming Soon ${PROPERTY.openingYear}`, th: `Coming Soon ${PROPERTY.openingYear}` } as const;
 
 // Every unit is pet-friendly. Opening price has two tiers by floor: upper
 // floors (3–4) are the entry rate at 6,900 THB/mo; lower floors (1–2) are
@@ -83,29 +66,16 @@ export const PRICE_TO = 7200;
 // separately through its authorized, audited path before treating it as billing SoT.
 export const PET_FEE_MONTHLY = 500;
 
-// Owner-confirmed 2026-09-11. Rent covers Wi-Fi, cleaning and A/C maintenance;
-// electricity and water are metered and billed separately.
-// Common-area fee: the site said "none" until 2026-11-04, when the owner had it removed
-// everywhere — the-green-haven product-facts §8 lists ค่าส่วนกลาง/ค่าขยะ as still undecided
-// and marketing-hub lists a 40 THB/month garbage fee. Say nothing about it until DECISIONS.md does.
-// Owner decision 2026-09-19: the public site does NOT show per-unit utility rates
-// (say only "metered by actual usage" — the rates are answered on LINE), and does
-// NOT say the Wi-Fi is "fiber" (no real service is installed yet, so it can't be claimed).
-
-// Owner-confirmed 2026-09-27 — supersedes the 2026-09-11 figure of ~16.
-// Parking now covers every unit (20 rooms, 20+ spaces): the site should state
-// parking is sufficient for every unit rather than quoting the old shortfall.
-export const PARKING_CAPACITY_APPROX = 20;
+// Common Wi-Fi is free with device/usage limits; private room internet is paid.
+// Utilities remain metered; unit rates need legal/cost verification before publication.
+// Free parking: one car per room, subject to capacity. Do not promise 20 guaranteed bays.
 
 // Owner-confirmed 2026-09-12 (previously proposed but unconfirmed as of
 // 2026-09-11 — now approved for publication). A reserved space on top of the
 // free first-come-first-served spaces above.
 export const RESERVED_PARKING_FEE_MONTHLY = 300;
 
-// Owner-confirmed 2026-09-12. Paid via PromptPay at time of booking; credited
-// toward the move-in total (deposit + advance rent) if the booking proceeds
-// to a signed contract. Refunded if properly cancelled; forfeited on a
-// no-show with no notice.
+// Booking payment is credited to the first month's rent; admin approval is required.
 export const BOOKING_FEE = 500;
 
 export const PETS_POLICY = {
@@ -137,8 +107,7 @@ export const UNITS = [
 ] as const;
 
 export const AMENITIES = [
-  'Free Wi-Fi',
-  'Digital door lock (unit & building)',
+  'Common Wi-Fi (device and usage limits; private internet costs extra)',
   '24/7 CCTV',
   'Smart app — bookings, payments, maintenance, pet records',
   'Cleaning service',
@@ -158,8 +127,8 @@ export const FAQ_ITEMS = [
     id: 'inclusive',
     q_th: 'ค่าเช่ารวมอะไรบ้าง?',
     q_en: "What's included in the rent?",
-    a_th: 'ค่าเช่ารวม Wi-Fi ทำความสะอาดในห้อง (ห้องมีสัตว์เลี้ยงทุก 3 เดือน ห้องทั่วไปทุก 6 เดือน) และล้างแอร์ (ห้องมีสัตว์เลี้ยงทุก 6 เดือน ห้องทั่วไปปีละครั้ง) ส่วนค่าน้ำค่าไฟแยกจากค่าเช่า คิดตามมิเตอร์ที่ใช้จริง',
-    a_en: 'Rent includes Wi-Fi, in-unit cleaning (every 3 months for units with a pet, every 6 months without) and A/C servicing (every 6 months for units with a pet, yearly without). Electricity and water are metered and billed separately by actual usage.',
+    a_th: 'ค่าเช่ารวม Wi-Fi ส่วนกลางแบบจำกัดอุปกรณ์และการใช้งาน ทำความสะอาดในห้อง (ห้องมีสัตว์เลี้ยงทุก 3 เดือน ห้องทั่วไปทุก 6 เดือน) และล้างแอร์ (ห้องมีสัตว์เลี้ยงทุก 6 เดือน ห้องทั่วไปปีละครั้ง) อินเทอร์เน็ตส่วนตัวในห้องหรือหลายอุปกรณ์มีค่าใช้จ่ายตามแพ็กเกจ ส่วนค่าน้ำค่าไฟคิดตามมิเตอร์ที่ใช้จริง',
+    a_en: 'Rent includes common-area Wi-Fi with device and usage limits, in-unit cleaning (every 3 months for units with a pet, every 6 months without) and A/C servicing (every 6 months for units with a pet, yearly without). Private in-room or multi-device internet is paid by package. Electricity and water are metered and billed separately by actual usage.',
   },
   {
     id: 'size',
@@ -213,22 +182,22 @@ export const FAQ_ITEMS = [
     id: 'deposit',
     q_th: 'วันเข้าอยู่ต้องเตรียมเงินเท่าไหร่?',
     q_en: 'What deposit is required to move in?',
-    a_th: `มี 3 ส่วน: ค่าจองคิว ${BOOKING_FEE} บาท · เงินประกันความเสียหาย 2 เดือน · ค่าเช่าล่วงหน้า 1 เดือน ค่าจองคิวชำระผ่าน PromptPay ตอนกดจอง และหักเป็นส่วนหนึ่งของยอดเมื่อทำสัญญา · คืนค่าจองคิวเต็มจำนวน: เมื่อเราไม่มีห้องในชั้นที่เลือก, การพิจารณาไม่ผ่าน, หรือเราเลื่อนวันเข้าอยู่แล้วคุณไม่อยากรอ (แจ้งขอคืนได้) · ไม่คืนค่าจองคิว: เมื่อยกเลิกเอง หรือไม่มาตามนัดโดยไม่แจ้งล่วงหน้า · เงินประกันเท่ากับค่าเช่าห้องนั้น 2 เดือน คืนเต็มจำนวนเมื่อจบสัญญา หากไม่มีความเสียหายและไม่มียอดค้าง`,
-    a_en: `Three parts: a ${BOOKING_FEE} THB booking fee · a two-month security deposit · one month of advance rent. The booking fee is paid via PromptPay when you book and is credited toward the total once you sign. It is fully refunded if we can't offer a room on your chosen floor or your application isn't approved, and refunded in full on request if we push back the move-in date and you'd rather not wait. It is not refunded if you cancel on your own or don't show up without telling us. The deposit equals twice your unit's rent and is fully refundable at lease end if there's no damage or unpaid balance.`,
+    a_th: `มี 3 ส่วน: ค่าจองคิว ${BOOKING_FEE} บาท · เงินประกันความเสียหาย 2 เดือน · ค่าเช่าล่วงหน้า 1 เดือน ค่าจองคิวชำระผ่าน PromptPay ตอนกดจอง และหักจากค่าเช่าเดือนแรกเมื่อทำสัญญา · คืนค่าจองคิวเต็มจำนวน: เมื่อเราไม่มีห้องในชั้นที่เลือก, การพิจารณาไม่ผ่าน, หรือเราเลื่อนวันเข้าอยู่แล้วคุณไม่อยากรอ (แจ้งขอคืนได้) · ไม่คืนค่าจองคิว: เมื่อยกเลิกเอง หรือไม่มาตามนัดโดยไม่แจ้งล่วงหน้า · เงินประกันเท่ากับค่าเช่าห้องนั้น 2 เดือน คืนเต็มจำนวนเมื่อจบสัญญา หากไม่มีความเสียหายและไม่มียอดค้าง`,
+    a_en: `Three parts: a ${BOOKING_FEE} THB booking fee · a two-month security deposit · one month of advance rent. The booking fee is paid via PromptPay when you book and is credited toward the first month’s rent once you sign. It is fully refunded if we can't offer a room on your chosen floor or your application isn't approved, and refunded in full on request if we push back the move-in date and you'd rather not wait. It is not refunded if you cancel on your own or don't show up without telling us. The deposit equals twice your unit's rent and is fully refundable at lease end if there's no damage or unpaid balance.`,
   },
   {
     id: 'parking',
     q_th: 'มีที่จอดรถไหม?',
     q_en: 'Is parking available?',
-    a_th: `มีที่จอดรถเพียงพอสำหรับผู้พักอาศัยทุกห้อง — พื้นที่จอดฟรีรอบอาคารครอบคลุมทั้ง ${PROPERTY.totalUnits} ห้อง หากต้องการที่จอดแบบจองประจำ มีค่าบริการเพิ่มเดือนละ ${RESERVED_PARKING_FEE_MONTHLY} บาท`,
-    a_en: `Yes — free parking is available for every resident, with enough spaces around the building to cover all ${PROPERTY.totalUnits} units. A reserved space is available for an additional ${RESERVED_PARKING_FEE_MONTHLY} THB/month.`,
+    a_th: `จอดรถฟรี 1 คันต่อห้อง ตามความจุและการจัดสรรพื้นที่ มีบริการจองที่ประจำเพิ่มเติม สอบถามพื้นที่ว่างและค่าบริการทาง LINE`,
+    a_en: `Free parking for one car per room, subject to capacity and allocation. Reserved parking is an optional extra; ask on LINE about availability and current fees.`,
   },
   {
     id: 'open',
     q_th: 'เปิดให้เข้าอยู่เมื่อไหร่?',
     q_en: 'When can I move in?',
-    a_th: `คาดว่าเปิดจองช่วง${AVAILABLE_FROM_LABEL.th} และพร้อมเข้าอยู่ช่วง${MOVE_IN_LABEL.th} · ตอนนี้ตึกยังอยู่ระหว่างก่อสร้างและยังไม่มีห้องตัวอย่าง จะนัดชมห้องจริงเมื่อตึกเสร็จ`,
-    a_en: `Reservations are expected to open from ${AVAILABLE_FROM_LABEL.en} and move-in from ${MOVE_IN_LABEL.en}. The building is still under construction and there is no sample room yet — viewings of the real rooms start once it is finished.`,
+    a_th: `${MOVE_IN_LABEL.th} · เปิดรับคำขอจองแล้ว เจ้าหน้าที่จะตรวจสอบและติดต่อกลับ วันเข้าอยู่และวันนัดชมห้องจริงจะแจ้งเมื่อยืนยันได้`,
+    a_en: `${MOVE_IN_LABEL.en}. Booking requests are open for staff review. Confirmed move-in and viewing dates will be shared when available.`,
   },
   {
     id: 'contact',
