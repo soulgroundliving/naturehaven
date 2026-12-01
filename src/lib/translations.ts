@@ -4,10 +4,8 @@ import {
   PRICE_FROM,
   PRICE_TO,
   PET_FEE_MONTHLY,
-  PARKING_CAPACITY_APPROX,
   BOOKING_FEE,
   MOVE_IN_LABEL,
-  AVAILABLE_FROM_LABEL,
 } from '@/data/propertyFacts';
 
 type T = { en: string; th: string };
@@ -40,8 +38,8 @@ export const TR = {
       th: 'รวมทุกช่องทางของ Nature Haven — LINE, บันทึกจากเฮเวน, เว็บไซต์ และแผนที่ — ไว้ในลิงก์เดียว',
     },
     heroHeading: {
-      en: `Reservations expected from ${AVAILABLE_FROM_LABEL.en} · move-in around ${MOVE_IN_LABEL.en}`,
-      th: `คาดว่าเปิดจอง${AVAILABLE_FROM_LABEL.th} · เข้าอยู่ช่วง${MOVE_IN_LABEL.th}`,
+      en: `${MOVE_IN_LABEL.en} · Booking requests open`,
+      th: `${MOVE_IN_LABEL.th} · เปิดรับคำขอจองแล้ว`,
     },
     // First screen (2026-11-04): say what this is, what it costs and why it is different before
     // asking a question. Every fact is an existing constant or existing site copy.
@@ -143,8 +141,8 @@ export const TR = {
       th: 'เรื่องของการอยู่อย่างสงบ\nเขียนระหว่างที่เราสร้าง',
     },
     indexIntro: {
-      en: `Stories from the making of Nature Haven — quiet living, life with pets, the neighbourhood, and honest build diaries on the road to move-in, expected ${MOVE_IN_LABEL.en}.`,
-      th: `เรื่องเล่าระหว่างที่เราสร้าง Nature Haven — การอยู่อย่างสงบ ชีวิตกับสัตว์เลี้ยง ย่านสายไหม และบันทึกการสร้างตามจริง ไปจนถึงวันเข้าอยู่ ซึ่งคาดไว้ช่วง${MOVE_IN_LABEL.th}`,
+      en: `Stories from the making of Nature Haven — quiet living, life with pets, the neighbourhood, and honest build diaries as we prepare to open. ${MOVE_IN_LABEL.en}.`,
+      th: `เรื่องเล่าระหว่างที่เราสร้าง Nature Haven — การอยู่อย่างสงบ ชีวิตกับสัตว์เลี้ยง ย่านสายไหม และบันทึกการสร้างตามจริง ระหว่างเตรียมเปิดโครงการ · ${MOVE_IN_LABEL.th}`,
     },
     readAll: { en: 'Read all stories', th: 'อ่านบทความทั้งหมด' },
     filterAll: { en: 'All', th: 'ทั้งหมด' },
@@ -160,8 +158,8 @@ export const TR = {
     related: { en: 'More from the Journal', th: 'อ่านต่อในบันทึกจากเฮเวน' },
     ctaTitle: { en: 'Questions about the room?', th: 'มีคำถามเกี่ยวกับห้องไหม?' },
     ctaBody: {
-      en: `Message us on LINE — move-in expected from ${MOVE_IN_LABEL.en}.`,
-      th: `ถามเราได้ทาง LINE — คาดว่าเข้าอยู่ได้ตั้งแต่${MOVE_IN_LABEL.th}`,
+      en: `${MOVE_IN_LABEL.en} · Ask us on LINE.`,
+      th: `${MOVE_IN_LABEL.th} · ถามเราได้ทาง LINE`,
     },
     ctaButton: { en: 'Message us on LINE', th: 'คุยกับเราทาง LINE' },
     share: {
@@ -226,10 +224,10 @@ export const TR = {
       en: [`Pet-friendly apartments · Sai Mai, Bangkok`, `25.2 sqm · ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month`],
       th: [`อพาร์ทเม้นท์เลี้ยงสัตว์ได้ทั้งตึก · สายไหม`, `25.2 ตร.ม. · ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} บาท/เดือน`],
     },
-    // "Expected": the move-in month is a forecast, not a promise.
+    // Only the opening year is confirmed; do not promise a month or day.
     moveIn: {
-      en: `Move-in expected ${MOVE_IN_LABEL.en}`,
-      th: `คาดว่าเข้าอยู่ได้ ${MOVE_IN_LABEL.th}`,
+      en: `${MOVE_IN_LABEL.en}`,
+      th: `${MOVE_IN_LABEL.th}`,
     },
     scroll: { en: 'Scroll to explore', th: 'เลื่อนเพื่อสำรวจ' },
   },
@@ -249,8 +247,8 @@ export const TR = {
       th: 'ที่พักสร้างใหม่\nเป็นส่วนตัว\nในแบบมินิมอล',
     },
     aboutBody: {
-      en: `Designed for calm, crafted for privacy, and quietly connected to Sai Mai Road. Expected from ${MOVE_IN_LABEL.en}.`,
-      th: `ตั้งอยู่ในสายไหม ออกแบบเพื่อความสงบและความเป็นส่วนตัว คาดว่าพร้อมเข้าอยู่${MOVE_IN_LABEL.th}`,
+      en: `Designed for calm, crafted for privacy, and quietly connected to Sai Mai Road. ${MOVE_IN_LABEL.en}.`,
+      th: `ตั้งอยู่ในสายไหม ออกแบบเพื่อความสงบและความเป็นส่วนตัว ${MOVE_IN_LABEL.th}`,
     },
     aboutButton: { en: 'View Residences', th: 'ดูห้องพัก' },
   },
@@ -286,34 +284,6 @@ export const TR = {
       en: 'Spaces designed for real living — comfortable, intentional, and meant to last.',
       th: 'ห้องที่อยู่ได้ทุกวันอย่างสบาย — และอยู่ได้อีกนาน',
     },
-    decisionTitle: { en: 'The essentials, before you ask.', th: 'ข้อมูลสำคัญ ก่อนตัดสินใจ' },
-    decisionIntro: {
-      en: 'A clear starting point for your first conversation. Current availability and exact move-in figures are confirmed privately on LINE.',
-      th: 'เริ่มคุยจากตรงนี้ได้ ส่วนห้องว่างและยอดเงินวันเข้าอยู่ เราแจ้งให้ทราบทาง LINE',
-    },
-    decisionPriceLabel: { en: 'Rent, by floor', th: 'ค่าเช่าตามชั้น' },
-    decisionPriceDetail: {
-      en: `Floors 3–4: ${PRICE_FROM.toLocaleString('en-US')} · Floors 1–2: ${PRICE_TO.toLocaleString('en-US')}.`,
-      th: `ชั้น 3-4: ${PRICE_FROM.toLocaleString('en-US')} · ชั้น 1-2: ${PRICE_TO.toLocaleString('en-US')} บาท`,
-    },
-    decisionSizeLabel: { en: 'Room size', th: 'ขนาดห้อง' },
-    decisionSizeDetail: { en: 'One bedroom, one bathroom, multi-purpose storage cabinet and private balcony.', th: '1 ห้องนอน 1 ห้องน้ำ ตู้เก็บของอเนกประสงค์ และระเบียงส่วนตัว' },
-    decisionLeaseLabel: { en: 'Lease', th: 'สัญญาเช่า' },
-    decisionLeaseDetail: { en: 'Annual contract; move-in costs are below.', th: 'สัญญารายปี ค่าใช้จ่ายวันเข้าอยู่ดูด้านล่าง' },
-    decisionMoveinLabel: { en: 'Move-in', th: 'พร้อมเข้าอยู่' },
-    decisionMoveinDetail: {
-      en: `Expected from ${MOVE_IN_LABEL.en}.`,
-      th: `คาดว่า${MOVE_IN_LABEL.th}`,
-    },
-    decisionIncludedLabel: { en: 'Monthly rate', th: 'ค่าเช่ารายเดือน' },
-    decisionIncludedDetail: {
-      en: 'Wi-Fi, cleaning & A/C included. Electricity and water are metered separately, by actual usage.',
-      th: 'รวม Wi-Fi ทำความสะอาด ล้างแอร์ · ค่าน้ำค่าไฟแยกตามมิเตอร์ที่ใช้จริง',
-    },
-    decisionCostNote: {
-      en: `Move-in costs: a ${BOOKING_FEE} THB booking fee (credited toward the total once you sign), a two-month security deposit, and one month of advance rent.`,
-      th: `ค่าใช้จ่ายวันเข้าอยู่: ค่าจอง ${BOOKING_FEE} บาท (หักเป็นส่วนหนึ่งของยอดเมื่อทำสัญญา) เงินประกันความเสียหาย 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน`,
-    },
     suitableForTitle: { en: 'Suitable For', th: 'เหมาะสำหรับ' },
     suitableFor: {
       en: [
@@ -346,8 +316,8 @@ export const TR = {
     contractValue: { en: 'Annual (12 months)', th: 'รายปี (12 เดือน)' },
     moveinLabel: { en: 'Move-in', th: 'ชำระวันเข้าอยู่' },
     moveinValue: {
-      en: `${BOOKING_FEE} THB booking fee + 2 mo. deposit + 1 mo. advance`,
-      th: `ค่าจอง ${BOOKING_FEE} บาท + เงินประกัน 2 เดือน + ค่าเช่าล่วงหน้า 1 เดือน`,
+      en: `2 months’ security deposit + 1 month’s advance rent`,
+      th: `เงินประกัน 2 เดือน + ค่าเช่าล่วงหน้า 1 เดือน`,
     },
     availableLabel: { en: 'Available from', th: 'พร้อมเข้าอยู่' },
     availableValue: { en: MOVE_IN_LABEL.en, th: MOVE_IN_LABEL.th },
@@ -358,12 +328,12 @@ export const TR = {
     },
     parkingLabel: { en: 'Parking', th: 'ที่จอดรถ' },
     parkingValue: {
-      en: `Enough spaces for all ${PARKING_CAPACITY_APPROX} units`,
-      th: `เพียงพอสำหรับทุกห้อง (${PARKING_CAPACITY_APPROX} ห้อง)`,
+      en: `One car per room free, subject to capacity`,
+      th: `ฟรี 1 คัน/ห้อง ตามความจุพื้นที่`,
     },
     allinclusive: {
-      en: 'Wi-Fi, cleaning & A/C service are included in the rent. Electricity and water are metered separately.',
-      th: 'ค่าเช่ารวม Wi-Fi ทำความสะอาด และล้างแอร์ไว้แล้ว ส่วนค่าน้ำค่าไฟคิดตามหน่วยจริงแยกต่างหาก',
+      en: 'Common Wi-Fi is free with device and usage limits; private internet costs extra. Cleaning and A/C service are included; utilities are metered separately.',
+      th: 'Wi-Fi ส่วนกลางฟรีแบบจำกัด · เน็ตส่วนตัวมีค่าใช้จ่าย · รวมทำความสะอาดและล้างแอร์ · น้ำไฟตามมิเตอร์',
     },
     pricingLabel: { en: 'Pricing', th: 'ราคา' },
     pricingNote: { en: 'By floor · opening rate', th: 'ตามชั้น · ราคาเปิดตัว' },
@@ -372,8 +342,8 @@ export const TR = {
     floorTierUpperNote: { en: 'More stairs, no elevator — the entry rate.', th: 'เดินขึ้นมากกว่า ไม่มีลิฟต์ — ราคาเริ่มต้น' },
     floorTierLowerNote: { en: 'Closer to the entrance.', th: 'ใกล้ทางเข้ามากกว่า' },
     privateBody: {
-      en: 'Rates above are by floor, all-in before utilities.',
-      th: 'ราคาข้างต้นแยกตามชั้น ยังไม่รวมค่าน้ำค่าไฟ',
+      en: 'Rent varies by floor. Utilities, pet fees and optional services are additional.',
+      th: 'ค่าเช่าตามชั้น ไม่รวมค่าน้ำค่าไฟ ค่าสัตว์เลี้ยง และบริการเสริม',
     },
     openingRate: { en: 'Opening Rate', th: 'ราคาเปิดตัว' },
     petsEverywhere: { en: 'Pet-friendly — the whole building', th: 'อพาร์ทเมนท์เลี้ยงสัตว์ได้ทั้งตึก' },
@@ -385,12 +355,14 @@ export const TR = {
     petsWelcome: {
       label: { en: 'Pets we welcome', th: 'รับสัตว์อะไรบ้าง' },
       title: {
-        en: 'Dogs, cats, rabbits and hamsters — small to medium, at home in 25 sqm.',
-        th: 'สุนัข แมว กระต่าย และหนูแฮมสเตอร์ ตัวเล็กถึงกลาง ที่อยู่สบายในห้อง 25 ตร.ม.',
+        en: 'A home for you and your pet.',
+        th: 'บ้านของคุณ และเพื่อนตัวเล็ก',
       },
+      species: { en: 'Dogs, cats, rabbits and hamsters', th: 'สุนัข แมว กระต่าย และหนูแฮมสเตอร์' },
+      detailsLabel: { en: 'Pet requirements & move-in guide', th: 'เงื่อนไขและการเตรียมตัวก่อนเข้าอยู่' },
       weightNum: { en: '15', th: '15' },
       weightUnit: { en: 'kg', th: 'กก.' },
-      weightCaption: { en: 'full-grown, by breed standard', th: 'ตัวเต็มวัย ตามมาตรฐานสายพันธุ์' },
+      weightCaption: { en: 'maximum adult dog weight, by breed standard', th: 'น้ำหนักสุนัขตัวเต็มวัยสูงสุด ตามมาตรฐานสายพันธุ์' },
       lead: {
         en: 'We accept dogs, cats, rabbits and hamsters — other species not at this time. We keep no list of approved breeds: a full-grown dog weighs up to 15 kg by its breed standard, checked on the day you register. We measure the adult because a 4 kg puppy today can be 30 kg next year — and one pet per home, as the Bangkok pet ordinance sets.',
         th: 'เรารับสุนัข แมว กระต่าย และหนูแฮมสเตอร์ (ชนิดอื่นยังไม่รับ) ไม่มีรายชื่อสายพันธุ์ สุนัขมีเกณฑ์เดียว คือน้ำหนักตัวเต็มวัยตามมาตรฐานสายพันธุ์ไม่เกิน 15 กก. พิจารณา ณ วันลงทะเบียน ที่วัดตัวเต็มวัยเพราะลูกสุนัข 4 กก. วันนี้ อาจเป็น 30 กก. ในปีหน้า และเลี้ยงได้ 1 ตัวต่อห้องตามข้อบัญญัติ กทม.',
@@ -492,20 +464,20 @@ export const TR = {
       th: 'ทุกอย่างจะพร้อม\nก่อนวันที่คุณมาถึง',
     },
     subtext: {
-      en: 'Every item below is included in your monthly rate.',
-      th: 'รายการด้านล่างรวมอยู่ในค่าเช่ารายเดือน',
+      en: 'Services for everyday living; laundry, drying and water refills are paid separately.',
+      th: 'บริการสำหรับทุกวัน · ซักผ้า อบผ้า และเติมน้ำดื่มมีค่าใช้จ่ายตามการใช้',
     },
     scrollHint: { en: 'Scroll', th: 'เลื่อน' },
     items: {
       en: [
-        { label: 'Parking', desc: `Enough spaces around the building for all ${PARKING_CAPACITY_APPROX} units.` },
+        { label: 'Parking', desc: `One car per room free, subject to capacity. Reserved spaces are an optional extra.` },
         { label: 'Pocket Garden', desc: 'A communal garden to slow down in. Green, quiet, yours.' },
         { label: 'Laundry & Dryer', desc: 'Washers and dryers on site, with a drinking-water refill station.' },
         { label: 'Cleaning Service', desc: 'In-unit cleaning — every 3 months for units with a pet, every 6 months without.' },
         { label: 'A/C Maintenance', desc: 'Serviced on a regular schedule — every 6 months for units with a pet, yearly without.' },
       ],
       th: [
-        { label: 'ที่จอดรถ', desc: `พื้นที่จอดรอบอาคารเพียงพอสำหรับทุกห้อง (${PARKING_CAPACITY_APPROX} ห้อง)` },
+        { label: 'ที่จอดรถ', desc: `พื้นที่จอดรอบอาคารฟรี 1 คัน/ห้อง ตามความจุพื้นที่` },
         { label: 'สวนหย่อม', desc: 'สวนส่วนกลางไว้นั่งพัก เขียวและเงียบ' },
         { label: 'ซักผ้าและอบผ้า', desc: 'เครื่องซักและเครื่องอบในอาคาร พร้อมจุดเติมน้ำดื่ม' },
         { label: 'บริการทำความสะอาด', desc: 'ทำความสะอาดในห้อง — ห้องมีสัตว์เลี้ยงทุก 3 เดือน · ห้องทั่วไปทุก 6 เดือน' },
@@ -537,19 +509,19 @@ export const TR = {
       th: 'จัดการง่าย\nผ่านแอป\nเดียว',
     },
     leftBody: {
-      en: 'Bookings, payments, maintenance, even the air around you — gathered in one quiet app, with an assistant on LINE who remembers, reminds, and knows the neighbourhood.',
-      th: 'จอง จ่าย แจ้งซ่อม ไปจนถึงดูคุณภาพอากาศ — รวมไว้ในแอปเดียว พร้อมผู้ช่วยใน LINE ที่ช่วยจำ ช่วยเตือน และรู้จักย่านนี้ดี',
+      en: 'Bills, maintenance requests and service appointments — with Green on LINE to help with the everyday.',
+      th: 'ดูบิล แจ้งซ่อม และนัดหมายบริการ พร้อม Green ใน LINE ที่ช่วยดูแลเรื่องบ้าน',
     },
     features: {
       en: [
-        { label: 'Digital door lock', sub: 'Unit & building' },
+        { label: 'Planned door lock', sub: 'Installation planned before opening' },
         { label: 'CCTV security', sub: '24/7 monitoring' },
-        { label: 'Wi-Fi', sub: 'Included in rent' },
+        { label: 'Common Wi-Fi', sub: 'Free with device and usage limits' },
       ],
       th: [
-        { label: 'ดิจิทัลล็อก', sub: 'ห้องและอาคาร' },
+        { label: 'แผนติดตั้งดิจิทัลล็อก', sub: 'ก่อนเปิดให้เข้าอยู่' },
         { label: 'กล้องวงจรปิด', sub: 'ตรวจจับตลอด 24 ชม.' },
-        { label: 'Wi-Fi', sub: 'รวมในค่าเช่า' },
+        { label: 'Wi-Fi ส่วนกลาง', sub: 'ฟรีแบบจำกัดอุปกรณ์และการใช้งาน' },
       ],
     },
     appLabel: { en: 'In the app', th: 'ในแอป' },
@@ -560,16 +532,16 @@ export const TR = {
       tiles: {
         en: [
           { title: 'Booking', sub: 'Common spaces' },
-          { title: 'Payments', sub: 'Auto · LINE Pay' },
-          { title: 'My Door', sub: 'Open · Lock' },
+          { title: 'Payments', sub: 'PromptPay' },
+          { title: 'Room Care', sub: 'Service appointments' },
           { title: 'Maintenance', sub: 'Request anytime' },
           { title: 'Pet', sub: 'Vaccinations' },
           { title: 'Air Quality', sub: 'PM2.5 · 18' },
         ],
         th: [
           { title: 'จองพื้นที่', sub: 'พื้นที่ส่วนกลาง' },
-          { title: 'ชำระเงิน', sub: 'Auto · LINE Pay' },
-          { title: 'ประตูห้อง', sub: 'เปิด · ล็อก' },
+          { title: 'ชำระเงิน', sub: 'PromptPay' },
+          { title: 'ดูแลห้อง', sub: 'นัดหมายบริการ' },
           { title: 'แจ้งซ่อม', sub: 'แจ้งได้ทุกเมื่อ' },
           { title: 'สัตว์เลี้ยง', sub: 'ประวัติวัคซีน' },
           { title: 'คุณภาพอากาศ', sub: 'PM2.5 · 18' },
@@ -579,13 +551,13 @@ export const TR = {
     appFeatures: {
       en: [
         { label: 'Bookings', sub: 'Common spaces' },
-        { label: 'Payments', sub: 'Auto · LINE Pay' },
+        { label: 'Payments', sub: 'PromptPay' },
         { label: 'Maintenance', sub: 'Request anytime' },
         { label: 'Pet records', sub: 'Vaccination history' },
       ],
       th: [
         { label: 'จองพื้นที่', sub: 'พื้นที่ส่วนกลาง' },
-        { label: 'ชำระเงิน', sub: 'Auto · LINE Pay' },
+        { label: 'ชำระเงิน', sub: 'PromptPay' },
         { label: 'แจ้งซ่อม', sub: 'แจ้งได้ทุกเมื่อ' },
         { label: 'บันทึกสัตว์เลี้ยง', sub: 'ประวัติวัคซีน' },
       ],
@@ -629,13 +601,13 @@ export const TR = {
         { num: '01', title: 'Explore', body: 'Browse the residences. Decide if Nature Haven is the right fit.' },
         { num: '02', title: 'Reach out', body: "Message us on LINE. We'll answer your questions." },
         { num: '03', title: 'Reserve', body: `Pay the ${BOOKING_FEE} THB booking fee via PromptPay to secure your place in the queue to view and sign.` },
-        { num: '04', title: 'Move in', body: `Sign the lease. Residences are expected to open from ${MOVE_IN_LABEL.en}.` },
+        { num: '04', title: 'Move in', body: `Sign after staff approval; the move-in date will be confirmed. ${MOVE_IN_LABEL.en}.` },
       ],
       th: [
         { num: '01', title: 'สำรวจ', body: 'ดูข้อมูลห้อง ว่าเหมาะกับคุณไหม' },
         { num: '02', title: 'ติดต่อ', body: 'ส่งข้อความถึงเราทาง LINE แล้วเราตอบทุกคำถาม' },
         { num: '03', title: 'จองคิว', body: `ชำระค่าจองคิว ${BOOKING_FEE} บาทผ่าน PromptPay เพื่อรับคิวเข้าชมห้องและทำสัญญา` },
-        { num: '04', title: 'ย้ายเข้า', body: `เซ็นสัญญา คาดว่าพร้อมเข้าอยู่${MOVE_IN_LABEL.th}` },
+        { num: '04', title: 'ย้ายเข้า', body: `เจ้าหน้าที่อนุมัติและนัดทำสัญญา · ${MOVE_IN_LABEL.th}` },
       ],
     },
     ctaButton: { en: 'Message us on LINE', th: 'คุยกับเราทาง LINE' },

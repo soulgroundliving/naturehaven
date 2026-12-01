@@ -30,7 +30,7 @@ type SimpleIcon = React.FC<{ size?: number; className?: string }>;
 const FEATURE_ICONS: SimpleIcon[] = [KeyIcon, ShieldIcon, WifiIcon];
 const APP_FEATURE_ICONS: LucideIcon[] = [CalendarCheck, Receipt, Wrench, PawPrint];
 // Phone mockup tiles, in TR.smart.phone.tiles order
-const PHONE_TILE_ICONS: (LucideIcon | SimpleIcon)[] = [CalendarCheck, Receipt, KeyIcon, Wrench, PawPrint, LeafIcon];
+const PHONE_TILE_ICONS: (LucideIcon | SimpleIcon)[] = [CalendarCheck, Receipt, Calendar, Wrench, PawPrint, LeafIcon];
 
 const PhoneTile: React.FC<{
   Icon: LucideIcon | SimpleIcon;
@@ -152,7 +152,7 @@ const SmartLivingSection: React.FC = () => {
               })}
             </div>
 
-            <div className="sl-left-anim mt-7 pt-6 border-t sec-border">
+            <div className="sl-left-anim hidden sm:block mt-7 pt-6 border-t sec-border">
               <p className="font-sans text-[10px] sec-text-60 uppercase tracking-[0.2em] mb-4">
                 {lang === 'th' ? 'ในแอป' : 'In the app'}
               </p>

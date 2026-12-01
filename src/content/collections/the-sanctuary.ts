@@ -27,12 +27,12 @@ const collection: Collection = {
       label: 'The Threshold',
       title: { en: 'A door against the noise', th: 'ประตูที่ตัดเสียง' },
       body: {
-        en: 'A UPVC door sealed with acoustic tape — close it and the corridor falls away. Secured by an ETH digital lock: five bolts, waterproof, on the TT Lock system, connected to the building.',
-        th: 'บานประตู UPVC ติดเทปกันเสียงรอบวง ปิดสนิทแล้วเสียงจากทางเดินเบาลงทันที ล็อกด้วย Digital Door Lock ของ ETH กลอน 5 จุด กันน้ำ ระบบ TT Lock เชื่อมกับระบบอาคารโดยตรง',
+        en: 'A UPVC door sealed with acoustic tape — close it and the corridor falls away. A digital door lock is planned before opening; the final model and connectivity are not yet confirmed.',
+        th: 'บานประตู UPVC ติดเทปกันเสียงรอบวง ปิดสนิทแล้วเสียงจากทางเดินเบาลงทันที มีแผนติดตั้ง Digital Door Lock ก่อนเปิดให้เข้าอยู่ โดยรุ่นและการเชื่อมต่อยังไม่ยืนยัน',
       },
       spec: {
-        en: 'ETH digital lock · TT Lock · 1-yr unit / 3-yr board warranty',
-        th: 'ETH Digital Door Lock · TT Lock · ประกันตัวเครื่อง 1 ปี / แผงวงจร 3 ปี',
+        en: 'Digital door lock planned · model and connectivity to be confirmed',
+        th: 'มีแผนติดตั้งดิจิทัลล็อก · รุ่นและการเชื่อมต่อรอยืนยัน',
       },
     },
     {

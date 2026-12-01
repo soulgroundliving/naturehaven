@@ -16,8 +16,8 @@ const JournalPage: React.FC = () => {
     title: 'The Haven Journal — Nature Haven · บันทึกจากเฮเวน',
     description:
       lang === 'th'
-        ? 'บันทึกจากเฮเวน — เรื่องเล่าการอยู่อย่างสงบ ชีวิตกับสัตว์เลี้ยง และบันทึกการสร้าง Nature Haven สายไหม กรุงเทพฯ คาดว่าเปิดให้เข้าอยู่' + MOVE_IN_LABEL.th
-        : 'The Haven Journal — notes on quiet living, pet life, and the building of Nature Haven, Saimai, Bangkok. Move-in expected ' + MOVE_IN_LABEL.en + '.',
+        ? 'บันทึกจากเฮเวน — เรื่องเล่าการอยู่อย่างสงบ ชีวิตกับสัตว์เลี้ยง และบันทึกการสร้าง Nature Haven สายไหม กรุงเทพฯ ' + MOVE_IN_LABEL.th
+        : 'The Haven Journal — notes on quiet living, pet life, and the building of Nature Haven, Saimai, Bangkok. ' + MOVE_IN_LABEL.en + '.',
     canonical: `${PROPERTY.url}/journal`,
   });
 

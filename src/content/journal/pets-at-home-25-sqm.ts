@@ -127,8 +127,8 @@ const article: Article = {
     {
       type: 'p',
       text: {
-        th: 'Nature Haven คาดว่าเปิดให้เข้าอยู่ช่วงมีนาคม 2027 ตั้งแต่วันแรก ประตูบ้านเปิดต้อนรับจริง ๆ — ทั้งผู้อยู่อาศัยสองขา และสี่ขา',
-        en: 'Nature Haven is expected to open around March 2027. From the first day, the welcome at the door is meant literally — for residents on two legs, and on four.',
+        th: 'Nature Haven · Coming Soon 2027 ตั้งแต่วันแรก ประตูบ้านเปิดต้อนรับจริง ๆ — ทั้งผู้อยู่อาศัยสองขา และสี่ขา',
+        en: 'Nature Haven — Coming Soon 2027. From the first day, the welcome at the door is meant literally — for residents on two legs, and on four.',
       },
     },
   ],

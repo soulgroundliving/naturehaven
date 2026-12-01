@@ -19,8 +19,8 @@ const collection: Collection = {
   },
   hero: '/assets/corridor-approach.jpg',
   heroAlt: {
-    en: 'The building corridor — warm recessed light, digital-locked doors, open to the breeze and greenery',
-    th: 'โถงทางเดินของอาคาร — ไฟโทนอุ่น ประตูพร้อมล็อกดิจิทัล เปิดรับลมและแนวต้นไม้',
+    en: 'The building corridor — warm recessed light, room entrances, open to the breeze and greenery',
+    th: 'โถงทางเดินของอาคาร — ไฟโทนอุ่น ทางเข้าห้องพัก เปิดรับลมและแนวต้นไม้',
   },
   details: [
     {

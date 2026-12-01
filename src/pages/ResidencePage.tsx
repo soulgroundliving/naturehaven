@@ -48,14 +48,14 @@ const ResidencePage: React.FC = () => {
           </div>
         </div>
 
-        <ResidenceDetails />
+        <ResidenceDetails showInteriorImage={false} />
 
-        <div className="container-main pb-12 md:pb-20">
+        <div className="container-main pt-12 pb-12 md:pt-16 md:pb-20">
           <div className="mx-auto w-full max-w-[900px]">
             {/* Cross-link into the Lookbook — fixes the gap where nothing on
                 the site pointed from room facts to the design reasoning
                 behind them. */}
-            <div className="mb-8 rounded-xl border sec-border bg-pure-white/40 p-7 backdrop-blur-sm md:p-8">
+            <div className="mb-12 border-t sec-border pt-8 md:mb-16 md:pt-10">
               <p className="font-sans text-[15px] font-medium sec-text">{rp.designLinkTitle[lang]}</p>
               <p className="mt-1 font-sans text-sm font-light leading-relaxed sec-text-70">{rp.designLinkBody[lang]}</p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -63,7 +63,7 @@ const ResidencePage: React.FC = () => {
                   <Link
                     key={c.slug}
                     to={`/collections/${c.slug}`}
-                    className="rounded-full border sec-border px-4 py-2 font-sans text-xs sec-text-70 transition-colors duration-300 hover:border-sage-green hover:text-sage-green"
+                    className="inline-flex min-h-11 items-center rounded-full border sec-border px-4 py-2 font-sans text-sm sec-text-70 transition-colors duration-300 hover:border-sage-green hover:text-sage-green"
                   >
                     {c.title[lang]}
                   </Link>
