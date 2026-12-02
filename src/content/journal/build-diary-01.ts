@@ -47,8 +47,8 @@ const article: Article = {
         [
           { th: 'ค่าเช่า', en: 'Rent' },
           {
-            th: 'เริ่มต้น 6,900 บาทต่อเดือน เป็นตัวเลขเดียวที่แจ้งตรงไปตรงมา ราคาต่อชั้นอยู่บนเว็บ',
-            en: 'From 6,900 THB a month — one clear figure, stated plainly. The rate for each floor is on the site.',
+            th: 'ชั้น 3–4 เดือนละ 6,900 บาท · ชั้น 1–2 เดือนละ 7,200 บาท',
+            en: 'Floors 3–4: 6,900 THB/month. Floors 1–2: 7,200 THB/month.',
           },
         ],
         [
@@ -68,8 +68,8 @@ const article: Article = {
         [
           { th: 'สัญญาและวันเข้าอยู่', en: 'Lease and move-in' },
           {
-            th: 'สัญญา 12 เดือน ค่าใช้จ่ายวันเข้าอยู่คือค่าจอง เงินประกันความเสียหาย 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน Coming Soon 2027',
-            en: 'A twelve-month lease. Move-in costs are a booking fee, a two-month security deposit and one month of advance rent. Coming Soon 2027.',
+            th: 'สัญญา 12 เดือน · เงินประกัน 2 เดือน + ค่าเช่าล่วงหน้า 1 เดือน เงินจอง 500 บาทหักจากค่าเช่าเดือนแรก · Coming Soon 2027',
+            en: 'A twelve-month lease, two months’ security deposit and one month’s advance rent. The 500 THB booking fee is credited to the first month’s rent. Coming Soon 2027.',
           },
         ],
       ],
