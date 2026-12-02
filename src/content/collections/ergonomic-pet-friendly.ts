@@ -25,18 +25,20 @@ const collection: Collection = {
   details: [
     {
       label: 'The 3-Metre Worktop',
+      story: {"th":"โต๊ะยาวปลายเตียงเป็นทั้งมุมทำงานและที่วางของในชีวิตประจำวัน","en":"A long desk at the foot of the bed serves work and daily belongings."},
       title: { en: 'The three-metre worktop', th: 'โต๊ะปลายเตียงยาว 3 เมตร' },
       body: {
-        en: 'A steel-reinforced built-in desk runs the full width of the room, topped in HMR laminate by Formica, with a 75 cm seat height calculated so feet rest flat on the floor — and so a TV or projector on the desk meets your eyeline from bed, no craning.',
-        th: 'โต๊ะบิวท์อินเสริมโครงเหล็กยาวตลอดปลายเตียง ผิวลามิเนต HMR โดย Formica พร้อมเก้าอี้สูง 75 ซม. — ระยะที่คำนวณแล้วว่าเท้าวางถึงพื้นพอดี นั่งทำงานนาน ๆ ได้สบายขาขึ้น และเมื่อวางทีวีหรือโปรเจกเตอร์บนโต๊ะ ระดับสายตาจากเตียงจะพอดี ไม่ต้องแหงนคอ',
+        en: 'A steel-reinforced built-in desk runs the full width of the room, topped in HMR laminate by Formica, with a chair for everyday work. The desk also gives a TV or projector a place opposite the bed.',
+        th: 'โต๊ะบิวท์อินเสริมโครงเหล็กยาวตลอดปลายเตียง ผิวลามิเนต HMR โดย Formica พร้อมเก้าอี้สำหรับนั่งทำงาน โต๊ะยังเป็นที่วางทีวีหรือโปรเจกเตอร์ตรงข้ามเตียงได้',
       },
       spec: {
-        en: '3 m long · steel-reinforced · HMR + Formica · 75 cm seat height',
-        th: 'ยาว 3 ม. · เสริมโครงเหล็ก · HMR + Formica · เก้าอี้สูง 75 ซม.',
+        en: '3 m long · steel-reinforced · HMR + Formica',
+        th: 'ยาว 3 ม. · เสริมโครงเหล็ก · HMR + Formica',
       },
     },
     {
       label: 'The Landing',
+      story: {"th":"กุญแจ รองเท้า และของใช้มีที่เก็บอยู่ใกล้ประตู","en":"Keys, shoes and everyday supplies have a place beside the door."},
       title: { en: 'The landing cabinet', th: 'ตู้ใบแรกที่ประตู' },
       body: {
         en: 'A ceiling-height cabinet at the door: three open shelves above for keys, books and pet food; a three-tier shoe rack below, floated 10 cm off the floor so hurried mornings never stub a toe. The three entrance switches sit flush in the cabinet face.',
@@ -45,6 +47,7 @@ const collection: Collection = {
     },
     {
       label: 'The Wardrobe',
+      story: {"th":"แยกพื้นที่แขวน พับ และเก็บของตามฤดูกาลไว้ในตู้เดียว","en":"Hanging, folded and seasonal belongings share one full-height wardrobe."},
       title: { en: 'The full-height wardrobe', th: 'ตู้เสื้อผ้าเต็มผนัง' },
       body: {
         en: 'A 150 × 240 cm three-door wardrobe to the ceiling — blanket storage above, a full hanging rail, four drawers for the personal things — with a full-length mirror alongside for the last look before leaving.',
@@ -57,14 +60,20 @@ const collection: Collection = {
     },
     {
       label: 'The Quiet Cabinet',
+      story: {"th":"มีมุมตู้เย็น ไมโครเวฟ และตู้เก็บของ ทำอาหารเบา ๆ ได้ตามเงื่อนไข สูบบุหรี่เฉพาะพื้นที่ที่จัดไว้","en":"A corner for the fridge, microwave and storage. Light cooking follows the conditions below; smoking is only in the designated area."},
+      conditions: {
+        th: 'ในห้องไม่มีเตาติดตั้ง นำเตาไฟฟ้าหรือเตาแม่เหล็กไฟฟ้า 1 หัว กำลังไม่เกิน 1,500 วัตต์มาทำอาหารเบา ๆ ได้ ไม่อนุญาตเตาแก๊ส เตาปิ้งย่าง การทอดน้ำมันมาก หรืออาหารที่มีควันและกลิ่นแรง สูบบุหรี่ได้เฉพาะพื้นที่ที่โครงการจัดไว้',
+        en: 'No hob is installed. You may bring one electric or induction hob up to 1,500 W for light cooking. Gas, grills, heavy-oil frying, strong smoke and odours are not allowed. Smoking is limited to the designated area.',
+      },
       title: { en: 'The quiet corner', th: 'มุมตู้เย็นเสียงเบา' },
       body: {
-        en: 'A two-door inverter refrigerator — freezer separated, near-silent, frugal with power — set off the bed’s end with a 90 cm walkway. Beside it, a multi-purpose storage cabinet: two grooved doors that open toward the centre, two internal shelves, and a countertop sized for a microwave — for kitchen items or everyday belongings. There is no built-in hob; light cooking on one electric or induction hob (up to 1,500 W, yours to bring) is fine, but gas, grills, heavy-oil frying and cooking with strong smoke or odour are not — and smoking is limited to the building’s designated smoking area.',
-        th: 'ตู้เย็น 2 ประตูแยกช่องแช่แข็ง ระบบอินเวอร์เตอร์ เสียงเบา ประหยัดไฟ ตั้งเยื้องปลายเตียง เว้นทางเดินกว้าง 90 ซม. ข้างกันคือตู้เก็บของอเนกประสงค์ บานเซาะร่อง 2 บานเปิดเข้าหากึ่งกลาง ข้างในมีชั้นวาง 2 ชั้น ด้านบนเป็นเคาน์เตอร์วางไมโครเวฟ ใช้เก็บของครัวหรือของใช้ส่วนตัวก็ได้ ในห้องไม่มีเตาติดตั้ง ทำอาหารเบา ๆ ด้วยเตาไฟฟ้าหรือเตาแม่เหล็กไฟฟ้า 1 หัว กำลังไม่เกิน 1,500 วัตต์ ที่นำมาเองได้ ส่วนเตาแก๊ส เตาปิ้งย่าง การทอดน้ำมันมาก และอาหารที่มีควันหรือกลิ่นแรงไม่อนุญาต ส่วนการสูบบุหรี่อนุญาตเฉพาะในพื้นที่สูบบุหรี่ที่จัดไว้ให้เท่านั้น',
+        en: 'A two-door inverter refrigerator — freezer separated, near-silent, frugal with power — set off the bed’s end with a 90 cm walkway. Beside it, a multi-purpose storage cabinet: two grooved doors that open toward the centre, two internal shelves, and a countertop sized for a microwave — for kitchen items or everyday belongings. Light cooking is subject to the conditions below; smoking is only allowed in the designated area.',
+        th: 'ตู้เย็น 2 ประตูแยกช่องแช่แข็ง ระบบอินเวอร์เตอร์ เสียงเบา ประหยัดไฟ ตั้งเยื้องปลายเตียง เว้นทางเดินกว้าง 90 ซม. ข้างกันคือตู้เก็บของอเนกประสงค์ บานเซาะร่อง 2 บานเปิดเข้าหากึ่งกลาง ข้างในมีชั้นวาง 2 ชั้น ด้านบนเป็นเคาน์เตอร์วางไมโครเวฟ ใช้เก็บของครัวหรือของใช้ส่วนตัวก็ได้ ทำอาหารเบา ๆ ได้ตามเงื่อนไขด้านล่าง และสูบบุหรี่ได้เฉพาะพื้นที่ที่จัดไว้ให้',
       },
     },
     {
       label: 'The Touchpoints',
+      story: {"th":"บานเปิดนุ่มและจุดชาร์จข้างเตียงช่วยให้กิจวัตรง่ายขึ้น","en":"Soft-close doors and bedside charging make small routines easier."},
       title: { en: 'The daily touchpoints', th: 'จุดที่มือแตะทุกวัน' },
       body: {
         en: 'Every built-in is faced in Formica one shade deeper than the floor, on soft-close hardware throughout. Switches are Schneider AvatarOn A, mounted high beyond a pet’s reach; beside the bed, an ArtDNA panel gathers switch, socket and charging port in one place — the phone charges without leaving the bed.',
