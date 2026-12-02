@@ -457,15 +457,15 @@ const article: Article = {
     {
       type: 'table',
       caption: {
-        en: 'The pieces, in centimetres. The fridge size is an estimate.',
-        th: 'เฟอร์นิเจอร์แต่ละชิ้น หน่วยเป็นเซนติเมตร ขนาดตู้เย็นเป็นค่าประมาณ',
+        en: 'Layout-study dimensions in centimetres, not an appliance model list. The fridge size is an estimate.',
+        th: 'ขนาดในแบบจัดวาง หน่วยเป็นเซนติเมตร ไม่ใช่รายการรุ่นเครื่องใช้ไฟฟ้า ขนาดตู้เย็นเป็นค่าประมาณ',
       },
       head: [{ en: 'Piece', th: 'ชิ้น' }, 'L', 'D', 'H'],
       rowHeader: true,
       rows: [
         [{ en: 'Kitchen', th: 'ครัว' }, '195', '45', '100'],
         [{ en: 'Kitchen: counter', th: 'ครัว: เคาน์เตอร์' }, '140', '45', '100'],
-        [{ en: 'Kitchen: fridge, single door', th: 'ครัว: ตู้เย็น 1 บาน' }, '55', '55', '—'],
+        [{ en: 'Fridge position in the layout study', th: 'ตำแหน่งตู้เย็นในแบบจัดวาง' }, '55', '55', '—'],
         [{ en: 'Wall', th: 'ผนัง' }, '260', '10', '240'],
         [{ en: 'Table', th: 'โต๊ะ' }, '300', '45', '70'],
         [{ en: 'Shelf', th: 'ชั้นวาง' }, '60', '45', '240'],
