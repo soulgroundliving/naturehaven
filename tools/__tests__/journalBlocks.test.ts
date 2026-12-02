@@ -99,9 +99,9 @@ describe('collectHeadings', () => {
 describe('shouldShowToc', () => {
   const sections = (n: number) => collectHeadings(Array.from({ length: n }, (_, i) => h2(`Section ${i + 1}`)));
 
-  it('shows automatically from four h2 sections up', () => {
-    assert.equal(shouldShowToc(undefined, sections(4)), true);
-    assert.equal(shouldShowToc(undefined, sections(3)), false);
+  it('shows automatically from two h2 sections up', () => {
+    assert.equal(shouldShowToc(undefined, sections(2)), true);
+    assert.equal(shouldShowToc(undefined, sections(1)), false);
   });
 
   it('does not count h3 sub-headings toward the automatic threshold', () => {
