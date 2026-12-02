@@ -156,7 +156,7 @@ export type ArticleBlock =
 
 /** How an article presents itself. Every field is optional; defaults reproduce the plain essay. */
 export interface ArticleLayout {
-  /** "On this page" navigation. Default: shown automatically when there are 4+ h2 sections. */
+  /** "On this page" navigation. Default: shown automatically when there are 2+ h2 sections. */
   toc?: boolean;
   /** 'none' drops the hero image from the page (cards, previews and JSON-LD still use it) —
    *  for pieces that open with a video or an interactive. */
