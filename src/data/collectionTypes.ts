@@ -10,8 +10,12 @@ export interface CollectionDetail {
   label: string;
   title: Bilingual;
   body: Bilingual;
+  /** Short design rationale shown before opening the full detail. */
+  story?: Bilingual;
   /** Optional hard-spec line rendered small + muted under the story */
   spec?: Bilingual;
+  /** Optional practical conditions, kept separate from the design story. */
+  conditions?: Bilingual;
 }
 
 export interface Collection {
