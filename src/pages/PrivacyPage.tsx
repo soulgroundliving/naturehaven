@@ -35,7 +35,7 @@ const PrivacyPage: React.FC = () => {
             h: '1. ขอบเขตของนโยบายนี้',
             body: [
               'นโยบายฉบับนี้ครอบคลุมเฉพาะเว็บไซต์การตลาด naturehaven-living.vercel.app เท่านั้น — ไม่ใช่แอปพลิเคชันสำหรับผู้เช่า (Nature Haven Resident App) ซึ่งเป็นระบบคนละชุดที่เก็บข้อมูลคนละประเภทโดยสิ้นเชิง',
-              'หากคุณเป็นผู้เช่าหรือกำลังใช้งานแอปของโครงการอยู่ นโยบายที่ใช้บังคับกับคุณคือนโยบายความเป็นส่วนตัวของแอปผู้เช่า ไม่ใช่หน้านี้ — ดูลิงก์ด้านล่าง',
+              'หากคุณเป็นผู้เช่าหรือกำลังใช้งานแอปของโครงการอยู่ นโยบายที่ใช้บังคับกับคุณคือนโยบายความเป็นส่วนตัวของแอปผู้เช่า เปิดอ่านได้จากปุ่มด้านบน',
             ],
           },
           {
@@ -81,7 +81,7 @@ const PrivacyPage: React.FC = () => {
             h: '1. Scope of this policy',
             body: [
               "This policy covers only the marketing website naturehaven-living.vercel.app — not the Nature Haven Resident App, which is a separate system collecting an entirely different set of data.",
-              "If you're a tenant or currently using the resident app, the policy that applies to you is the Resident App Privacy Policy, not this page — see the link below.",
+              "If you're a tenant or currently using the resident app, the Resident App Privacy Policy applies to that service. Open it using the link above.",
             ],
           },
           {
@@ -142,6 +142,14 @@ const PrivacyPage: React.FC = () => {
                 : 'For naturehaven-living.vercel.app · Effective July 31, 2026'}
             </p>
 
+            <div className="mt-8 flex flex-wrap gap-3 rounded-xl border sec-border p-5">
+              <a href={PROPERTY.tenantAppPrivacyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border sec-border px-5 py-2 font-sans text-sm sec-text underline underline-offset-4">
+                {lang === 'th' ? 'นโยบายความเป็นส่วนตัวของแอปผู้เช่า ↗' : 'Resident App Privacy Policy ↗'}
+              </a>
+              <a href={PROPERTY.lineUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-3 py-2 font-sans text-sm sec-text underline underline-offset-4">
+                {lang === 'th' ? 'สอบถามเรื่องข้อมูลส่วนบุคคลทาง LINE ↗' : 'Privacy questions on LINE ↗'}
+              </a>
+            </div>
             <div className="mt-10">
               {sections.map((s, i) => (
                 <div key={i} className="mb-9">
