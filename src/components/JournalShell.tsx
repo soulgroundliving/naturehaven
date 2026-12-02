@@ -34,7 +34,7 @@ const JournalShell: React.FC<{ children: ReactNode }> = ({ children }) => {
       <LineLinkGuard />
       <header className="fixed top-0 left-0 right-0 z-[100] bg-white/85 backdrop-blur-xl shadow-sm">
         <div className="container-main flex h-16 items-center justify-between gap-2">
-          <Link to="/" className="shrink-0 whitespace-nowrap font-serif text-[15px] min-[360px]:text-base sm:text-lg text-dark-charcoal">
+          <Link to="/" className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-serif text-[15px] min-[360px]:text-base sm:text-lg text-dark-charcoal">
             Nature Haven
           </Link>
           <div className="flex min-w-0 items-center gap-2 min-[360px]:gap-3 sm:gap-5 md:gap-7">
@@ -75,14 +75,14 @@ const JournalShell: React.FC<{ children: ReactNode }> = ({ children }) => {
             © {new Date().getFullYear()} {PROPERTY.legalName} · Nature Haven — {lang === 'th' ? 'สายไหม กรุงเทพฯ' : 'Saimai, Bangkok'}
           </p>
           <div className="flex items-center gap-6">
-            <Link to="/" className="font-sans text-xs uppercase tracking-[0.1em] sec-text-70 transition-opacity duration-300 hover:opacity-70">
+            <Link to="/" className="inline-flex min-h-11 items-center font-sans text-xs uppercase tracking-[0.1em] sec-text-70 transition-opacity duration-300 hover:opacity-70">
               {TR.journal.backHome[lang]}
             </Link>
             <a
               href={PROPERTY.lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-sans text-xs uppercase tracking-[0.1em] sec-text-70 transition-opacity duration-300 hover:opacity-70"
+              className="inline-flex min-h-11 items-center font-sans text-xs uppercase tracking-[0.1em] sec-text-70 transition-opacity duration-300 hover:opacity-70"
             >
               LINE
             </a>
@@ -95,7 +95,7 @@ const JournalShell: React.FC<{ children: ReactNode }> = ({ children }) => {
             href={PROPERTY.privacyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-sans text-[11px] sec-text-55 hover:opacity-70 transition-opacity duration-300"
+            className="inline-flex min-h-11 items-center font-sans text-xs sec-text-70 hover:opacity-70 transition-opacity duration-300"
           >
             {TR.footer.privacy[lang]}
           </a>
@@ -103,7 +103,7 @@ const JournalShell: React.FC<{ children: ReactNode }> = ({ children }) => {
             href={PROPERTY.termsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-sans text-[11px] sec-text-55 hover:opacity-70 transition-opacity duration-300"
+            className="inline-flex min-h-11 items-center font-sans text-xs sec-text-70 hover:opacity-70 transition-opacity duration-300"
           >
             {TR.footer.terms[lang]}
           </a>
