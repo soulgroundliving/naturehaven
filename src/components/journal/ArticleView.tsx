@@ -181,6 +181,9 @@ const ArticleView: React.FC<ArticleViewProps> = ({ article, noindex = false }) =
             </div>
             {guideLength > 0 && (
               <div className="mt-5">
+                <p className="mb-3 font-sans text-sm leading-relaxed sec-text-80">
+                  {lang === 'th' ? 'ค่อย ๆ ดูแปลนและเรื่องราวไปด้วยกัน ทีละหน้า' : 'Explore the plans and the story together, one page at a time.'}
+                </p>
                 <button
                   ref={opener}
                   type="button"
@@ -225,6 +228,13 @@ const ArticleView: React.FC<ArticleViewProps> = ({ article, noindex = false }) =
           <div className="mt-10">
             {showToc && <JournalToc headings={headings} />}
             <JournalBlocks blocks={article.blocks} />
+            {article.slug === 'saimai-in-numbers' && (
+              <div className="mx-auto mt-6 w-full max-w-[720px]">
+                <Link to="/places" className="inline-flex min-h-11 items-center rounded-full border sec-border px-5 py-2 font-sans text-sm sec-text underline underline-offset-4">
+                  {lang === 'th' ? 'ดูสถานที่และเปิดเส้นทางในหน้าไปไหนดี' : 'Browse nearby places and open directions'}
+                </Link>
+              </div>
+            )}
           </div>
 
           <div className="mx-auto w-full max-w-[720px]">
@@ -236,7 +246,7 @@ const ArticleView: React.FC<ArticleViewProps> = ({ article, noindex = false }) =
               <div className="flex flex-none items-center gap-5">
                 <Link
                   to="/residence"
-                  className="font-sans text-xs uppercase tracking-[0.1em] sec-text-70 underline decoration-sage-green/40 underline-offset-4 transition-colors duration-300 hover:text-sage-green"
+                  className="inline-flex min-h-11 items-center font-sans text-sm sec-text-70 underline decoration-sage-green/40 underline-offset-4 transition-colors duration-300 hover:text-sage-green"
                 >
                   {TR.about.aboutButton[lang]}
                 </Link>

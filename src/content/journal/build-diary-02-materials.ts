@@ -36,7 +36,8 @@ const article: Article = {
       type: 'h2',
       text: { th: 'รายการวัสดุจริง', en: 'The real materials' },
     },
-    {
+    { type: 'details', summary: {"th":"ดูรายการวัสดุและสเปกทั้งหมด","en":"View all materials and specifications"}, blocks: [
+{
       type: 'table',
       caption: {
         th: 'วัสดุที่เลือกแล้ว ระบุตามที่ใช้จริง',
@@ -108,7 +109,8 @@ const article: Article = {
           },
         ],
       ],
-    },
+    }
+] },
     {
       type: 'pull',
       text: {

@@ -139,6 +139,21 @@ const LinksPage: React.FC = () => {
   // live in a separate repo and change independently of this site.
   const questionKeys = ['qProject', 'qPrice', 'qAvailability', 'qPets', 'qLocation', 'qBooking', 'qNearby'] as const;
   const questions = questionKeys.map((key) => ({ key, label: l[key][lang], msg: l[key].th }));
+  const questionChip = (q: (typeof questions)[number], i: number) => (
+    <button
+      key={q.key}
+      type="button"
+      onClick={() => setSel(i)}
+      aria-pressed={i === sel}
+      className={`min-h-11 rounded-full border px-3.5 font-sans text-[13px] leading-tight transition-colors duration-300 ${
+        i === sel
+          ? 'border-sage-green bg-sage-green/10 font-medium text-dark-charcoal'
+          : 'border-dark-charcoal/25 bg-pure-white text-dark-charcoal hover:border-sage-green/60'
+      }`}
+    >
+      {q.label}
+    </button>
+  );
   const selectedQuestion = questions[sel];
 
   // A copy of the send button floats at the foot of the screen whenever neither the real one nor
@@ -413,21 +428,11 @@ const LinksPage: React.FC = () => {
           <p className="mt-2 text-center font-sans text-[11px] leading-snug text-dark-charcoal/75">{l.chatHint[lang]}</p>
           <p className="mt-4 font-sans text-[12.5px] text-dark-charcoal/75">{l.chatOther[lang]}</p>
           <div ref={chipsRef} className="mt-2 flex flex-wrap gap-1.5">
-            {questions.map((q, i) => (
-              <button
-                key={q.key}
-                type="button"
-                onClick={() => setSel(i)}
-                aria-pressed={i === sel}
-                className={`min-h-11 rounded-full border px-3.5 font-sans text-[13px] leading-tight transition-colors duration-300 ${
-                  i === sel
-                    ? 'border-sage-green bg-sage-green/10 font-medium text-dark-charcoal'
-                    : 'border-dark-charcoal/25 bg-pure-white text-dark-charcoal hover:border-sage-green/60'
-                }`}
-              >
-                {q.label}
-              </button>
-            ))}
+            {questions.slice(0, 4).map(questionChip)}
+            <details className="basis-full mt-1 rounded-xl border border-dark-charcoal/15 px-3">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center font-sans text-sm text-dark-charcoal [&::-webkit-details-marker]:hidden">{lang === 'th' ? 'คำถามเพิ่มเติม ⌄' : 'More questions ⌄'}</summary>
+              <div className="flex flex-wrap gap-1.5 pb-3">{questions.slice(4).map((q, i) => questionChip(q, i + 4))}</div>
+            </details>
           </div>
         </section>
 

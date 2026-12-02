@@ -65,7 +65,7 @@ export default function ShareRow({ url, title }: ShareRowProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${s.label[lang]} ${label}`}
-          className={`inline-flex items-center justify-center w-9 h-9 rounded-full transition-opacity duration-200 ${className}`}
+          className={`inline-flex items-center justify-center w-11 h-11 rounded-full transition-opacity duration-200 ${className}`}
         >
           <Icon size={16} />
         </a>
@@ -74,7 +74,7 @@ export default function ShareRow({ url, title }: ShareRowProps) {
         type="button"
         onClick={copyLink}
         aria-label={s.copyLink[lang]}
-        className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border sec-border font-sans text-[12px] sec-text-70 transition-colors duration-200 hover:bg-pure-white/50"
+        className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-full border sec-border font-sans text-[13px] sec-text-70 transition-colors duration-200 hover:bg-pure-white/50"
       >
         <LinkIcon size={14} />
         {copied ? s.copied[lang] : s.copyLink[lang]}

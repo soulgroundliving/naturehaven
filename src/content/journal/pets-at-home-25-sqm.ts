@@ -51,17 +51,19 @@ const article: Article = {
     {
       type: 'p',
       text: {
-        th: 'เรารับสุนัข แมว กระต่าย และหนูแฮมสเตอร์ สำหรับสุนัข เกณฑ์ของเรามีข้อเดียว คือน้ำหนักตัวเต็มวัยตามมาตรฐานสายพันธุ์ต้องไม่เกิน 15 กก. พิจารณา ณ วันลงทะเบียน — ไม่มีรายชื่อสายพันธุ์ที่รับหรือไม่รับ เราวัดที่ตัวเต็มวัย เพราะลูกสุนัข 4 กก. วันนี้ อาจเป็น 30 กก. ในปีหน้า ห้องละ 1 ตัวตามข้อบัญญัติ กทม. และขอให้น้องไม่ส่งเสียงดังต่อเนื่องรบกวนเพื่อนบ้าน',
-        en: 'We accept dogs, cats, rabbits and hamsters. For dogs our test is a single number: full-grown weight, by breed standard, up to 15 kg, judged on the day you register. There is no list of breeds we accept or refuse. We measure the adult because a 4 kg puppy today can be 30 kg next year. One per home, as the Bangkok pet ordinance sets, and we ask that a pet does not bark or cry continuously and disturb the neighbours.',
+        th: 'สำหรับสุนัข เกณฑ์ของเรา คือน้ำหนักตัวเต็มวัยตามมาตรฐานสายพันธุ์ต้องไม่เกิน 15 กก. พิจารณา ณ วันลงทะเบียน — ไม่มีรายชื่อสายพันธุ์ที่รับหรือไม่รับ เราวัดที่ตัวเต็มวัย เพราะลูกสุนัข 4 กก. วันนี้ อาจเป็น 30 กก. ในปีหน้า ห้องละ 1 ตัวตามข้อบัญญัติ กทม. และขอให้น้องไม่ส่งเสียงดังต่อเนื่องรบกวนเพื่อนบ้าน',
+        en: 'For dogs our weight test is full-grown weight, by breed standard, up to 15 kg, judged on the day you register. There is no list of breeds we accept or refuse. We measure the adult because a 4 kg puppy today can be 30 kg next year. One per home, as the Bangkok pet ordinance sets, and we ask that a pet does not bark or cry continuously and disturb the neighbours.',
       },
     },
-    {
+    { type: 'details', summary: {"th":"ขั้นตอนเมื่อมีเสียงรบกวน","en":"How we handle persistent noise"}, blocks: [
+{
       type: 'p',
       text: {
         th: 'หากมีเสียงรบกวนต่อเนื่องจริง เรามีสามขั้นที่ใช้กับทุกคนเท่ากัน — เราแจ้งเจ้าของ นัดคุยหาทางแก้ร่วมกัน (การฝึก อุปกรณ์ การย้ายชั้น) และทบทวนสิทธิ์การเลี้ยงเป็นทางเลือกสุดท้ายเมื่อแก้ไม่ได้จริง ทุกขั้นมีบันทึกเป็นลายลักษณ์อักษร และเจ้าของได้ชี้แจงก่อนตัดสินใจทุกครั้ง',
         en: 'If noise does persist, there are three steps, the same for everyone: we tell the owner; we meet to find a fix together (training, equipment, a move to another floor); and only if nothing works do we review the right to keep the pet. Every step is recorded in writing, and the owner is always heard before any decision.',
       },
-    },
+    }
+] },
     {
       type: 'h2',
       text: { th: 'ผังห้องที่คิดเผื่อเพื่อนสี่ขา', en: 'A layout that thinks in four legs' },
@@ -87,7 +89,8 @@ const article: Article = {
         en: 'At ground level, a common garden offers a small green pocket — a change of scenery for both species. And because the building rises only four floors, the evening walk down is a short flight of stairs, never a wait for an elevator.',
       },
     },
-    {
+    { type: 'details', summary: {"th":"คำแนะนำการเลือกชั้นสำหรับน้อง","en":"Floor suggestions for your pet"}, blocks: [
+{
       type: 'table',
       caption: {
         th: 'คำแนะนำเรื่องชั้น — ไม่ใช่ข้อบังคับ ทุกชั้นเลี้ยงได้เท่ากัน',
@@ -116,18 +119,21 @@ const article: Article = {
         ],
       ],
       rowHeader: true,
-    },
-    {
+    }
+] },
+    { type: 'details', summary: {"th":"การลงทะเบียนก่อนเข้าอยู่","en":"Registering your pet before move-in"}, blocks: [
+{
       type: 'p',
       text: {
         th: 'ก่อนเข้าอยู่ น้องทุกตัวลงทะเบียนพร้อมสมุดวัคซีนในแอปลูกบ้าน ประวัติอยู่ที่เดียวกับสัญญาและบิล ไม่ต้องตามหา',
         en: 'Before move-in, every pet is registered with its vaccination book in the resident app, so its history sits in one place with the lease and the bills — nothing to hunt for.',
       },
-    },
+    }
+] },
     {
       type: 'p',
       text: {
-        th: 'Nature Haven · Coming Soon 2027 ตั้งแต่วันแรก ประตูบ้านเปิดต้อนรับจริง ๆ — ทั้งผู้อยู่อาศัยสองขา และสี่ขา',
+        th: 'Nature Haven · Coming Soon 2027 เราตั้งใจให้ที่นี่เป็นบ้านของผู้อยู่อาศัยทั้งสองขาและสี่ขา',
         en: 'Nature Haven — Coming Soon 2027. From the first day, the welcome at the door is meant literally — for residents on two legs, and on four.',
       },
     },

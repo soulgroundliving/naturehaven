@@ -18,7 +18,7 @@ function group(headings: Heading[]): Group[] {
   return groups;
 }
 
-const LINK = 'underline-offset-4 transition-colors duration-300 hover:text-sage-green hover:underline';
+const LINK = 'inline-flex min-h-11 items-center py-2 underline-offset-4 transition-colors duration-300 hover:text-sage-green hover:underline';
 
 // "On this page" for long pieces. Plain #anchor links: they work without JS,
 // in the prerendered snapshot, and give every section a shareable URL. The
@@ -29,7 +29,7 @@ export default function JournalToc({ headings }: { headings: Heading[] }) {
   return (
     <nav aria-label={TR.journal.blocks.toc[lang]} data-jn-block="toc" className="mx-auto mb-10 w-full max-w-[720px]">
       <details className="rounded-xl border sec-border card-surface">
-        <summary className="cursor-pointer list-none px-5 py-3 font-sans text-[12px] font-medium uppercase tracking-[0.16em] sec-text-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-5 py-3 font-sans text-sm font-medium sec-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green [&::-webkit-details-marker]:hidden">
           {TR.journal.blocks.toc[lang]} <span className="tabular-nums opacity-60">({groups.length})</span>
         </summary>
         <ol className="space-y-1.5 px-5 pb-4 pt-1 font-sans text-[15px] leading-snug sec-text-80">

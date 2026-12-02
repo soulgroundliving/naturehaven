@@ -56,11 +56,11 @@ export function collectHeadings(blocks: ArticleBlock[]): Heading[] {
 
 /**
  * "On this page" shows when the article asks for it, or automatically from
- * four h2 sections. Never shown empty, even when forced.
+ * two h2 sections. Never shown empty, even when forced.
  */
 export function shouldShowToc(layout: ArticleLayout | undefined, headings: Heading[]): boolean {
   if (headings.length === 0) return false;
-  return layout?.toc ?? headings.filter((h) => h.level === 2).length >= 4;
+  return layout?.toc ?? headings.filter((h) => h.level === 2).length >= 2;
 }
 
 // A backslash or a control character (tab, newline…) after the leading slash is

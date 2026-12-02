@@ -25,6 +25,7 @@ const collection: Collection = {
   details: [
     {
       label: 'The Threshold',
+      story: {"th":"ประตูช่วยลดเสียงจากทางเดิน มีแผนติดตั้งดิจิทัลล็อกก่อนเปิดโครงการ","en":"The door helps soften corridor sound; a digital lock is planned before opening."},
       title: { en: 'A door against the noise', th: 'ประตูที่ตัดเสียง' },
       body: {
         en: 'A UPVC door sealed with acoustic tape — close it and the corridor falls away. A digital door lock is planned before opening; the final model and connectivity are not yet confirmed.',
@@ -37,6 +38,7 @@ const collection: Collection = {
     },
     {
       label: 'The Ground',
+      story: {"th":"พื้นมีชั้นรองรับเพื่อลดเสียงกระแทกจากการเดิน","en":"An integrated underlay helps soften the sound of footsteps."},
       title: { en: 'A floor that walks quietly', th: 'พื้นที่เดินแล้วเงียบ' },
       body: {
         en: 'SPC flooring, 10 mm, in Oak White with an integrated foam underlay — soft underfoot, impact-quiet, kind to midnight walks.',
@@ -49,6 +51,7 @@ const collection: Collection = {
     },
     {
       label: 'The Veil',
+      story: {"th":"ม่านกัน UV แบบจับเลื่อน ไม่มีสายห้อย","en":"Hand-drawn UV-blocking curtains have no hanging cords."},
       title: { en: 'UV-blocking, without the cord', th: 'กัน UV ไม่มีสายห้อย' },
       body: {
         en: 'Deep-cream UV-blocking curtains mounted flush to the ceiling, on a cordless hand-drawn rail — cleaner to the eye, and safer for pets, in one decision.',
@@ -57,6 +60,7 @@ const collection: Collection = {
     },
     {
       label: 'The Masterpiece Bed',
+      story: {"th":"เตียงมีหัวเตียงสำหรับนั่งพิง พร้อมแสงสลัวข้างที่นอน","en":"A headboard to lean against, with soft light beside the bed."},
       title: { en: 'The masterpiece bed', th: 'เตียงและหัวเตียง' },
       body: {
         en: 'A Sleep Happy Atlantis Pro V2 — ten inches of pocket springs built to a 25-year standard, breathable for the Thai climate — on a built-in bed with a metre-high full-wall headboard you can truly lean against, lit by a low striplight for the nights that don’t want the big lamp.',
@@ -69,10 +73,11 @@ const collection: Collection = {
     },
     {
       label: 'The Air',
+      story: {"th":"ดูแลแอร์ตามรอบ: ห้องทั่วไป 12 เดือน ห้องเลี้ยงสัตว์ 6 เดือน","en":"A/C service: every 12 months for standard rooms, every 6 months for pet rooms."},
       title: { en: 'Cool air, easily kept', th: 'ความเย็นที่ดูแลง่าย' },
       body: {
-        en: '12,000 BTU of cooling, chosen for easy self-cleaning — with a full professional service on a regular schedule, at least yearly, or sooner if condition and inspection call for it.',
-        th: 'เครื่องปรับอากาศ 12,000 BTU เลือกรุ่นที่เน้นถอดล้างง่าย ดูแลเบื้องต้นได้ด้วยตัวเอง และเราล้างใหญ่ให้ตามรอบ อย่างน้อยปีละครั้ง หรือเร็วกว่านั้นตามสภาพและผลการตรวจ',
+        en: '12,000 BTU of cooling, chosen for easy self-cleaning — with professional service every twelve months for standard rooms and every six months for pet rooms, or sooner after inspection.',
+        th: 'เครื่องปรับอากาศ 12,000 BTU เลือกรุ่นที่เน้นถอดล้างง่าย ดูแลเบื้องต้นได้ด้วยตัวเอง และเราล้างใหญ่ให้ตามรอบ ห้องทั่วไปทุก 12 เดือน ห้องเลี้ยงสัตว์ทุก 6 เดือน หรือเร็วกว่านั้นตามผลการตรวจ',
       },
     },
   ],
