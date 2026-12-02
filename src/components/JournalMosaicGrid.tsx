@@ -22,11 +22,11 @@ function tileSizeAt(index: number, total: number): TileSize {
 
 const SPAN: Record<TileSize, string> = {
   large: 'col-span-2 row-span-2',
-  normal: 'col-span-1 row-span-1',
+  normal: 'col-span-2 row-span-1 sm:col-span-1',
 };
 const TITLE_SIZE: Record<TileSize, string> = {
   large: 'text-lg md:text-2xl',
-  normal: 'text-sm md:text-base',
+  normal: 'text-base',
 };
 const CLAMP: Record<TileSize, string> = {
   large: 'line-clamp-3',
@@ -61,12 +61,12 @@ const JournalMosaicGrid: React.FC<JournalMosaicGridProps> = ({ articles, classNa
   return (
     <div className={className}>
       {showFilters && (
-        <div className="mb-5 flex flex-wrap gap-2 md:mb-7" role="group" aria-label={TR.journal.filterLabel[lang]}>
+        <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mb-7 md:flex-wrap md:px-0" role="group" aria-label={TR.journal.filterLabel[lang]}>
           <button
             type="button"
             onClick={() => setActiveCategory(null)}
             aria-pressed={activeCategory === null}
-            className={`rounded-full px-3.5 py-1.5 font-sans text-xs transition-colors duration-200 ${
+            className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 font-sans text-sm transition-colors duration-200 ${
               activeCategory === null
                 ? 'bg-dark-charcoal text-pure-white'
                 : 'border sec-border sec-text-70 hover:sec-text'
@@ -80,7 +80,7 @@ const JournalMosaicGrid: React.FC<JournalMosaicGridProps> = ({ articles, classNa
               type="button"
               onClick={() => setActiveCategory(catEn)}
               aria-pressed={activeCategory === catEn}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs transition-colors duration-200 ${
+              className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 font-sans text-sm transition-colors duration-200 ${
                 activeCategory === catEn
                   ? 'bg-dark-charcoal text-pure-white'
                   : 'border sec-border sec-text-70 hover:sec-text'
@@ -93,7 +93,7 @@ const JournalMosaicGrid: React.FC<JournalMosaicGridProps> = ({ articles, classNa
         </div>
       )}
 
-      <div className="grid grid-flow-dense grid-cols-2 auto-rows-[130px] gap-2.5 md:grid-cols-4 md:auto-rows-[150px] md:gap-3">
+      <div className="grid grid-flow-dense grid-cols-2 auto-rows-[160px] gap-3 sm:auto-rows-[150px] md:grid-cols-4 md:gap-3">
         {filtered.map((article, i) => {
           const size = tileSizeAt(i, filtered.length);
           return (
