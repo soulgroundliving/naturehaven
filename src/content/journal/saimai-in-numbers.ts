@@ -21,6 +21,15 @@ const article: Article = {
   },
   blocks: [
     {
+      type: 'callout',
+      tone: 'note',
+      title: { th: 'ใช้ระยะทางประกอบการตัดสินใจ', en: 'Reading the distances' },
+      text: {
+        th: 'บทความเผยแพร่ 2 กรกฎาคม 2569 ระยะทางและเวลาเป็นค่าประมาณ ไม่ใช่ข้อมูลเส้นทางสด เวลาเดินทางขึ้นกับวิธีเดินทางและการจราจร ตรวจเส้นทางปัจจุบันก่อนออกเดินทาง และดูรายชื่อสถานที่ในหน้าไปไหนดี',
+        en: 'Published July 2, 2026. Distances and times are approximate, not live directions. Journey times depend on transport and traffic. Check a current route before travelling; the Nearby page lists local places.',
+      },
+    },
+    {
       type: 'p',
       text: {
         th: 'คำว่า "เงียบ" "สะดวก" "ทำเลดี" จะมีน้ำหนักก็ต่อเมื่อมีตัวเลขรองรับ และนี่คือตัวเลขจริง วัดจากหน้าประตูของเราเอง',
