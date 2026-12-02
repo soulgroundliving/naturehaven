@@ -25,6 +25,7 @@ const collection: Collection = {
   details: [
     {
       label: 'The Slider',
+      story: {"th":"เปิดรับลมจากระเบียง และปิดบานเลื่อนเมื่ออยากแยกพื้นที่","en":"Open to the balcony breeze, or close the slider to separate the spaces."},
       title: { en: 'A slider built to keep the weather out', th: 'บานเลื่อนที่กันฝนกันลม' },
       body: {
         en: 'A 10 cm aluminium frame, 6 mm green-tinted glass, and hook locks top and bottom — it closes tight, so rain rarely drives in and the frame does not rattle. A pet mesh is built into the same track, so the breeze comes through while your animals stay safely inside.',
@@ -37,6 +38,7 @@ const collection: Collection = {
     },
     {
       label: 'The Outdoor Sink',
+      story: {"th":"ซิงก์และราวตากผ้าอยู่ที่ระเบียง แยกงานเปียกออกจากโซนนอน","en":"The sink and drying rail sit outside the sleeping area."},
       title: { en: 'The wet work, kept outside', th: 'งานเปียก อยู่ข้างนอก' },
       body: {
         en: 'A full stainless dish sink with a low tap and its own under-shelf, plus a wall-mounted drying rail. It is the quiet reason the room inside always stays a room, never a kitchen.',
@@ -45,6 +47,7 @@ const collection: Collection = {
     },
     {
       label: 'The Ground',
+      story: {"th":"พื้นลาดและจุดระบายน้ำออกแบบสำหรับการใช้งานระเบียง","en":"A graded floor and drain support the balcony’s everyday use."},
       title: { en: 'A floor that never holds water', th: 'พื้นที่น้ำไม่ขัง' },
       body: {
         en: 'Matte anti-slip tile on a full-fall slope drains completely into a meshed floor drain — nothing pools, nothing grows. The balcony base is raised a step above the room, a small line that keeps water, and everyone, on the right side of the door.',
@@ -57,6 +60,7 @@ const collection: Collection = {
     },
     {
       label: 'The Finish',
+      story: {"th":"ใช้โทนสีต่อเนื่องกับอาคาร ให้ระเบียงเป็นส่วนหนึ่งของบ้าน","en":"A continuous colour palette makes the balcony part of the building."},
       title: { en: 'Part of the building, not an afterthought', th: 'เป็นส่วนหนึ่งของอาคาร ไม่ใช่ของแถม' },
       body: {
         en: 'The balcony wears the same exterior paint as the building itself, so it reads as part of the building rather than a leftover ledge.',
