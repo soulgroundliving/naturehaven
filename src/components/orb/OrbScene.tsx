@@ -206,7 +206,7 @@ export default function OrbScene() {
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [palette.slot]);
 
   return (
     <div
