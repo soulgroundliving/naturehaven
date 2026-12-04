@@ -8,8 +8,8 @@ const article: Article = {
     th: 'เลี้ยงสัตว์ได้ทุกชั้น — 25.2 ตร.ม. ที่เป็นบ้านของทั้งคนและน้อง',
   },
   excerpt: {
-    en: 'No pet floor, no pet wing — the whole building welcomes dogs (up to 15 kg full-grown by breed standard), cats, rabbits and hamsters, one per home, as the Bangkok pet ordinance sets. One rule for the whole building, and a room that thinks of four legs too.',
-    th: 'ไม่มีชั้นหรือโซนเฉพาะสัตว์เลี้ยง — ทุกห้องเลี้ยงสุนัข แมว กระต่าย หรือหนูแฮมสเตอร์ได้ห้องละ 1 ตัว ตามข้อบัญญัติ กทม. สุนัขตัวเต็มวัยตามมาตรฐานสายพันธุ์ไม่เกิน 15 กก. กติกาเดียวกันทั้งตึก และห้องที่จัดไว้เผื่อเพื่อนสี่ขา',
+    en: 'No pet floor, no pet wing — the whole building welcomes dogs (up to 15 kg full-grown by breed standard), cats, rabbits and hamsters, with numbers reviewed case by case for the room size. One rule for the whole building, and a room that thinks of four legs too.',
+    th: 'ไม่มีชั้นหรือโซนเฉพาะสัตว์เลี้ยง — ทุกห้องเลี้ยงสุนัข แมว กระต่าย หรือหนูแฮมสเตอร์ได้ตามจำนวนที่ทีมงานพิจารณาตามขนาดห้องเป็นรายกรณี สุนัขตัวเต็มวัยตามมาตรฐานสายพันธุ์ไม่เกิน 15 กก. กติกาเดียวกันทั้งตึก และห้องที่จัดไว้เผื่อเพื่อนสี่ขา',
   },
   date: '2026-06-26',
   readMinutes: 7,
@@ -19,11 +19,12 @@ const article: Article = {
     th: 'ห้องที่ Nature Haven — มองจากเตียงไปทางประตู เห็นโต๊ะทำงานและตู้เสื้อผ้า',
   },
   blocks: [
+    { type: 'callout', tone: 'note', text: { th: 'จำนวนสัตว์ขึ้นกับขนาดห้องและการพิจารณารายกรณี โดยต้องเป็นไปตามกฎหมายที่ใช้บังคับ ข้อบัญญัติ กทม. ที่มีผล 10 มกราคม 2570 กำหนดสุนัข/แมวได้ 1 ตัวในห้อง 20–80 ตร.ม. ข้อจำกัดนี้ไม่ใช่โควตารวมกระต่ายและแฮมสเตอร์ โปรดแจ้งชนิดและจำนวนให้ทีมงานตรวจสอบก่อนจอง', en: 'Pet numbers are reviewed case by case for the room size and must comply with applicable law. The Bangkok ordinance effective 10 January 2027 permits one dog or cat in a 20–80 sqm unit. This is not a combined quota including rabbits and hamsters. Tell our team the species and number before booking.' } },
     {
       type: 'p',
       text: {
-        th: 'ที่นี่ไม่มีชั้นสำหรับสัตว์เลี้ยง เพราะเลี้ยงได้ทุกชั้น และไม่มีข้อยกเว้นให้ต้องกังวล ทุกห้องต้อนรับสุนัข แมว กระต่าย และหนูแฮมสเตอร์ ตัวเล็กถึงกลาง 1 ตัวต่อห้องตามข้อบัญญัติ กทม. ไม่ใช่สิทธิพิเศษของบางมุม แต่เป็นกติกาเดียวกันทั้งตึก',
-        en: 'There is no floor to choose and no exception to navigate: at Nature Haven, every unit on every level welcomes dogs, cats, rabbits and hamsters, small to medium, one per home, as the Bangkok pet ordinance sets. Not a privilege for one corner, but the same rule across the whole building.',
+        th: 'ที่นี่ไม่มีชั้นสำหรับสัตว์เลี้ยง เพราะเลี้ยงได้ทุกชั้น และไม่มีข้อยกเว้นให้ต้องกังวล ทุกห้องต้อนรับสุนัข แมว กระต่าย และหนูแฮมสเตอร์ ตัวเล็กถึงกลาง จำนวนสัตว์ขึ้นกับขนาดห้อง ทีมงานพิจารณารายกรณี ไม่ใช่สิทธิพิเศษของบางมุม แต่เป็นกติกาเดียวกันทั้งตึก',
+        en: 'There is no floor to choose and no exception to navigate: at Nature Haven, every unit on every level welcomes dogs, cats, rabbits and hamsters, small to medium, with numbers reviewed case by case for the room size. Not a privilege for one corner, but the same rule across the whole building.',
       },
     },
     {
@@ -51,8 +52,8 @@ const article: Article = {
     {
       type: 'p',
       text: {
-        th: 'สำหรับสุนัข เกณฑ์ของเรา คือน้ำหนักตัวเต็มวัยตามมาตรฐานสายพันธุ์ต้องไม่เกิน 15 กก. พิจารณา ณ วันลงทะเบียน — ไม่มีรายชื่อสายพันธุ์ที่รับหรือไม่รับ เราวัดที่ตัวเต็มวัย เพราะลูกสุนัข 4 กก. วันนี้ อาจเป็น 30 กก. ในปีหน้า ห้องละ 1 ตัวตามข้อบัญญัติ กทม. และขอให้น้องไม่ส่งเสียงดังต่อเนื่องรบกวนเพื่อนบ้าน',
-        en: 'For dogs our weight test is full-grown weight, by breed standard, up to 15 kg, judged on the day you register. There is no list of breeds we accept or refuse. We measure the adult because a 4 kg puppy today can be 30 kg next year. One per home, as the Bangkok pet ordinance sets, and we ask that a pet does not bark or cry continuously and disturb the neighbours.',
+        th: 'สำหรับสุนัข เกณฑ์ของเรา คือน้ำหนักตัวเต็มวัยตามมาตรฐานสายพันธุ์ต้องไม่เกิน 15 กก. พิจารณา ณ วันลงทะเบียน — ไม่มีรายชื่อสายพันธุ์ที่รับหรือไม่รับ เราวัดที่ตัวเต็มวัย เพราะลูกสุนัข 4 กก. วันนี้ อาจเป็น 30 กก. ในปีหน้า ตามจำนวนที่ทีมงานพิจารณาตามขนาดห้องเป็นรายกรณี และขอให้น้องไม่ส่งเสียงดังต่อเนื่องรบกวนเพื่อนบ้าน',
+        en: 'For dogs our weight test is full-grown weight, by breed standard, up to 15 kg, judged on the day you register. There is no list of breeds we accept or refuse. We measure the adult because a 4 kg puppy today can be 30 kg next year. Pet numbers are reviewed case by case for the room size, and we ask that a pet does not bark or cry continuously and disturb the neighbours.',
       },
     },
     { type: 'details', summary: {"th":"ขั้นตอนเมื่อมีเสียงรบกวน","en":"How we handle persistent noise"}, blocks: [

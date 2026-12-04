@@ -61,8 +61,8 @@ const article: Article = {
         [
           { th: 'สัตว์เลี้ยง', en: 'Pets' },
           {
-            th: 'ทุกห้องทุกชั้นเลี้ยงได้ ใช้กติกาเดียวกันทั้งตึก ไม่ต้องขอเป็นกรณีพิเศษ เลี้ยงได้ห้องละ 1 ตัว ตามข้อบัญญัติ กทม. ได้แก่ สุนัข (ตัวเต็มวัยไม่เกิน 15 กก.) แมว กระต่าย หรือหนูแฮมสเตอร์ มีค่าสัตว์เลี้ยงรายเดือน',
-            en: 'Every unit on every floor is pet-friendly, under one rule for the whole building — dogs (up to 15 kg full-grown), cats, rabbits and hamsters, one per home, as the Bangkok pet ordinance sets, with a monthly pet fee. Never an exception to negotiate.',
+            th: 'ทุกห้องทุกชั้นเลี้ยงได้ ใช้กติกาเดียวกันทั้งตึก ไม่ต้องขอเป็นกรณีพิเศษ เลี้ยงได้ตามจำนวนที่ทีมงานพิจารณาตามขนาดห้องเป็นรายกรณี ได้แก่ สุนัข (ตัวเต็มวัยไม่เกิน 15 กก.) แมว กระต่าย หรือหนูแฮมสเตอร์ มีค่าสัตว์เลี้ยงรายเดือน',
+            en: 'Every unit on every floor is pet-friendly, under one rule for the whole building — dogs (up to 15 kg full-grown), cats, rabbits and hamsters, with numbers reviewed case by case for the room size, with a monthly pet fee. Never an exception to negotiate.',
           },
         ],
         [
