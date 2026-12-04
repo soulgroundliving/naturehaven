@@ -45,8 +45,8 @@ const PhoneTile: React.FC<{
   >
     <Icon size={18} className={accent ? 'text-sage-green' : 'text-dark-charcoal/60'} />
     <div>
-      <div className="text-[11px] font-medium text-dark-charcoal leading-tight">{title}</div>
-      <div className="text-[9px] text-dark-charcoal/55 mt-0.5 leading-tight">{sub}</div>
+      <div className="text-[17px] font-medium text-dark-charcoal leading-tight">{title}</div>
+      <div className="text-[15px] text-dark-charcoal/85 mt-0.5 leading-tight">{sub}</div>
     </div>
   </div>
 );
@@ -197,12 +197,12 @@ const SmartLivingSection: React.FC = () => {
                 </div>
                 <div className="px-5 pt-5 pb-4 flex justify-between items-center border-b border-dark-charcoal/10">
                   <div>
-                    <span className="block text-[9px] text-dark-charcoal/45 uppercase tracking-[0.35em] mb-1">NATURE HAVEN</span>
+                    <span className="block text-[15px] text-dark-charcoal/85 uppercase tracking-[0.35em] mb-1">NATURE HAVEN</span>
                     <span className="font-serif text-[18px] font-light leading-tight">{sl.phone.greeting[lang]}</span>
                   </div>
                   <div className="w-8 h-8 rounded-full bg-soft-taupe/50 border border-dark-charcoal/10" />
                 </div>
-                <div className="mx-5 mt-4 mb-4 px-3.5 py-2.5 bg-pure-white rounded-full flex gap-2 items-center text-[11px] text-dark-charcoal/40 shadow-sm">
+                <div className="mx-5 mt-4 mb-4 px-3.5 py-2.5 bg-pure-white rounded-full flex gap-2 items-center text-[15px] text-dark-charcoal/85 shadow-sm">
                   <Search size={13} /><span>{sl.phone.search[lang]}</span>
                 </div>
                 <div className="px-5 grid grid-cols-2 gap-2">
