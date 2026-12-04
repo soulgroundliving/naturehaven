@@ -19,9 +19,10 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { parseColor } from '../src/lib/contrastColors.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const SRC = join(__dirname, '../src/lib/timeOfDay.ts');
+const SRC = process.argv[2] ?? join(__dirname, '../src/lib/timeOfDay.ts');
 
 // Worst-case mid-point RGB for each slot's background gradient
 // (sample from the actual CSS gradient used in naturehaven)
@@ -76,11 +77,7 @@ function alphaBlend([r, g, b], alpha, [dr, dg, db]) {
 
 // ── Parser ─────────────────────────────────────────────────────────────────
 
-function parseRgba(str) {
-  const m = str.match(/rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/);
-  if (!m) return null;
-  return { rgb: [+m[1], +m[2], +m[3]], alpha: +m[4] };
-}
+const parseRgba = parseColor;
 
 function parseOpacity(str) {
   const m = str.trim().match(/^([\d.]+)$/);
@@ -166,6 +163,7 @@ for (const [slot, palette] of Object.entries(palettes)) {
   for (const [token, standard] of Object.entries(TOKEN_STANDARDS)) {
     const tokenPalette = palette[token];
     if (!tokenPalette) {
+      anyFail = true;
       rows.push({ slot, token, ratio: null, required: standard, pass: null, note: 'missing' });
       continue;
     }
