@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+﻿import type Lenis from 'lenis';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -22,7 +23,7 @@ const NAV_HERO_TEXT = '#F5F1EA';
 const NAV_HERO_TEXT_MUTED = 'rgba(245,241,234,0.65)';
 
 interface NavigationProps {
-  lenisRef: React.RefObject<any>;
+  lenisRef: React.RefObject<Lenis | null>;
   activeSection: string;
   palette: TimePalette;
 }
@@ -81,6 +82,7 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
   useEffect(() => {
     if (!mobileOpen) return;
     const previousOverflow = document.body.style.overflow;
+    const trigger = mobileTriggerRef.current;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMobileOpen(false);
     };
@@ -91,7 +93,7 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
       window.cancelAnimationFrame(focusFrame);
-      window.requestAnimationFrame(() => mobileTriggerRef.current?.focus());
+      window.requestAnimationFrame(() => trigger?.focus());
     };
   }, [mobileOpen]);
 

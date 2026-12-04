@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PROPERTY } from '@/data/propertyFacts';
+import { createPortal } from 'react-dom';
+import useDialog from '@/hooks/useDialog';
 import { isInAppBrowser } from '@/lib/inAppBrowser';
 
 const COPY = {
@@ -35,10 +37,18 @@ function selectNode(node: HTMLElement | null) {
 // (see src/lib/inAppBrowser.ts) and shows a fallback instead of letting the
 // tap silently fail or hang on a blank page. The dialog offers both paths:
 // a direct link (may or may not work in the webview) and the LINE ID to copy.
+function GuardPanel({ children, onClose, opener }: { children: React.ReactNode; onClose: () => void; opener: HTMLElement | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialog(ref, onClose);
+  useEffect(() => () => { if (opener?.isConnected) opener.focus(); }, [opener]);
+  return createPortal(<div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="line-guard-title" className="fixed inset-0 z-[200] flex items-end justify-center bg-black/50 px-4 pb-6 sm:items-center" onClick={onClose}>{children}</div>, document.body);
+}
+
 export default function LineLinkGuard() {
   const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
   const [copyState, setCopyState] = useState<CopyState>('idle');
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
   const idRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -51,6 +61,7 @@ export default function LineLinkGuard() {
       if (link.hasAttribute('data-line-guard-pass')) return; // the dialog's own "open LINE" link
       if (!/lin\.ee|line\.me/i.test(link.href)) return;
       e.preventDefault();
+      setOpener(link);
       setCopyState('idle');
       setOpen(true);
     };
@@ -58,15 +69,6 @@ export default function LineLinkGuard() {
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
 
   if (!open) return null;
 
@@ -89,13 +91,7 @@ export default function LineLinkGuard() {
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="line-guard-title"
-      className="fixed inset-0 z-[200] flex items-end justify-center bg-black/50 px-4 pb-6 sm:items-center"
-      onClick={() => setOpen(false)}
-    >
+    <GuardPanel onClose={() => setOpen(false)} opener={opener}>
       <div
         className="w-full max-w-sm rounded-2xl bg-pure-white p-6 text-center shadow-2xl"
         onClick={(e) => e.stopPropagation()}
@@ -131,11 +127,11 @@ export default function LineLinkGuard() {
         </p>
         <button
           onClick={() => setOpen(false)}
-          className="mt-1 w-full py-2 font-sans text-xs uppercase tracking-[0.1em] text-dark-charcoal/50"
+          className="mt-1 min-h-11 w-full py-2 font-sans text-xs uppercase tracking-[0.1em] text-dark-charcoal/50"
         >
           {COPY.close[lang]}
         </button>
       </div>
-    </div>
+    </GuardPanel>
   );
 }

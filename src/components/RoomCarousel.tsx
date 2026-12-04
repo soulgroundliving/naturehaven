@@ -80,6 +80,15 @@ export default function RoomCarousel({ className = '' }: { className?: string })
   const [pos, setPos] = useState(1); // track position; 1..count are the real slides
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update(); media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   const activeIndex = ((pos - 1) % count + count) % count;
 
   const next = useCallback(() => setPos((p) => p + 1), []);
@@ -89,11 +98,11 @@ export default function RoomCarousel({ className = '' }: { className?: string })
   // Auto-advance — restarts on every pos change (manual nav resets the clock);
   // holds while paused; skipped for reduced-motion (dots + swipe still work).
   useEffect(() => {
-    if (paused) return;
+    if (paused || userPaused || focusPaused || reducedMotion) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => setPos((p) => p + 1), AUTO_MS);
     return () => window.clearInterval(id);
-  }, [paused, pos]);
+  }, [paused, userPaused, focusPaused, reducedMotion, pos]);
 
   // Landed on a clone → jump to the real twin with animation off.
   const onTransitionEnd = (e: React.TransitionEvent) => {
@@ -140,6 +149,8 @@ export default function RoomCarousel({ className = '' }: { className?: string })
       role="group"
       aria-roledescription="carousel"
       aria-label={lang === 'th' ? 'ภาพจำลองห้องพัก' : 'Residence renders'}
+      onFocusCapture={() => setFocusPaused(true)}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusPaused(false); }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onPointerDown={onPointerDown}
@@ -182,10 +193,11 @@ export default function RoomCarousel({ className = '' }: { className?: string })
         {SLIDES[activeIndex].caption[lang]}
       </div>
 
-      <AiRenderBadge className="absolute bottom-3 right-3 z-10" />
+      <AiRenderBadge className="absolute bottom-16 right-3 z-10" />
+      {!reducedMotion && <button type="button" aria-pressed={userPaused} aria-label={lang === 'th' ? (userPaused ? 'เล่นภาพอัตโนมัติ' : 'หยุดภาพอัตโนมัติ') : (userPaused ? 'Play slideshow' : 'Pause slideshow')} onClick={() => setUserPaused((value) => !value)} className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/65 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><span aria-hidden="true">{userPaused ? '▶' : 'Ⅱ'}</span></button>}
 
       {/* Dots */}
-      <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
+      <div className="absolute bottom-1 left-1/2 z-10 flex -translate-x-1/2 items-center">
         {SLIDES.map((s, i) => (
           <button
             key={s.src}
@@ -193,10 +205,8 @@ export default function RoomCarousel({ className = '' }: { className?: string })
             onClick={() => goTo(i)}
             aria-label={lang === 'th' ? `ไปภาพที่ ${i + 1}` : `Go to render ${i + 1}`}
             aria-current={i === activeIndex}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === activeIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/80'
-            }`}
-          />
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          ><span aria-hidden="true" className={`h-1.5 rounded-full transition-all duration-300 ${i === activeIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/70'}`} /></button>
         ))}
       </div>
     </div>

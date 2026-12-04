@@ -1,78 +1,53 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TR } from '@/lib/translations';
 import { PROPERTY } from '@/data/propertyFacts';
+import { createPortal } from 'react-dom';
+import useDialog from '@/hooks/useDialog';
+import { CONSENT_KEY } from '@/lib/analyticsConsent';
+import { analyticsAllowed, saveAnalyticsChoice } from '@/lib/browserAnalyticsConsent';
 
-const STORAGE_KEY = 'nh_cookie_consent';
+function Preferences({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const opener = useRef(document.activeElement as HTMLElement | null);
+  useDialog(ref, onClose);
+  useEffect(() => () => { if (opener.current?.isConnected) opener.current.focus(); }, []);
+  return createPortal(<div ref={ref} role="dialog" aria-modal="true" aria-labelledby="cookie-preferences-title" tabIndex={-1} className="fixed inset-0 z-[210] flex items-center justify-center p-4 bg-black/30">{children}</div>, document.body);
+}
 
-// PDPA-style notice, not a blocking consent gate — this site sets no
-// tracking cookies (Vercel Web Analytics is cookieless, see src/main.tsx).
-// What it DOES store in the browser is functional only: language preference
-// (localStorage `nh_lang`) and this banner's own dismissal choice
-// (localStorage `nh_cookie_consent`). The copy says exactly that — no
-// generic "we use cookies to improve your experience" line, since that
-// wouldn't be true here.
 export default function CookieConsent() {
   const { lang } = useLanguage();
   const t = TR.cookieNotice;
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try { return !localStorage.getItem(CONSENT_KEY); } catch { return true; }
+  });
   const [showCustomize, setShowCustomize] = useState(false);
-  const [analyticsChecked, setAnalyticsChecked] = useState(true);
+  const [analyticsChecked, setAnalyticsChecked] = useState(false);
 
   useEffect(() => {
-    try {
-      if (!localStorage.getItem(STORAGE_KEY)) setVisible(true);
-    } catch {
-      // Private browsing / storage blocked — can't persist a dismissal flag,
-      // so don't show a notice the visitor could never permanently close.
-    }
+    const open = () => { setAnalyticsChecked(analyticsAllowed()); setVisible(true); setShowCustomize(true); };
+    window.addEventListener('nh-open-consent', open);
+    return () => window.removeEventListener('nh-open-consent', open);
   }, []);
 
   if (!visible) return null;
 
-  const handleAccept = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ analytics: true, functional: true }));
-    } catch {
-      /* ignore */
-    }
-    setVisible(false);
-  };
+  const saveChoice = (analytics: boolean) => { saveAnalyticsChoice(analytics); setVisible(false); setShowCustomize(false); };
+  const handleAccept = () => saveChoice(true);
+  const handleReject = () => saveChoice(false);
+  const handleCustomizeSave = () => saveChoice(analyticsChecked);
 
-  const handleReject = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ analytics: false, functional: true }));
-    } catch {
-      /* ignore */
-    }
-    setVisible(false);
-  };
-
-  // Respects whatever the visitor left the "Analytics" checkbox set to —
-  // unlike a plain Accept/Reject shortcut, this is the one path where the
-  // checkbox state actually matters.
-  const handleCustomizeSave = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ analytics: analyticsChecked, functional: true }));
-    } catch {
-      /* ignore */
-    }
-    setVisible(false);
-  };
-
-  if (showCustomize) {
-    return (
-      <div
-        role="region"
-        aria-label={lang === 'th' ? 'ตั้งค่าการจัดเก็บข้อมูล' : 'Cookie preferences'}
-        className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/30"
-      >
+  return (
+    <>
+      {showCustomize && (
+      <Preferences onClose={() => setShowCustomize(false)}>
         <div className="bg-pure-white rounded-2xl max-w-sm w-full px-6 py-6 font-sans"
           style={{
             boxShadow: '0 12px 32px -8px rgba(31,27,22,0.28), 0 4px 12px rgba(31,27,22,0.12)',
           }}
         >
-          <h2 className="text-base font-semibold text-dark-charcoal mb-4">
+          <h2 id="cookie-preferences-title" className="text-base font-semibold text-dark-charcoal mb-4">
             {lang === 'th' ? 'ตั้งค่าการจัดเก็บข้อมูล' : 'Cookie Preferences'}
           </h2>
 
@@ -137,25 +112,23 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => setShowCustomize(false)}
-              className="flex-1 rounded-full bg-gray-100 hover:bg-gray-200 text-dark-charcoal px-4 py-2 text-[13px] font-medium transition-colors duration-200"
+              className="min-h-11 flex-1 rounded-full bg-gray-100 hover:bg-gray-200 text-dark-charcoal px-4 py-2 text-[13px] font-medium transition-colors duration-200"
             >
               {lang === 'th' ? 'ย้อนกลับ' : 'Back'}
             </button>
             <button
               type="button"
               onClick={handleCustomizeSave}
-              className="flex-1 rounded-full bg-[var(--cta-bg,#3D5A4C)] hover:bg-[var(--cta-bg-hover,#4a6e5d)] text-pure-white px-4 py-2 text-[13px] font-medium transition-colors duration-200"
+              className="min-h-11 flex-1 rounded-full bg-[var(--cta-bg,#3D5A4C)] hover:bg-[var(--cta-bg-hover,#4a6e5d)] text-pure-white px-4 py-2 text-[13px] font-medium transition-colors duration-200"
             >
               {lang === 'th' ? 'บันทึกการตั้งค่า' : 'Save preferences'}
             </button>
           </div>
         </div>
-      </div>
-    );
-  }
-
-  return (
+      </Preferences>
+      )}
     <div
+      hidden={showCustomize}
       role="region"
       aria-label={lang === 'th' ? 'การแจ้งเตือนเรื่องการจัดเก็บข้อมูล' : 'Cookie notice'}
       className="fixed left-4 right-4 sm:right-auto sm:max-w-sm z-[55] bg-pure-white rounded-2xl px-5 py-4 font-sans bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+16px)]"
@@ -178,25 +151,26 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={handleReject}
-          className="rounded-full bg-gray-100 hover:bg-gray-200 text-dark-charcoal px-4 py-2 text-[13px] font-medium transition-colors duration-200"
+          className="min-h-11 rounded-full bg-gray-100 hover:bg-gray-200 text-dark-charcoal px-4 py-2 text-[13px] font-medium transition-colors duration-200"
         >
           {t.reject[lang]}
         </button>
         <button
           type="button"
-          onClick={() => setShowCustomize(true)}
-          className="rounded-full bg-gray-100 hover:bg-gray-200 text-dark-charcoal px-4 py-2 text-[13px] font-medium transition-colors duration-200"
+          onClick={() => { setAnalyticsChecked(analyticsAllowed()); setShowCustomize(true); }}
+          className="min-h-11 rounded-full bg-gray-100 hover:bg-gray-200 text-dark-charcoal px-4 py-2 text-[13px] font-medium transition-colors duration-200"
         >
           {t.customize[lang]}
         </button>
         <button
           type="button"
           onClick={handleAccept}
-          className="rounded-full bg-[var(--cta-bg,#3D5A4C)] hover:bg-[var(--cta-bg-hover,#4a6e5d)] text-pure-white px-4 py-2 text-[13px] font-medium transition-colors duration-200"
+          className="min-h-11 rounded-full bg-[var(--cta-bg,#3D5A4C)] hover:bg-[var(--cta-bg-hover,#4a6e5d)] text-pure-white px-4 py-2 text-[13px] font-medium transition-colors duration-200"
         >
           {t.accept[lang]}
         </button>
       </div>
     </div>
+    </>
   );
 }
