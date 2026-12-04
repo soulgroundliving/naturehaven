@@ -6,6 +6,7 @@ import { PROPERTY } from '@/data/propertyFacts';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TR } from '@/lib/translations';
 import { searchPlaces } from '@/lib/placeSearch';
+import { initialPlacesSnapshot, serializePlacesSnapshot } from '@/lib/placesSnapshot';
 
 // Neighbourhood guide ("ไปไหนดี") — fetches the owner-curated ร้านแนะนำย่าน from the resident app's
 // public /api/places feed (the SAME Firestore source the LINE bot reads → no data drift, and this
@@ -133,7 +134,9 @@ const normalizeFeed = (value: unknown): Feed => {
 
 const PlacesPage: React.FC = () => {
   const { lang } = useLanguage();
-  const [feed, setFeed] = useState<Feed | null>(null);
+  const [feed, setFeed] = useState<Feed | null>(() => {
+    try { const value = initialPlacesSnapshot(); return value ? normalizeFeed(value) : null; } catch { return null; }
+  });
   const [failed, setFailed] = useState(false);
   const [active, setActive] = useState('all');
   const [retryKey, setRetryKey] = useState(0);
@@ -167,7 +170,6 @@ const PlacesPage: React.FC = () => {
       })
       .catch(() => {
         if (!disposed) {
-          setFeed(null);
           setFailed(true);
         }
       })
@@ -300,11 +302,12 @@ const PlacesPage: React.FC = () => {
           )}
 
           <div id="places-results" />
-          {loading && <p className="mt-10 font-sans text-sm sec-text-60" role="status" aria-live="polite">{COPY.loading[lang]}</p>}
+          {feed && <script id="nh-places-snapshot" type="application/json" dangerouslySetInnerHTML={{ __html: serializePlacesSnapshot(feed) }} />}
+          {loading && <div className="mt-10 min-h-[70vh]" role="status" aria-live="polite"><p className="font-sans text-sm sec-text-60">{COPY.loading[lang]}</p><div aria-hidden="true" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="h-64 rounded-2xl border sec-border card-surface" />)}</div></div>}
 
           {failed && (
             <div className="mt-10 flex flex-col items-start gap-3 rounded-2xl border sec-border bg-pure-white/10 p-5 sm:flex-row sm:items-center" role="alert">
-              <p className="font-sans text-sm sec-text-70">{COPY.error[lang]}</p>
+              <p className="font-sans text-sm sec-text-70">{feed ? (lang === 'th' ? 'อัปเดตคู่มือไม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้' : 'Could not refresh the guide. Showing saved information.') : COPY.error[lang]}</p>
               <button
                 type="button"
                 onClick={() => { setFailed(false); setRetryKey((key) => key + 1); }}
@@ -318,7 +321,7 @@ const PlacesPage: React.FC = () => {
           {showFeedEmpty && <p className="mt-10 font-sans text-sm sec-text-60" role="status">{COPY.empty[lang]}</p>}
           {showFilterEmpty && <p className="mt-10 font-sans text-sm sec-text-60" role="status">{query.trim() ? (lang === 'th' ? 'ไม่พบสถานที่ที่ตรงกับคำค้น ลองใช้คำสั้นลงหรือเปลี่ยนหมวด' : 'No places match your search. Try fewer words or another category.') : COPY.noResults[lang]}</p>}
 
-          {feed !== null && !failed && visible.length > 0 && (
+          {feed !== null && visible.length > 0 && (
             <>
               <div className="mb-3 mt-6 flex items-baseline justify-between gap-3 md:mb-0 md:mt-12" aria-live="polite">
                 <p className="font-sans text-sm sec-text-70">{lang === 'th' ? `แสดง ${shown.length} จาก ${visible.length} แห่ง` : `Showing ${shown.length} of ${visible.length} places`}</p>
@@ -431,11 +434,8 @@ const PlaceCard: React.FC<{ place: Place; lang: Lang; id: string }> = ({ place, 
 
 const Row: React.FC<{ icon: string; label: string; v: string }> = ({ icon, label, v }) => (
   <div className="flex min-w-0 items-start gap-2">
-    <span aria-hidden="true" className="flex-none">{icon}</span>
-    <div className="min-w-0">
-      <dt className="sr-only">{label}</dt>
-      <dd className="truncate">{v}</dd>
-    </div>
+    <dt className="sr-only">{label}</dt>
+    <dd className="flex min-w-0 gap-2"><span aria-hidden="true" className="flex-none">{icon}</span><span className="truncate">{v}</span></dd>
   </div>
 );
 

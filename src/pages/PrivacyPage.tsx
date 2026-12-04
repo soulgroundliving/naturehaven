@@ -6,7 +6,7 @@ import { PROPERTY } from '@/data/propertyFacts';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 // This site's OWN privacy policy — scoped to what naturehaven-living.vercel.app
-// itself does (nothing that identifies a visitor). It used to be that the
+// itself does. Analytics uses a temporary provider hash after opt-in. The
 // cookie banner + footer linked straight to the tenant app's privacy.html,
 // which documents an entirely different data set (KYC docs, CCTV, meter
 // readings, gamification, marketplace chat, etc.) that a website visitor
@@ -52,7 +52,7 @@ const PrivacyPage: React.FC = () => {
           {
             h: '3. การวิเคราะห์เว็บไซต์',
             body: [
-              'เราใช้ Vercel Web Analytics ซึ่งเป็นระบบวิเคราะห์แบบไม่ใช้คุกกี้ (cookieless) เก็บเฉพาะสถิติภาพรวม เช่น หน้าที่มีผู้เข้าชมและเว็บไซต์ต้นทางที่พาคุณมา โดยไม่สร้างรหัสระบุตัวตนและไม่ติดตามคุณข้ามเว็บไซต์อื่น',
+              'เราใช้ Vercel Web Analytics ซึ่งเป็นระบบวิเคราะห์แบบไม่ใช้คุกกี้ (cookieless) เก็บเฉพาะสถิติภาพรวม เช่น หน้าที่มีผู้เข้าชมและเว็บไซต์ต้นทางที่พาคุณมา หลังจากคุณอนุญาต ผู้ให้บริการใช้ hash ชั่วคราวที่รีเซ็ตภายใน 24 ชั่วโมง ไม่ใช่รหัสติดตามถาวรข้ามเว็บไซต์ คุณเปลี่ยนตัวเลือกได้ที่ปุ่มตั้งค่าด้านบน',
             ],
           },
           {
@@ -65,7 +65,7 @@ const PrivacyPage: React.FC = () => {
           {
             h: '5. สิทธิ์ของคุณ',
             body: [
-              'เนื่องจากเว็บไซต์นี้ไม่เก็บข้อมูลที่ระบุตัวตนคุณได้ จึงไม่มีข้อมูลส่วนบุคคลให้ขอเข้าถึง แก้ไข หรือลบจากเว็บไซต์นี้โดยตรง',
+              'หากมีคำถามเกี่ยวกับข้อมูลวิเคราะห์ ตัวเลือกของคุณ หรือสิทธิในข้อมูล โปรดติดต่อช่องทางความเป็นส่วนตัวด้านล่าง ข้อมูลการจองและข้อมูลผู้เช่าอยู่ภายใต้นโยบายแอปผู้เช่า',
               'หากต้องการล้างข้อมูลที่เก็บในเบราว์เซอร์ ให้ล้างข้อมูลเว็บไซต์ (site data) ของ naturehaven-living.vercel.app ในการตั้งค่าเบราว์เซอร์ของคุณ หากคำถามเกี่ยวข้องกับข้อมูลผู้เช่าหรือการจอง กรุณาติดต่อผ่าน LINE',
             ],
           },
@@ -96,7 +96,7 @@ const PrivacyPage: React.FC = () => {
           {
             h: '3. Website analytics',
             body: [
-              'We use Vercel Web Analytics, a cookieless analytics system. It records only aggregate statistics — which pages get visited and which sites referred you — without creating an identifier or tracking you across other websites.',
+              'We use Vercel Web Analytics, a cookieless analytics system. It records only aggregate statistics — which pages get visited and which sites referred you — after you allow analytics. The provider uses a temporary hash that resets within 24 hours, rather than a persistent cross-site identifier. You can change your choice using the preferences button above.',
             ],
           },
           {
@@ -109,7 +109,7 @@ const PrivacyPage: React.FC = () => {
           {
             h: '5. Your rights',
             body: [
-              "Because this website doesn't collect data that identifies you, there's no personal data here to request access to, correct, or delete directly.",
+              "Contact us through the privacy channel below with questions about analytics, your choices or data rights. Booking and resident records are covered by the resident-app policy.",
               'To clear what\'s stored in your browser, clear the site data for naturehaven-living.vercel.app in your browser settings. For anything related to tenant or booking data, please reach us on LINE.',
             ],
           },
@@ -136,6 +136,7 @@ const PrivacyPage: React.FC = () => {
             <h1 className="mt-6 font-serif text-[26px] leading-[1.35] sec-text md:text-4xl md:leading-[1.3]">
               {lang === 'th' ? 'นโยบายความเป็นส่วนตัว' : 'Privacy Policy'}
             </h1>
+            <button type="button" onClick={() => window.dispatchEvent(new Event('nh-open-consent'))} className="mt-5 inline-flex min-h-11 items-center rounded-full border sec-border px-5 py-2 font-sans text-sm sec-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green">{lang === 'th' ? 'ตั้งค่าการวิเคราะห์เว็บไซต์' : 'Analytics preferences'}</button>
             <p className="mt-3 font-sans text-[13px] sec-text-60">
               {lang === 'th'
                 ? 'สำหรับเว็บไซต์ naturehaven-living.vercel.app · มีผลบังคับใช้ 31 กรกฎาคม 2569'
