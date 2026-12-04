@@ -67,8 +67,8 @@ const collection: Collection = {
       },
       title: { en: 'The quiet corner', th: 'มุมตู้เย็นเสียงเบา' },
       body: {
-        en: 'A two-door inverter refrigerator — freezer separated, near-silent, frugal with power — set off the bed’s end with a 90 cm walkway. Beside it, a multi-purpose storage cabinet: two grooved doors that open toward the centre, two internal shelves, and a countertop sized for a microwave — for kitchen items or everyday belongings. Light cooking is subject to the conditions below; smoking is only allowed in the designated area.',
-        th: 'ตู้เย็น 2 ประตูแยกช่องแช่แข็ง ระบบอินเวอร์เตอร์ เสียงเบา ประหยัดไฟ ตั้งเยื้องปลายเตียง เว้นทางเดินกว้าง 90 ซม. ข้างกันคือตู้เก็บของอเนกประสงค์ บานเซาะร่อง 2 บานเปิดเข้าหากึ่งกลาง ข้างในมีชั้นวาง 2 ชั้น ด้านบนเป็นเคาน์เตอร์วางไมโครเวฟ ใช้เก็บของครัวหรือของใช้ส่วนตัวก็ได้ ทำอาหารเบา ๆ ได้ตามเงื่อนไขด้านล่าง และสูบบุหรี่ได้เฉพาะพื้นที่ที่จัดไว้ให้',
+        en: 'A refrigerator — set off the bed’s end with a 90 cm walkway. Beside it, a multi-purpose storage cabinet: two grooved doors that open toward the centre, two internal shelves, and a countertop sized for a microwave — for kitchen items or everyday belongings. Light cooking is subject to the conditions below; smoking is only allowed in the designated area.',
+        th: 'ตู้เย็นแยกช่องแช่แข็ง ระบบอินเวอร์เตอร์ เสียงเบา ประหยัดไฟ ตั้งเยื้องปลายเตียง เว้นทางเดินกว้าง 90 ซม. ข้างกันคือตู้เก็บของอเนกประสงค์ บานเซาะร่อง 2 บานเปิดเข้าหากึ่งกลาง ข้างในมีชั้นวาง 2 ชั้น ด้านบนเป็นเคาน์เตอร์วางไมโครเวฟ ใช้เก็บของครัวหรือของใช้ส่วนตัวก็ได้ ทำอาหารเบา ๆ ได้ตามเงื่อนไขด้านล่าง และสูบบุหรี่ได้เฉพาะพื้นที่ที่จัดไว้ให้',
       },
     },
     {
