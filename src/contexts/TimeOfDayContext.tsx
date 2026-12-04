@@ -56,23 +56,17 @@ function applyCSSVars(p: TimePalette) {
 }
 
 export function TimeOfDayProvider({ children }: { children: ReactNode }) {
-  // SSR-safe: start with `day` until mount runs to read clock + query
-  const [overrideSlot, setOverrideSlot] = useState<TimeOfDay | null>(null);
-  const [mounted, setMounted] = useState(false);
+  // createRoot reads browser settings immediately; server rendering keeps day.
+  const [overrideSlot, setOverrideSlot] = useState<TimeOfDay | null>(readQueryOverride);
+  const mounted = typeof window !== 'undefined';
 
   // Live palette — blended from exact clock time, ticks every 60 s
   const [livePalette, setLivePalette] = useState<TimePalette>(() => getContinuousPalette());
 
-  useEffect(() => {
-    const q = readQueryOverride();
-    if (q) setOverrideSlot(q);
-    setMounted(true);
-  }, []);
 
   // When not overridden: set immediately on mount, then refresh every minute
   useEffect(() => {
     if (!mounted || overrideSlot) return;
-    setLivePalette(getContinuousPalette());
     const id = setInterval(() => setLivePalette(getContinuousPalette()), 60_000);
     return () => clearInterval(id);
   }, [mounted, overrideSlot]);
@@ -96,7 +90,10 @@ export function TimeOfDayProvider({ children }: { children: ReactNode }) {
     () => ({
       slot,
       palette,
-      override: setOverrideSlot,
+      override: (next) => {
+        if (next === null) setLivePalette(getContinuousPalette());
+        setOverrideSlot(next);
+      },
       isOverridden: overrideSlot !== null,
     }),
     [slot, palette, overrideSlot]
