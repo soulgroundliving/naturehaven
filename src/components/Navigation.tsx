@@ -9,6 +9,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { TR } from '@/lib/translations';
 import { PROPERTY } from '@/data/propertyFacts';
 import { scrollToTarget } from '@/lib/scrollTo';
+import { startAnchorRequest } from '@/lib/pendingAnchor';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,6 +40,9 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
   const [isPastHero, setIsPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pendingAnchor = useRef<(() => void) | null>(null);
+  const [anchorNotice, setAnchorNotice] = useState<{ href: string; status: 'waiting' | 'unavailable' } | null>(null);
+  useEffect(() => () => pendingAnchor.current?.(), []);
 
   const isOnDarkSection = darkSections.some((id) => activeSection.includes(id));
   const isDark = isOnDarkSection && isPastHero;
@@ -97,10 +101,44 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
     };
   }, [mobileOpen]);
 
-  const scrollTo = (href: string) => {
+  const scrollTo = (href: string, activatedAt: number) => {
+    pendingAnchor.current?.();
     setMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) scrollToTarget(target, lenisRef.current, -80);
+    pendingAnchor.current = startAnchorRequest({
+      readDestination: () => {
+        const target = document.querySelector(href);
+        return target ? Math.max(0, target.getBoundingClientRect().top + window.scrollY - 80) : null;
+      },
+      scroll: destination => scrollToTarget(destination, lenisRef.current),
+      cancelScroll: () => {
+        if (lenisRef.current) lenisRef.current.scrollTo(window.scrollY, { immediate: true });
+        else window.scrollTo({ top: window.scrollY, left: window.scrollX, behavior: 'instant' });
+      },
+      observe: changed => {
+        const mutations = new MutationObserver(changed);
+        mutations.observe(document.body, { childList: true, subtree: true });
+        const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(changed) : null;
+        resize?.observe(document.body);
+        return () => { mutations.disconnect(); resize?.disconnect(); };
+      },
+      onIntent: cancel => {
+        const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+        // An Enter-generated click can run before its keydown reaches Window.
+        // Do not let that same activating event cancel the request it started.
+        const stop = (event: Event) => { if (event.timeStamp > activatedAt) cancel(); };
+        events.forEach(type => window.addEventListener(type, stop, { passive: true }));
+        return () => events.forEach(type => window.removeEventListener(type, stop));
+      },
+      frame: callback => {
+        const id = window.requestAnimationFrame(callback);
+        return () => window.cancelAnimationFrame(id);
+      },
+      deadline: callback => {
+        const id = window.setTimeout(callback, 4000);
+        return () => window.clearTimeout(id);
+      },
+      status: status => setAnchorNotice(status === 'waiting' || status === 'unavailable' ? { href, status } : null),
+    });
   };
 
   return (
@@ -161,7 +199,7 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
-                  onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
+                  onClick={(e) => { e.preventDefault(); scrollTo(link.href, e.timeStamp); }}
                   className={linkClassName}
                   style={linkStyle}
                 >
@@ -184,7 +222,8 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
                   : ''
               }`}
               style={!isPastHero ? { color: NAV_HERO_TEXT_MUTED } : undefined}
-              aria-label="Switch language"
+              aria-label={lang === 'th' ? 'EN · TH — เปลี่ยนภาษา' : 'EN · TH — Switch language'}
+              data-language-toggle
             >
               <span style={{ opacity: lang === 'en' ? 1 : 0.4 }}>EN</span>
               <span className="mx-0.5 opacity-30">·</span>
@@ -253,7 +292,7 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
                   <a
                     key={link.href}
                     href={link.href}
-                    onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
+                    onClick={(e) => { e.preventDefault(); scrollTo(link.href, e.timeStamp); }}
                     className={itemClassName}
                     style={itemStyle}
                   >
@@ -290,7 +329,8 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
               onClick={toggle}
               className="self-start font-sans text-[13px] uppercase tracking-[0.15em]"
               style={{ color: menuText, opacity: 0.6 }}
-              aria-label="Switch language"
+              aria-label={lang === 'th' ? 'EN · TH — เปลี่ยนภาษา' : 'EN · TH — Switch language'}
+              data-language-toggle
             >
               <span style={{ opacity: lang === 'en' ? 1 : 0.4 }}>EN</span>
               <span className="mx-1.5 opacity-30">·</span>
@@ -299,6 +339,18 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
           </div>
         </div>
       </div>
+      {anchorNotice && (
+        <div role="status" className="fixed right-4 top-20 z-[110] max-w-[calc(100vw-2rem)] rounded-xl border sec-border card-surface px-4 py-3 font-sans text-sm sec-text shadow-sm">
+          {anchorNotice.status === 'waiting'
+            ? (lang === 'th' ? 'กำลังเปิดส่วนที่เลือก…' : 'Opening the selected section…')
+            : (lang === 'th' ? 'ยังเปิดส่วนนี้ไม่ได้' : 'This section could not be opened yet.')}
+          {anchorNotice.status === 'unavailable' && (
+            <button type="button" className="ml-3 min-h-11 underline underline-offset-4" onClick={event => scrollTo(anchorNotice.href, event.timeStamp)}>
+              {lang === 'th' ? 'ลองอีกครั้ง' : 'Try again'}
+            </button>
+          )}
+        </div>
+      )}
     </>
   );
 };

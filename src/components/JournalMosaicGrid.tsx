@@ -39,9 +39,11 @@ interface JournalMosaicGridProps {
   /** Hide the category filter row — e.g. a compact homepage teaser that
    * always shows the same few articles and links to /journal for more. */
   showFilters?: boolean;
+  /** Enable only when the leading tile is in the initial viewport. */
+  criticalFirstTile?: boolean;
 }
 
-const JournalMosaicGrid: React.FC<JournalMosaicGridProps> = ({ articles, className = '', showFilters = true }) => {
+const JournalMosaicGrid: React.FC<JournalMosaicGridProps> = ({ articles, className = '', showFilters = true, criticalFirstTile = false }) => {
   const { lang } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
@@ -105,7 +107,8 @@ const JournalMosaicGrid: React.FC<JournalMosaicGridProps> = ({ articles, classNa
               <img
                 src={article.hero}
                 alt={article.heroAlt[lang]}
-                loading="lazy"
+                loading={criticalFirstTile && i === 0 ? 'eager' : 'lazy'}
+                fetchPriority={criticalFirstTile && i === 0 ? 'high' : undefined}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />

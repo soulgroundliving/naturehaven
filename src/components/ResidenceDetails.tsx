@@ -45,7 +45,13 @@ const ESSENTIAL_ICONS = [
 // standalone /residence page (ResidencePage.tsx, page-load animated). One
 // content source so the numbers and copy can't drift between the two.
 // Price, lease terms and pet fee stay visible without repeating them in a summary card.
-const ResidenceDetails: React.FC<{ showInteriorImage?: boolean }> = ({ showInteriorImage = true }) => {
+interface ResidenceDetailsProps {
+  showInteriorImage?: boolean;
+  /** Homepage lives under an H2 section; standalone lives directly under H1. */
+  headingLevel?: 2 | 3;
+}
+const ResidenceDetails: React.FC<ResidenceDetailsProps> = ({ showInteriorImage = true, headingLevel = 3 }) => {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const rootRef = useRef<HTMLDivElement>(null);
   const sqmRef    = useRef<HTMLSpanElement>(null);
   const unitsRef  = useRef<HTMLSpanElement>(null);
@@ -182,9 +188,9 @@ const ResidenceDetails: React.FC<{ showInteriorImage?: boolean }> = ({ showInter
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-6 mb-10 md:mb-16 lg:mb-20">
           {/* Space & Layout */}
           <div className="res-card card-surface backdrop-blur-sm rounded-xl p-6 md:p-12">
-            <h3 className="font-serif text-2xl md:text-[32px] sec-text mb-4">
+            <Heading className="font-serif text-2xl md:text-[32px] sec-text mb-4">
               {r.spaceTitle[lang]}
-            </h3>
+            </Heading>
             <div className="flex items-baseline gap-2 mb-2">
               <span ref={sqmRef} className="font-serif text-6xl md:text-7xl lg:text-[80px] sec-text leading-none">
                 25.2
@@ -206,9 +212,9 @@ const ResidenceDetails: React.FC<{ showInteriorImage?: boolean }> = ({ showInter
 
           {/* Terms */}
           <div className="res-card card-surface backdrop-blur-sm rounded-xl p-6 md:p-12">
-            <h3 className="font-serif text-2xl md:text-[32px] sec-text mb-8">
+            <Heading className="font-serif text-2xl md:text-[32px] sec-text mb-8">
               {r.termsTitle[lang]}
-            </h3>
+            </Heading>
             <ul className="flex flex-col gap-5">
               <li className="flex flex-col gap-1">
                 <span className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em]">{r.contractLabel[lang]}</span>
@@ -266,9 +272,9 @@ const ResidenceDetails: React.FC<{ showInteriorImage?: boolean }> = ({ showInter
             <div className="p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
               <div>
                 <p className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.18em] mb-4">{pw.label[lang]}</p>
-                <h3 id="pets-welcome-heading" className="font-serif text-2xl md:text-[32px] sec-text leading-[1.2]">
+                <Heading id="pets-welcome-heading" className="font-serif text-2xl md:text-[32px] sec-text leading-[1.2]">
                   {pw.title[lang]}
-                </h3>
+                </Heading>
                 <p className="mt-3 font-sans text-base font-light leading-relaxed sec-text-80">{pw.species[lang]}</p>
               </div>
               <p className="flex shrink-0 items-end gap-3 md:max-w-xs" data-pet-weight>
@@ -321,10 +327,10 @@ const ResidenceDetails: React.FC<{ showInteriorImage?: boolean }> = ({ showInter
         {/* In-Room Essentials */}
         <details className="essentials-card group card-surface backdrop-blur-sm rounded-xl p-6 md:p-10" onToggle={() => ScrollTrigger.refresh()}>
           <summary className="min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">
-            <h3 className="flex min-h-11 items-center justify-between gap-4 font-serif text-2xl md:text-[32px] sec-text">
+            <Heading className="flex min-h-11 items-center justify-between gap-4 font-serif text-2xl md:text-[32px] sec-text">
               {r.essentialsTitle[lang]}
               <ChevronDown size={20} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" />
-            </h3>
+            </Heading>
           </summary>
           <p className="mt-6 font-sans text-base italic sec-text-70 mb-6 md:mb-8">
             {r.essentialsSub[lang]}

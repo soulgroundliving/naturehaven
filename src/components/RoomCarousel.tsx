@@ -72,7 +72,7 @@ const SWIPE_THRESHOLD = 40; // px of horizontal travel before a release counts a
 // (seamless — the clone looks identical to the real slide it mirrors), then on
 // transitionend snap WITHOUT animation to the matching real position. No
 // backward "rewind" when wrapping past the end.
-export default function RoomCarousel({ className = '' }: { className?: string }) {
+export default function RoomCarousel({ className = '', criticalFirstSlide = false }: { className?: string; criticalFirstSlide?: boolean }) {
   const { lang } = useLanguage();
   const count = SLIDES.length;
   const track = [SLIDES[count - 1], ...SLIDES, SLIDES[0]];
@@ -177,6 +177,7 @@ export default function RoomCarousel({ className = '' }: { className?: string })
               src={s.src}
               alt={s.alt[lang]}
               loading={i === 1 ? 'eager' : 'lazy'}
+              fetchPriority={criticalFirstSlide && i === 1 ? 'high' : undefined}
               draggable={false}
               className="h-full w-full object-contain select-none"
             />

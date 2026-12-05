@@ -57,7 +57,8 @@ const JournalShell: React.FC<{ children: ReactNode }> = ({ children }) => {
               type="button"
               onClick={toggle}
               className="group -mr-1 flex min-h-11 shrink-0 items-center gap-0.5 px-1 font-sans text-[10px] uppercase tracking-[0.06em] sm:tracking-[0.1em]"
-              aria-label="Switch language"
+              aria-label={lang === 'th' ? 'EN · TH — เปลี่ยนภาษา' : 'EN · TH — Switch language'}
+              data-language-toggle
             >
               <span className={lang === 'en' ? 'text-dark-charcoal underline underline-offset-4' : 'text-dark-charcoal/70 transition-colors duration-300 group-hover:text-dark-charcoal'}>EN</span>
               <span aria-hidden="true" className="text-dark-charcoal/40">·</span>
