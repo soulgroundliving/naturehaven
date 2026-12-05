@@ -9,9 +9,9 @@ import { brotliCompress, gzip, constants as zlibConstants } from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-export const PREVIEW_ORIGIN = 'https://naturehaven-ll6abh1pf-soulgroundlivings-projects.vercel.app';
+export const PREVIEW_ORIGIN = 'https://naturehaven-juyscrd1m-soulgroundlivings-projects.vercel.app';
 export const ORIGIN = 'http://127.0.0.1:4179';
-export const PREVIEW_SOURCE_SHA = 'bd5532c599250fceefffd99b0ea46d650cf8d5b6';
+export const PREVIEW_SOURCE_SHA = 'eb46980e34cba1a3eeac20412c1ae5bd3f89e3a9';
 export const LIGHTHOUSE_VERSION = '13.7.0';
 export const ROUTES = Object.freeze([
   '/', '/residence', '/journal', '/links', '/places', '/privacy',
