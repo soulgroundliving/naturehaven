@@ -1,8 +1,8 @@
-name: CI artifact lab certification v2
+name: CI artifact lab certification v3
 
 on:
   push:
-    branches: ['review/performance-certification-2026-12-05']
+    branches: ['review/loading-accessibility-2026-12-05']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   certify:
-    if: github.ref == 'refs/heads/review/performance-certification-2026-12-05'
+    if: github.ref == 'refs/heads/review/loading-accessibility-2026-12-05'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -43,8 +43,8 @@ jobs:
           node --version > artifacts/certification/checks/node-version.txt
       - name: Verify application equals the reviewed Preview source
         run: |
-          git merge-base --is-ancestor bd5532c599250fceefffd99b0ea46d650cf8d5b6 HEAD
-          git diff --exit-code bd5532c599250fceefffd99b0ea46d650cf8d5b6 HEAD -- . ':!tools/certification/**' ':!.github/workflows/audit-certification.yml'
+          git merge-base --is-ancestor eb46980e34cba1a3eeac20412c1ae5bd3f89e3a9 HEAD
+          git diff --exit-code eb46980e34cba1a3eeac20412c1ae5bd3f89e3a9 HEAD -- . ':!tools/certification/**' ':!.github/workflows/audit-certification.yml'
       - name: Install locked application dependencies
         run: npm ci --ignore-scripts 2>&1 | tee artifacts/certification/checks/install.log
       - name: Lint
