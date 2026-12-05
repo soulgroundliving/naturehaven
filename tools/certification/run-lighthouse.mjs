@@ -4,12 +4,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createServer } from 'node:http';
+import { promisify } from 'node:util';
+import { brotliCompress, gzip, constants as zlibConstants } from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-export const PREVIEW_ORIGIN = 'https://naturehaven-8mzlg25ec-soulgroundlivings-projects.vercel.app';
+export const PREVIEW_ORIGIN = 'https://naturehaven-ll6abh1pf-soulgroundlivings-projects.vercel.app';
 export const ORIGIN = 'http://127.0.0.1:4179';
-export const PREVIEW_SOURCE_SHA = 'd047d9617434b21d1dfa54a28ef514e5e1b1c887';
+export const PREVIEW_SOURCE_SHA = 'bd5532c599250fceefffd99b0ea46d650cf8d5b6';
 export const LIGHTHOUSE_VERSION = '13.7.0';
 export const ROUTES = Object.freeze([
   '/', '/residence', '/journal', '/links', '/places', '/privacy',
@@ -57,17 +59,39 @@ export function assertReport(lhr, expectedUrl) {
   for (const category of CATEGORIES) if (!Number.isFinite(lhr.categories?.[category]?.score) || lhr.categories[category].score < 0 || lhr.categories[category].score > 1) throw new Error(`Missing ${category} score`);
 }
 
-async function execute(command, args, timeout) {
+export async function execute(command, args, timeout, graceMs = 10_000) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'], env: process.env });
-    let output = '';
+    let output = '', timedOut = false, forced = false, finished = false;
+    let forceTimer, finalTimer;
+    const cleanup = () => { clearTimeout(timer); clearTimeout(forceTimer); clearTimeout(finalTimer); };
+    const finish = (error, result) => {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      error ? reject(error) : resolve(result);
+    };
+    const timeoutError = (code, signal, cliExited) => Object.assign(new Error('CLI timed out after ' + timeout + 'ms; collection stopped for process isolation'), {
+      output, timedOut: true, cleanup: { cliPid: child.pid, cliExited, code, signal, forced,
+        chromeCleanup: 'Lighthouse/chrome-launcher receives SIGTERM; descendant exit not independently verified. No subsequent audit is allowed.' },
+    });
     child.stdout.on('data', chunk => { output += chunk; });
     child.stderr.on('data', chunk => { output += chunk; });
-    const timer = setTimeout(() => { child.kill('SIGTERM'); reject(Object.assign(new Error(`CLI timed out after ${timeout}ms`), { output })); }, timeout);
-    child.once('error', error => { clearTimeout(timer); reject(error); });
-    child.once('close', code => { clearTimeout(timer); resolve({ code, output }); });
+    const timer = setTimeout(() => {
+      timedOut = true;
+      // Signal only this owned CLI. Its pinned chrome-launcher handles SIGTERM.
+      child.kill('SIGTERM');
+      forceTimer = setTimeout(() => {
+        forced = true;
+        child.kill('SIGKILL');
+        finalTimer = setTimeout(() => finish(timeoutError(null, null, false)), 5_000);
+      }, graceMs);
+    }, timeout);
+    child.once('error', error => finish(error));
+    child.once('close', (code, signal) => timedOut ? finish(timeoutError(code, signal, true)) : finish(null, { code, output }));
   });
 }
+
 async function preflight(url) {
   assertTarget(url);
   // Do not follow a redirect to production, SSO or another host.
@@ -88,6 +112,8 @@ async function preflight(url) {
     } finally { await reader.cancel(); }
   }
   return { url, status: response.status, ...assertPage({ url, status: response.status, html, contentType: response.headers.get('content-type') }),
+    deliveryHeaders: { contentEncoding: response.headers.get('content-encoding'), contentLength: response.headers.get('content-length'),
+      vary: response.headers.get('vary'), cacheControl: response.headers.get('cache-control') },
     xRobotsTag: response.headers.get('x-robots-tag'),
     robotsMeta: [...html.matchAll(/<meta\b[^>]*name=["']robots["'][^>]*>/gi)].map(match => match[0]),
     canonical: html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0] ?? null };
@@ -112,6 +138,47 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',
   '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.glb': 'model/gltf-binary', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
+
+export const DELIVERY_MODEL = Object.freeze({ id: 'local-text-compression-v2',
+  description: 'Loopback only: text negotiated br(quality5)/gzip(level6)/identity; HTTP no-store unchanged; not Vercel/CDN/cache delivery.',
+  comparison: 'New delivery model: do not interpret differences from uncompressed-v1 as application-only improvements.' });
+const compressBrotli = promisify(brotliCompress);
+const compressGzip = promisify(gzip);
+const TEXT_TYPES = /^(?:text\/|application\/(?:json|xml|javascript)|image\/svg\+xml)/i;
+
+// RFC9110 section12.5.3: absent/empty field can safely receive identity;
+// named codings override wildcard. Identity is an acceptable fallback unless
+// excluded; an explicit identity preference competes with listed codings.
+export function negotiateEncoding(header, compressible = true) {
+  if (header === undefined || !header.trim()) return 'identity';
+  const weights = new Map();
+  for (const entry of header.split(',')) {
+    const [rawToken, ...parameters] = entry.trim().toLowerCase().split(';');
+    const token = rawToken.trim();
+    if (!token) continue;
+    let quality = 1;
+    for (const parameter of parameters) {
+      const match = parameter.trim().match(/^q\s*=\s*(.*)$/);
+      if (match) quality = /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.test(match[1]) ? Number(match[1]) : 0;
+    }
+    weights.set(token, Math.max(weights.get(token) ?? 0, quality));
+  }
+  const quality = coding => weights.get(coding) ?? weights.get('*') ?? 0;
+  const accepted = compressible ? ['br', 'gzip'].map(coding => ({ coding, q: quality(coding) })).filter(item => item.q > 0) : [];
+  if (weights.has('identity')) accepted.push({ coding: 'identity', q: weights.get('identity') });
+  accepted.sort((a, b) => b.q - a.q);
+  if (accepted[0]?.q > 0) return accepted[0].coding;
+  return (weights.get('identity') ?? (weights.get('*') === 0 ? 0 : 1)) > 0 ? 'identity' : null;
+}
+export async function representation(body, contentType, acceptEncoding) {
+  const encoding = negotiateEncoding(acceptEncoding, TEXT_TYPES.test(contentType));
+  if (encoding === null) return null;
+  const encoded = encoding === 'br' ? await compressBrotli(body, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 5 } })
+    : encoding === 'gzip' ? await compressGzip(body, { level: 6 }) : body;
+  return { body: encoded, headers: { 'Content-Type': contentType, 'Content-Length': encoded.length,
+    'Cache-Control': 'no-store', Vary: 'Accept-Encoding', ...(encoding === 'identity' ? {} : { 'Content-Encoding': encoding }) } };
+}
+
 export async function serveBuild(directory) {
   const root = await fs.realpath(directory);
   // Require all 18 actual SSG files; never fall back to the homepage shell.
@@ -132,10 +199,12 @@ export async function serveBuild(directory) {
       const stat = await fs.stat(file);
       if (!stat.isFile()) { response.writeHead(404).end(); return; }
       const body = await fs.readFile(file);
-      // Deliberately do not pretend these are Vercel delivery headers.
-      response.writeHead(200, { 'Content-Type': MIME[path.extname(file)] ?? 'application/octet-stream',
-        'Content-Length': body.length, 'Cache-Control': 'no-store' });
-      response.end(request.method === 'HEAD' ? undefined : body);
+      const selected = await representation(body, MIME[path.extname(file)] ?? 'application/octet-stream', request.headers['accept-encoding']);
+      if (!selected) {
+        response.writeHead(406, { Vary: 'Accept-Encoding', 'Content-Length': 0, 'Cache-Control': 'no-store' }).end(); return;
+      }
+      response.writeHead(200, selected.headers);
+      response.end(request.method === 'HEAD' ? undefined : selected.body);
     } catch { response.writeHead(404).end(); }
   });
   await new Promise((resolve, reject) => {
@@ -146,12 +215,14 @@ export async function serveBuild(directory) {
 }
 
 export async function main() {
-  const plan = { scope: 'CI-built artifact lab; not Preview delivery, production, field data or physical iPhone/Safari', origin: ORIGIN, previewOrigin: PREVIEW_ORIGIN, previewSourceSha: PREVIEW_SOURCE_SHA, routes: ROUTES, devices: ['mobile', 'desktop'], runs: RUNS, total: ROUTES.length * 2 * RUNS };
+  const plan = { deliveryModel: DELIVERY_MODEL, scope: 'CI-built artifact lab; not Preview delivery, production, field data or physical iPhone/Safari', origin: ORIGIN, previewOrigin: PREVIEW_ORIGIN, previewSourceSha: PREVIEW_SOURCE_SHA, routes: ROUTES, devices: ['mobile', 'desktop'], runs: RUNS, total: ROUTES.length * 2 * RUNS };
   if (process.argv.includes('--check-plan')) { console.log(JSON.stringify(plan, null, 2)); return; }
   if (process.argv.length > 2) throw new Error('No target overrides accepted; only --check-plan is supported');
   if (process.platform !== 'linux') throw new Error('Certification requires the authorized Linux CI runner');
-  const outputDir = path.resolve('artifacts/certification/lighthouse');
-  await fs.mkdir(outputDir, { recursive: true });
+  const outputDir = path.resolve('artifacts/certification/lighthouse-compressed-v2');
+  await fs.mkdir(path.dirname(outputDir), { recursive: true });
+  // Fail rather than overwrite any previous evidence, including a partial run.
+  await fs.mkdir(outputDir);
   const chrome = process.env.CHROME_PATH;
   const cli = process.env.LIGHTHOUSE_CLI;
   if (!chrome || !cli) throw new Error('CHROME_PATH and LIGHTHOUSE_CLI are required');
@@ -164,6 +235,7 @@ export async function main() {
   const metadata = { ...plan, startedAt: new Date().toISOString(), node: process.version, chrome: chromeVersion.output.trim(),
     runnerOs: process.env.RUNNER_OS, runnerImage: process.env.ImageVersion, workflowSha: process.env.GITHUB_SHA,
     freshStorage: 'Lighthouse CLI default storage reset; separate CLI/browser per run; no consent seeding',
+    timeoutIsolation: '120s CLI budget; wait10s for SIGTERM cleanup, then kill only owned CLI if necessary. Stop entire collection after timeout; no skipped audits or blanket Chrome process kills.',
     scoring: 'Per-category scores are fractions 0..1. No category averaging or fabricated overall /10 rating. Lab emulation is not physical iPhone/Safari or field CWV.' };
   await fs.writeFile(path.join(outputDir, 'metadata.json'), JSON.stringify(metadata, null, 2));
   const server = await serveBuild(path.resolve('dist'));
@@ -172,7 +244,7 @@ export async function main() {
   const save = async () => {
     const summary = summarize(records, preflights);
     await fs.writeFile(path.join(outputDir, 'summary.json'), JSON.stringify({ metadata, preflights, records, pages: summary }, null, 2));
-    const lines = ['# Lighthouse CI artifact lab results', '', metadata.scoring, '', `Preview provenance only: ${PREVIEW_ORIGIN} at ${PREVIEW_SOURCE_SHA}. Scores measure the CI-built artifact over loopback, not this protected Preview.`, '',
+    const lines = ['# Lighthouse CI artifact lab results', '', DELIVERY_MODEL.description, '', DELIVERY_MODEL.comparison, '', metadata.scoring, '', `Preview provenance only: ${PREVIEW_ORIGIN} at ${PREVIEW_SOURCE_SHA}. Scores measure the CI-built artifact over loopback, not this protected Preview.`, '',
       '| Route | Device | Valid runs | Performance median/worst | Accessibility median/worst | Best practices median/worst | SEO median/worst |',
       '|---|---|---:|---:|---:|---:|---:|'];
     const score = value => value === null ? '—' : (value * 100).toFixed(1);
@@ -212,7 +284,13 @@ export async function main() {
             savingsMs: audit.details?.overallSavingsMs, savingsBytes: audit.details?.overallSavingsBytes })), warnings: lhr.runWarnings ?? [] });
     } catch (error) {
       if (error.output) await fs.writeFile(`${base}.log`, error.output);
-      records.push({ route, device, run, valid: false, error: error.message });
+      records.push({ route, device, run, valid: false, error: error.message, timedOut: error.timedOut ?? false, cleanup: error.cleanup });
+      if (error.timedOut) {
+        metadata.stoppedAt = new Date().toISOString();
+        metadata.stopReason = 'Timeout: browser descendant cleanup cannot be independently certified; later runs not collected.';
+        await save();
+        throw error;
+      }
     }
     await save();
     console.log(`[certification] ${route} ${device} ${run}/3: ${records.at(-1).valid ? 'collected' : 'FAILED'}`);
