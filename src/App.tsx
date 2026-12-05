@@ -108,11 +108,25 @@ function App() {
     if (SECTION_IDS.includes(window.location.hash.slice(1))) return;
     window.scrollTo(0, 0);
     let frame = 0;
-    const pinTop = () => {
-      window.scrollTo(0, 0);
-      if (frame++ < 60) requestAnimationFrame(pinTop);
+    let pinFrame: number | undefined;
+    let stopped = false;
+    const takeover = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    const stopPin = () => {
+      stopped = true;
+      if (pinFrame !== undefined) window.cancelAnimationFrame(pinFrame);
+      takeover.forEach(type => window.removeEventListener(type, stopPin));
     };
-    requestAnimationFrame(pinTop);
+    const pinTop = () => {
+      if (stopped) return;
+      window.scrollTo(0, 0);
+      if (frame++ < 60) pinFrame = window.requestAnimationFrame(pinTop);
+      else stopPin();
+    };
+    // Safari restoration protection yields as soon as a visitor acts. Otherwise
+    // its next frame can undo an early menu click or the visitor's own scroll.
+    takeover.forEach(type => window.addEventListener(type, stopPin, { passive: true, once: true }));
+    pinFrame = window.requestAnimationFrame(pinTop);
+    return stopPin;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
