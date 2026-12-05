@@ -196,6 +196,7 @@ export const TR = {
       en: 'Not a spec sheet — a lookbook. Every considered detail of the residence, arranged as five small collections you can wander through, one at a time.',
       th: 'ไม่ใช่ตารางสเปก แต่คือรายละเอียดที่เราคิดไว้ ห้าเรื่อง ค่อย ๆ เปิดดูทีละเรื่อง',
     },
+    previewDetails: { en: 'A closer look', th: 'ดูแนวคิดและรายละเอียด' },
     collectionWord: { en: 'Collection', th: 'คอลเลกชัน' },
     openCollection: { en: 'View the collection', th: 'เปิดดูคอลเลกชัน' },
     backToLookbook: { en: 'The Lookbook', th: 'The Lookbook' },
@@ -232,6 +233,8 @@ export const TR = {
     scroll: { en: 'Scroll to explore', th: 'เลื่อนเพื่อสำรวจ' },
   },
   about: {
+    filmEntry: { en: 'What is Nature Haven — concept film · 26 seconds', th: 'What is Nature Haven — ดูคลิปแนวคิด · 26 วินาที' },
+    filmCaption: { en: 'A concept film with AI visualizations · Coming Soon 2027', th: 'คลิปแนวคิดและภาพจำลองด้วย AI · Coming Soon 2027' },
     philosophyLabel: { en: 'Our Philosophy', th: 'ปรัชญาของเรา' },
     philosophyHeadline: {
       en: 'True comfort is\nnever excessive.',
