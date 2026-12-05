@@ -1,0 +1,46 @@
+[
+  {
+    "style": "italic",
+    "subset": "latin-ext",
+    "sourceUrl": "https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFhOHM81r4j6k0gjAW3mujVU2B2G_VB3vD2xWr53BJl.woff2",
+    "localUrl": "/assets/fonts/dm-serif-display-v17-italic-latin-ext-432390010167.woff2",
+    "sha256": "432390010167ff2a4377385f17789727e52fbfcfd8d4b810bbfaf5f60e032e7f",
+    "bytes": 7244,
+    "family": "DM Serif Display",
+    "weight": 400,
+    "display": "swap"
+  },
+  {
+    "style": "italic",
+    "subset": "latin",
+    "sourceUrl": "https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFhOHM81r4j6k0gjAW3mujVU2B2G_VB0PD2xWr53A.woff2",
+    "localUrl": "/assets/fonts/dm-serif-display-v17-italic-latin-94b0e8fc568c.woff2",
+    "sha256": "94b0e8fc568c1361f31de02a91297adf78a5a926f4a86932f22643e504cd012f",
+    "bytes": 17660,
+    "family": "DM Serif Display",
+    "weight": 400,
+    "display": "swap"
+  },
+  {
+    "style": "normal",
+    "subset": "latin-ext",
+    "sourceUrl": "https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFnOHM81r4j6k0gjAW3mujVU2B2G_5x0vrx52jJ3Q.woff2",
+    "localUrl": "/assets/fonts/dm-serif-display-v17-normal-latin-ext-dfea1d6549e7.woff2",
+    "sha256": "dfea1d6549e78df6e55d942c1d1eba5e2f809496205bc0b3a9d684f268b60011",
+    "bytes": 6800,
+    "family": "DM Serif Display",
+    "weight": 400,
+    "display": "swap"
+  },
+  {
+    "style": "normal",
+    "subset": "latin",
+    "sourceUrl": "https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFnOHM81r4j6k0gjAW3mujVU2B2G_Bx0vrx52g.woff2",
+    "localUrl": "/assets/fonts/dm-serif-display-v17-normal-latin-f273cf2c9ce9.woff2",
+    "sha256": "f273cf2c9ce9bc7d6b0f4fcb8aee72f8cf5a249991308b6a144217e0760c5d3f",
+    "bytes": 17844,
+    "family": "DM Serif Display",
+    "weight": 400,
+    "display": "swap"
+  }
+]
