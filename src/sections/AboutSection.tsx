@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TR } from '@/lib/translations';
 import RoomCarousel from '@/components/RoomCarousel';
+import FilmDialog from '@/components/FilmDialog';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +14,8 @@ const AboutSection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { lang } = useLanguage();
   const a = TR.about;
+  const [filmOpen, setFilmOpen] = useState(false);
+  const filmTriggerRef = useRef<HTMLButtonElement>(null);
 
   useGSAP(
     () => {
@@ -83,6 +86,12 @@ const AboutSection: React.FC = () => {
         <p className="ph-anim font-sans text-[15px] font-light sec-text-70 leading-relaxed mt-7 max-w-[440px]">
           {a.philosophyBody[lang]}
         </p>
+        <div className="ph-anim mt-5 max-w-[440px]">
+          <button ref={filmTriggerRef} type="button" onClick={() => setFilmOpen(true)} aria-haspopup="dialog" className="inline-flex min-h-11 items-center gap-3 text-left font-sans text-sm sec-text underline decoration-sage-green/50 underline-offset-4 hover:text-sage-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">
+            <span aria-hidden="true" className="text-xs">▶</span><span>{a.filmEntry[lang]}</span>
+          </button>
+          <p className="mt-1 font-sans text-xs leading-relaxed sec-text-60">{a.filmCaption[lang]}</p>
+        </div>
       </div>
 
       {/* About Block — capped, centred editorial columns. The image frame is
@@ -128,6 +137,9 @@ const AboutSection: React.FC = () => {
           </Link>
         </div>
       </div>
+      <FilmDialog open={filmOpen} onClose={() => setFilmOpen(false)} triggerRef={filmTriggerRef}
+        src="/assets/links/what-is-nature-haven.mp4" poster="/assets/links/what-is-nature-haven-poster.webp"
+        title={TR.links.filmTitle[lang]} closeLabel={TR.links.filmClose[lang]} />
     </section>
   );
 };
