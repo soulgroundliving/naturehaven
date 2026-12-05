@@ -8,12 +8,12 @@ import { TimeOfDayProvider } from '@/contexts/TimeOfDayContext'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 // Brand typography — IBM Plex Sans Thai Looped (Thai + Latin in one family),
 // self-hosted via @fontsource. Same face as the resident app: one brand, one
-// voice. DM Serif Display (wordmark / EN display only) still loads from
-// Google Fonts in index.html.
+// voice. DM Serif Display uses the identical Google Fonts v17 files locally.
 import '@fontsource/ibm-plex-sans-thai-looped/300.css'
 import '@fontsource/ibm-plex-sans-thai-looped/400.css'
 import '@fontsource/ibm-plex-sans-thai-looped/500.css'
 import '@fontsource/ibm-plex-sans-thai-looped/600.css'
+import './styles/dm-serif-display.css'
 import './index.css'
 import App from './App.tsx'
 import ScrollToTop from '@/components/ScrollToTop'
