@@ -44,11 +44,11 @@ const ResidencePage: React.FC = () => {
               {r.sectionHeadline[lang]}
             </h1>
 
-            <RoomCarousel className="mt-8 h-[50vh] rounded-xl md:h-[60vh]" />
+            <RoomCarousel criticalFirstSlide className="mt-8 h-[50vh] rounded-xl md:h-[60vh]" />
           </div>
         </div>
 
-        <ResidenceDetails showInteriorImage={false} />
+        <ResidenceDetails showInteriorImage={false} headingLevel={2} />
 
         <div className="container-main pt-12 pb-12 md:pt-16 md:pb-20">
           <div className="mx-auto w-full max-w-[900px]">
