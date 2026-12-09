@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { startAnchorRequest, type AnchorStatus } from '../../src/lib/pendingAnchor.ts';
 
-function harness(initial: number | null) {
+function harness(initial: number | null, moveImmediately = true) {
   let destination = initial;
+  let position = 0;
   let changed = () => {};
   let intent = () => {};
   let frame = () => {};
@@ -13,7 +14,8 @@ function harness(initial: number | null) {
   const disposed = { observer: 0, intent: 0, deadline: 0, frame: 0, scroll: 0 };
   const cancel = startAnchorRequest({
     readDestination: () => destination,
-    scroll: top => scrolls.push(top),
+    readPosition: () => position,
+    scroll: top => { scrolls.push(top); if (moveImmediately) position = top; },
     cancelScroll: () => { disposed.scroll++; },
     observe: callback => { changed = callback; return () => { disposed.observer++; }; },
     onIntent: callback => { intent = callback; return () => { disposed.intent++; }; },
@@ -24,6 +26,7 @@ function harness(initial: number | null) {
   return {
     cancel, scrolls, states, disposed,
     destination: (value: number | null) => { destination = value; },
+    position: (value: number) => { position = value; },
     change: () => changed(), tick: () => frame(), intent: () => intent(), expire: () => deadline(),
   };
 }
@@ -43,6 +46,22 @@ test('a cold missing anchor is retained, then follows content inserted above it'
   assert.equal(h.disposed.intent, 1);
   assert.equal(h.disposed.deadline, 1);
   assert.equal(h.disposed.scroll, 0, 'normal completion must allow its final smooth scroll to finish');
+});
+
+test('a present but unreached destination stays pending without restarting its animation', () => {
+  const h = harness(12000, false);
+  assert.deepEqual(h.states, ['waiting']);
+  h.position(1315); h.tick(); h.tick();
+  assert.deepEqual(h.scrolls, [12000]);
+  assert.deepEqual(h.states, ['waiting'], 'progress polling must not repeatedly render the same notice');
+  h.expire();
+  assert.equal(h.states.at(-1), 'unavailable');
+  assert.equal(h.disposed.scroll, 1, 'stop the failed owned animation rather than pulling the page after timeout');
+  const arrived = harness(12000, false);
+  arrived.position(11999); arrived.tick();
+  assert.equal(arrived.states.at(-1), 'aligned');
+  arrived.expire();
+  assert.equal(arrived.disposed.scroll, 0, 'normal alignment must not be cancelled');
 });
 
 test('new user intent or superseding navigation cancels observers, timer and queued alignment', () => {
