@@ -84,7 +84,7 @@ const AboutSection: React.FC = () => {
           ))}
         </h2>
         <p className="ph-anim font-sans text-[15px] font-light sec-text-70 leading-relaxed mt-7 max-w-[440px]">
-          {a.philosophyBody[lang]}
+          {lang === 'th' ? <>{a.philosophyBody.th.slice(0, -'ในวันที่ไม่ต้องรีบ'.length)}<wbr/><span className="inline-block whitespace-nowrap">ในวันที่ไม่ต้องรีบ</span></> : a.philosophyBody[lang]}
         </p>
         <div className="ph-anim mt-5 max-w-[440px]">
           <button ref={filmTriggerRef} type="button" onClick={() => setFilmOpen(true)} aria-haspopup="dialog" className="inline-flex min-h-11 items-center gap-3 text-left font-sans text-sm sec-text underline decoration-sage-green/50 underline-offset-4 hover:text-sage-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">
