@@ -1,7 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import Lenis from 'lenis';
+import InstalledLenis from 'lenis';
+import { pathToFileURL } from 'node:url';
 import { scrollToTarget, stopScroll } from '../../src/lib/scrollTo.ts';
+const Lenis = process.env.LENIS_COMPAT_FILE
+  ? (await import(pathToFileURL(process.env.LENIS_COMPAT_FILE).href)).default
+  : InstalledLenis;
 
 function cachedScroller() {
   let limit = 1315;
@@ -21,20 +25,23 @@ test('a newly mounted long page refreshes dimensions before a destination can be
 
 test('cancellation stops the old tween even when resize already set the target to the actual position', () => {
   const previous = globalThis.window;
-  const lenis = cachedScroller();
+  const lenis = Object.assign(Object.create(Lenis.prototype), cachedScroller());
   let tweenRunning = true;
+  lenis.updateClassName = () => {};
   Object.assign(lenis, {
-    actualScroll: 6000,
+    options: { autoToggle: false, orientation: 'vertical', wrapper: { scrollY: 6000 } },
     targetScroll: 12450,
     animatedScroll: 5900,
     velocity: 100,
     lastVelocity: 90,
     isLocked: true,
+    _isManuallyLocked: false,
     isScrolling: 'smooth',
     animate: { stop() { tweenRunning = false; } },
     emit() {},
-    internalReset: Lenis.prototype.internalReset,
-    reset() { this.calls.push('reset'); Lenis.prototype.reset.call(this); },
+    isStopped: false,
+    stop() { this.calls.push('stop'); Lenis.prototype.stop.call(this); },
+    start() { this.calls.push('start'); Lenis.prototype.start.call(this); },
     resize() { this.calls.push('resize'); this.animatedScroll = this.targetScroll = this.actualScroll; },
     scrollTo(top, options) {
       // Lenis checks equality before its immediate branch, leaving the old tween alive.
@@ -46,14 +53,21 @@ test('cancellation stops the old tween even when resize already set the target t
     globalThis.window = { scrollY: 6000 };
     stopScroll(lenis);
     assert.equal(tweenRunning, false);
-    assert.deepEqual(lenis.calls, ['resize', 'reset']);
+    assert.deepEqual(lenis.calls, ['resize', 'stop', 'start']);
     assert.equal(lenis.targetScroll, 6000);
     assert.equal(lenis.velocity, 0);
     assert.equal(lenis.isLocked, false);
+    assert.equal(lenis.isStopped, false);
   } finally {
     if (previous === undefined) delete globalThis.window;
     else globalThis.window = previous;
   }
+});
+
+test('cancelling does not start a Lenis instance another owner intentionally stopped', () => {
+  const calls = [];
+  stopScroll({ isStopped: true, resize() { calls.push('resize'); }, stop() { calls.push('stop'); }, start() { calls.push('start'); } });
+  assert.deepEqual(calls, ['resize', 'stop']);
 });
 
 test('native cancellation holds both coordinates instantly instead of starting another smooth scroll', () => {
