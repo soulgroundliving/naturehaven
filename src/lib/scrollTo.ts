@@ -31,13 +31,15 @@ export function scrollToTarget(target: Element | number, lenis: Lenis | null, of
 
 /** Stop only an explicitly owned animation at the browser's current position. */
 export function stopScroll(lenis: Lenis | null) {
-  const top = window.scrollY;
   if (lenis) {
     lenis.resize();
-    // resize already synchronizes targetScroll; scrollTo(current) would return
-    // before its immediate branch and leave the previous tween running.
-    lenis.reset();
+    // scrollTo(current) can return before stopping the old tween. Use the
+    // public lifecycle methods supported by the locked Lenis version too.
+    const wasStopped = lenis.isStopped;
+    lenis.stop();
+    if (!wasStopped) lenis.start();
   } else {
+    const top = window.scrollY;
     window.scrollTo({ top, left: window.scrollX, behavior: 'instant' });
   }
 }
