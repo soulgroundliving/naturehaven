@@ -1,17 +1,19 @@
 import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { Analytics } from '@vercel/analytics/react'
+import ConsentAnalytics from '@/components/ConsentAnalytics'
+import CookieConsent from '@/components/CookieConsent'
+import { capturePlacesSnapshot } from '@/lib/placesSnapshot'
 import { TimeOfDayProvider } from '@/contexts/TimeOfDayContext'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 // Brand typography — IBM Plex Sans Thai Looped (Thai + Latin in one family),
 // self-hosted via @fontsource. Same face as the resident app: one brand, one
-// voice. DM Serif Display (wordmark / EN display only) still loads from
-// Google Fonts in index.html.
+// voice. DM Serif Display uses the identical Google Fonts v17 files locally.
 import '@fontsource/ibm-plex-sans-thai-looped/300.css'
 import '@fontsource/ibm-plex-sans-thai-looped/400.css'
 import '@fontsource/ibm-plex-sans-thai-looped/500.css'
 import '@fontsource/ibm-plex-sans-thai-looped/600.css'
+import './styles/dm-serif-display.css'
 import './index.css'
 import App from './App.tsx'
 import ScrollToTop from '@/components/ScrollToTop'
@@ -37,6 +39,7 @@ const JournalSandbox = import.meta.env.DEV ? lazy(() => import('@/pages/JournalS
 
 // ScrollToTop and RouteStructuredData mount before <Routes> so navigation
 // resets the scroll position and schema before route content is prerendered.
+capturePlacesSnapshot(document)
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <TimeOfDayProvider>
@@ -122,10 +125,9 @@ createRoot(document.getElementById('root')!).render(
             )}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-          {/* First-party, cookieless traffic + referrer analytics. Mounted
-              inside the router root so it tracks every route, not just /. Only
-              collects once Web Analytics is enabled in the Vercel dashboard. */}
-          <Analytics />
+          {/* Traffic analytics is opt-in and checks the current choice before every event. */}
+          <CookieConsent />
+          <ConsentAnalytics />
         </BrowserRouter>
       </LanguageProvider>
     </TimeOfDayProvider>

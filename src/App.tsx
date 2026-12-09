@@ -17,11 +17,11 @@ import ScrollProgressBar from '@/components/ScrollProgressBar';
 import SectionDots from '@/components/SectionDots';
 import FloatingLineChat from '@/components/FloatingLineChat';
 import LineLinkGuard from '@/components/LineLinkGuard';
-import CookieConsent from '@/components/CookieConsent';
 import { useTimeOfDay } from '@/contexts/TimeOfDayContext';
 import useSectionObserver from '@/hooks/useSectionObserver';
 import { isPrerender } from '@/lib/isPrerender';
 import { scrollToTarget } from '@/lib/scrollTo';
+import { shouldRequestOrb } from '@/lib/orbReadiness';
 
 // Code-split the 3D scene — three + r3f + drei is ~1MB. Body CSS gradient
 // paints the sky immediately while this chunk loads.
@@ -67,6 +67,32 @@ function App() {
   // During puppeteer prerender, keep prerender-only skips (below) so the
   // snapshotted HTML matches a real client render.
   const prerendering = isPrerender();
+  const [orbRequested, setOrbRequested] = useState(() => !prerendering && typeof window !== 'undefined' && typeof window.IntersectionObserver !== 'function');
+  useEffect(() => {
+    if (prerendering || orbRequested) return;
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    let observer: IntersectionObserver | undefined;
+    let requested = false;
+    const observe = () => {
+      if (requested) return;
+      observer?.disconnect();
+      // A tall Hero needs a threshold based on its actual height, not a fixed
+      // 50% ratio; request when half a viewport of Hero remains above its end.
+      const threshold = Math.min(1, window.innerHeight / (2 * Math.max(1, hero.getBoundingClientRect().height)));
+      observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => shouldRequestOrb(entry.boundingClientRect, window.innerHeight))) return;
+        requested = true;
+        observer?.disconnect();
+        window.removeEventListener('resize', observe);
+        setOrbRequested(true);
+      }, { threshold: [0, threshold, 1] });
+      observer.observe(hero); // Initial delivery also covers already-scrolled deep links.
+    };
+    observe();
+    window.addEventListener('resize', observe, { passive: true });
+    return () => { observer?.disconnect(); window.removeEventListener('resize', observe); };
+  }, [prerendering, orbRequested]);
   // Release the pre-React scroll lock (#nh-prelock in index.html — prevents
   // scroll during initial HTML parse) as soon as React mounts, and pin
   // scrollY = 0 briefly: iOS Safari ignores scrollRestoration='manual' once
@@ -82,11 +108,25 @@ function App() {
     if (SECTION_IDS.includes(window.location.hash.slice(1))) return;
     window.scrollTo(0, 0);
     let frame = 0;
-    const pinTop = () => {
-      window.scrollTo(0, 0);
-      if (frame++ < 60) requestAnimationFrame(pinTop);
+    let pinFrame: number | undefined;
+    let stopped = false;
+    const takeover = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    const stopPin = () => {
+      stopped = true;
+      if (pinFrame !== undefined) window.cancelAnimationFrame(pinFrame);
+      takeover.forEach(type => window.removeEventListener(type, stopPin));
     };
-    requestAnimationFrame(pinTop);
+    const pinTop = () => {
+      if (stopped) return;
+      window.scrollTo(0, 0);
+      if (frame++ < 60) pinFrame = window.requestAnimationFrame(pinTop);
+      else stopPin();
+    };
+    // Safari restoration protection yields as soon as a visitor acts. Otherwise
+    // its next frame can undo an early menu click or the visitor's own scroll.
+    takeover.forEach(type => window.addEventListener(type, stopPin, { passive: true, once: true }));
+    pinFrame = window.requestAnimationFrame(pinTop);
+    return stopPin;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -315,7 +355,6 @@ function App() {
       <ScrollProgressBar />
       <LineLinkGuard />
       <FloatingLineChat />
-      <CookieConsent />
       <Navigation lenisRef={lenisRef} activeSection={activeSection} palette={palette} />
       <SectionDots
         activeSection={activeSection}
@@ -326,11 +365,9 @@ function App() {
           if (target) scrollToTarget(target, lenisRef.current, -80);
         }}
       />
-      {/* The 3D orb is useless in the crawler snapshot AND slows puppeteer
-          down (WebGL init). Skip during prerender — the real client mount
-          re-renders the tree and it appears normally. The meadow video now
-          lives inside HeroSection's framed block, not here. */}
-      {!prerendering && (
+      {/* Keep the existing orb out of prerender and delay its WebGL/HDR work
+          until the visitor is approaching the point where it becomes visible. */}
+      {!prerendering && orbRequested && (
         <OrbErrorBoundary>
           <Suspense fallback={null}>
             <OrbScene />

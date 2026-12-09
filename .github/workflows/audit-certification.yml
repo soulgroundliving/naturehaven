@@ -1,0 +1,80 @@
+name: CI artifact lab certification v3
+
+on:
+  push:
+    branches: ['review/loading-accessibility-2026-12-05']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artifact-lab-certification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  certify:
+    if: github.ref == 'refs/heads/review/loading-accessibility-2026-12-05'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      # Verified against each official actions repository release/commit.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Prepare evidence directory and verify preinstalled Chrome
+        run: |
+          mkdir -p artifacts/certification/checks
+          command -v google-chrome > artifacts/certification/checks/chrome-path.txt
+          chrome_path="$(command -v google-chrome)"
+          test -x "$chrome_path"
+          "$chrome_path" --version | tee artifacts/certification/checks/chrome-version.txt
+          echo "CHROME_PATH=$chrome_path" >> "$GITHUB_ENV"
+          git rev-parse HEAD > artifacts/certification/checks/workflow-source-sha.txt
+          node --version > artifacts/certification/checks/node-version.txt
+      - name: Verify application equals the reviewed Preview source
+        run: |
+          git merge-base --is-ancestor eb46980e34cba1a3eeac20412c1ae5bd3f89e3a9 HEAD
+          git diff --exit-code eb46980e34cba1a3eeac20412c1ae5bd3f89e3a9 HEAD -- . ':!tools/certification/**' ':!.github/workflows/audit-certification.yml'
+      - name: Install locked application dependencies
+        run: npm ci --ignore-scripts 2>&1 | tee artifacts/certification/checks/install.log
+      - name: Lint
+        run: npm run lint 2>&1 | tee artifacts/certification/checks/lint.log
+      - name: Unit regressions
+        run: |
+          node --test 'tools/__tests__/*.test.ts' 2>&1 | tee artifacts/certification/checks/unit.log
+          node --test 'tools/certification/*.test.mjs' 2>&1 | tee artifacts/certification/checks/certification-unit.log
+      - name: Palette contrast
+        run: npm run verify:contrast 2>&1 | tee artifacts/certification/checks/contrast.log
+      - name: Full build with all prerendered routes
+        run: npm run build 2>&1 | tee artifacts/certification/checks/build.log
+      - name: Critical font identity on prerendered output
+        run: node tools/test-critical-font-assets.mjs 2>&1 | tee artifacts/certification/checks/critical-fonts.log
+      - name: Technical SEO on build output
+        run: npm run test:seo 2>&1 | tee artifacts/certification/checks/seo.log
+      - name: Journal content on build output
+        run: node tools/test-journal-content.mjs 2>&1 | tee artifacts/certification/checks/journal.log
+      - name: Install isolated pinned Lighthouse CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nh-lighthouse" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --save-exact lighthouse@13.7.0 2>&1 | tee artifacts/certification/checks/lighthouse-install.log
+          echo "LIGHTHOUSE_CLI=$RUNNER_TEMP/nh-lighthouse/node_modules/lighthouse/cli/index.js" >> "$GITHUB_ENV"
+          cp "$RUNNER_TEMP/nh-lighthouse/package-lock.json" artifacts/certification/checks/lighthouse-package-lock.json
+      - name: Collect 108 read-only CI artifact lab reports
+        run: node tools/certification/run-lighthouse.mjs 2>&1 | tee artifacts/certification/checks/lighthouse.log
+      - name: Upload evidence even when a check fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: preview-certification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/certification/
+          if-no-files-found: error
+          retention-days: 30

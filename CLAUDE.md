@@ -32,15 +32,15 @@ Loaded at every session start. Follow exactly.
 
 **Verify always on Vercel** (`naturehaven-living.vercel.app`), never localhost — no auth issues here but keep the habit consistent with the main project.
 
-QA time-of-day slots via query param: `?tod=morning|day|sunset|night`
+QA time-of-day slots via query param: `?tod=dawn|morning|day|sunset|night`
 
 ### SSG (puppeteer prerender)
 
-`tools/prerender.mjs` runs after `vite build` to capture the rendered DOM into `dist/index.html`. Without this step the deployed HTML is `<div id="root"></div>` and crawlers see nothing.
+`tools/prerender.mjs` runs after `vite build` to capture the rendered DOM into the 18 public route snapshots in `dist/` (including `dist/index.html`). Without this step the deployed HTML is `<div id="root"></div>` and crawlers see nothing.
 
 How it works:
 1. Launches headless Chrome via `@prerenderer/prerenderer` + `@prerenderer/renderer-puppeteer`.
-2. Spins up an Express server pointed at `dist/`, navigates to `/`.
+2. Spins up an Express server pointed at `dist/`, navigates to each public route.
 3. Forces `prefers-reduced-motion: reduce` and injects `window.__PRERENDER__ = true` before the page mounts.
 4. Waits 4 s for lazy chunks (10 lazy sections) to load + initial GSAP timelines to no-op.
 5. Captures `document.documentElement.outerHTML` and overwrites `dist/index.html`.
@@ -76,8 +76,8 @@ src/index.css                 ← CSS utility classes that consume the vars
 
 #### How it works end-to-end
 
-1. **`timeOfDay.ts`** defines 4 pure keyframe palettes:
-   - `morning` 05:00–11:00 · `day` 11:00–17:00 · `sunset` 17:00–20:00 · `night` 20:00–05:00
+1. **`timeOfDay.ts`** defines 5 pure keyframe palettes:
+   - `dawn` 05:00–07:00 · `morning` 07:00–11:00 · `day` 11:00–17:00 · `sunset` 17:00–20:00 · `night` 20:00–05:00
    - Each palette has: sky gradient (skyFrom/Via/To), section text/bg tokens (secText*), 3D lighting values, CTA colours, glass material tuning.
 
 2. **`getContinuousPalette(date?)`** — returns a fully *interpolated* palette for the exact current minute, blending between adjacent keyframes with ease-in-out. This makes sky and section colours shift gradually in real time instead of snapping at hour boundaries.
@@ -102,6 +102,7 @@ src/index.css                 ← CSS utility classes that consume the vars
 
 | Slot | secText | secBg opacity | Notes |
 |---|---|---|---|
+| dawn | `#2B2B2B` dark | 86% | Dawn sky uses cream hero text; frosted sections use dark text |
 | morning | `#2B2B2B` dark | 55% | Light sky → dark text on light frosted panels |
 | day | `#2B2B2B` dark | 55% | Same |
 | sunset | `#2B2B2B` dark | 62% | Warm tan sky composites to ~2:1 with white text — MUST use dark |
@@ -162,7 +163,7 @@ An article is ONE file, `src/content/journal/<slug>.ts` — the filename IS the 
 | `details` | many conditions, terms, an FAQ | native `<details>` |
 | `interactive` | a game, calculator, simulator | see below |
 
-Article-level: `layout: { toc?, hero? }` (a table of contents appears on its own from 4 `h2` sections; `hero: 'none'` for pieces that open with a video or an interactive) · `heroOrigin`. Section headings get anchors (`#01-the-plan`), and a shared `/journal/<slug>#section` link opens at that section.
+Article-level: `layout: { toc?, hero? }` (a table of contents appears on its own from 2 `h2` sections; `hero: 'none'` for pieces that open with a video or an interactive) · `heroOrigin`. Section headings get anchors (`#01-the-plan`), and a shared `/journal/<slug>#section` link opens at that section.
 
 **Rules the code enforces**
 - `origin` (`photo` · `drawing` · `render` · `ai`) is **required on every image, gallery item and video**, and `render`/`ai` show a visible badge — "AI and 3D renders are always disclosed" is a compile error to skip for body media. **The one exception is the hero:** `heroOrigin` is optional, only the article page shows its badge (cards and tiles never do), and the existing articles' heroes have not been audited — that is an open owner decision, not a guarantee.
@@ -191,7 +192,7 @@ The first real piece is **`room-fit`** (Design Notes #01, section 06): drag the 
 
 ## Aesthetic rules (Muji Minimal)
 
-- Typography: **DM Serif Display** (headings) + **Outfit** (body, weight 300)
+- Typography: **DM Serif Display** (headings) + **IBM Plex Sans Thai Looped** (Thai/Latin body, self-hosted)
 - Palette tokens are in `tailwind.config.js` under `extend.colors`: `dark-charcoal`, `sage-green`, `warm-brown`, `subtle-taupe`, `pure-white`
 - **Do not hardcode hex** in components — use Tailwind tokens or CSS vars
 - `.section-padding`, `.container-main`, `.headline-lg/md/sm`, `.body-text` utility classes defined in `index.css` — use them
@@ -202,11 +203,11 @@ The first real piece is **`room-fit`** (Design Notes #01, section 06): drag the 
 
 ## Crawler / SEO state
 
-- `robots.txt` currently blocks all crawlers (stealth mode pre-launch). Flip to `Allow: /` before launch.
-- `<meta name="robots" content="noindex, nofollow" />` in `index.html` is the second gate — remove the `noindex` value (or drop the meta) at launch.
-- OG image placeholder at `/og-image.jpg` — replace with real shot before launch
+- `robots.txt` allows public pages and declares the sitemap. Do not reintroduce the former stealth block.
+- Public pages use `index, follow`; `/links` intentionally uses `noindex, follow`.
+- Social metadata uses `/og-image-v2.jpg`; `/og-image.jpg` redirects to it.
 - Thai + English copy mixed intentionally. `index.html` ships `<html lang="th">` (the default, and what the prerendered snapshots carry); `LanguageProvider` then keeps `document.documentElement.lang` on the active language so screen readers pick the right voice (WCAG 3.1.1) — the page-level `lang` lives there, not in components (a `lang` on an inline foreign-language passage is a separate, fine thing)
-- **SSG is live**: `npm run build` produces a fully-prerendered `dist/index.html` (~179 KB, all 13 sections, 11 K words of HTML). When the noindex gates flip, crawlers + social previewers see real content immediately. See the `SSG (puppeteer prerender)` block under Build commands.
+- **SSG is live**: `npm run build` prerenders 18 public routes. `npm run test:seo` checks the sitemap and route schemas. `/places` embeds a safely serialized public feed snapshot, captured before createRoot replaces the prerendered DOM; the client refreshes the same feed without blanking its initial cards.
 
 ---
 
@@ -217,3 +218,5 @@ The first real piece is **`room-fit`** (Design Notes #01, section 06): drag the 
 - ❌ Don't introduce React Query / Zustand / other state libs — no server state here
 - ❌ Don't add Firebase / LIFF — this site has no backend
 - ❌ Don't animate `width`, `height`, `top`, `left` — compositor properties only
+
+Build compatibility: Rollup uses the official `@rollup/wasm-node` drop-in because Windows Application Control blocks the native binary in this environment. Keep OS security policy intact; install with the committed lockfile.

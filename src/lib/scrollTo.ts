@@ -12,6 +12,9 @@ import type Lenis from 'lenis';
  */
 export function scrollToTarget(target: Element | number, lenis: Lenis | null, offset = 0) {
   if (lenis) {
+    // Lazy sections can outgrow Lenis's debounced dimensions before a click.
+    // Refresh before it clamps this request against its cached scroll limit.
+    lenis.resize();
     if (typeof target === 'number') lenis.scrollTo(target);
     // Lenis' type declares HTMLElement, but it only ever calls getBoundingClientRect
     // at runtime — any Element (what querySelector/getElementById return) works fine.
@@ -24,4 +27,19 @@ export function scrollToTarget(target: Element | number, lenis: Lenis | null, of
   }
   const top = target.getBoundingClientRect().top + window.scrollY + offset;
   window.scrollTo({ top, behavior: 'smooth' });
+}
+
+/** Stop only an explicitly owned animation at the browser's current position. */
+export function stopScroll(lenis: Lenis | null) {
+  if (lenis) {
+    lenis.resize();
+    // scrollTo(current) can return before stopping the old tween. Use the
+    // public lifecycle methods supported by the locked Lenis version too.
+    const wasStopped = lenis.isStopped;
+    lenis.stop();
+    if (!wasStopped) lenis.start();
+  } else {
+    const top = window.scrollY;
+    window.scrollTo({ top, left: window.scrollX, behavior: 'instant' });
+  }
 }

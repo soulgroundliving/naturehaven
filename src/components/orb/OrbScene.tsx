@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTimeOfDay } from '@/contexts/TimeOfDayContext';
 import Orb, { type OrbControls } from './Orb';
+import { heroHeadingOffset, initialOrbOpacity, initialOrbTargets } from '@/lib/orbReadiness';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,10 +45,10 @@ export default function OrbScene() {
       // Hero alignment — shift orb so its centre sits on the "Nature Haven" h1.
       // The heading centre is above the viewport midpoint; we measure the gap at
       // page-load (scroll=0) and animate back to y=0 as the hero exits.
+      const hero = document.getElementById('hero');
       const heroH1 = document.querySelector<HTMLElement>('#hero h1');
       const heroOffset = heroH1
-        ? (heroH1.getBoundingClientRect().top + heroH1.getBoundingClientRect().height / 2) -
-          window.innerHeight / 2
+        ? heroHeadingOffset(heroH1.getBoundingClientRect().top, heroH1.getBoundingClientRect().height, hero?.getBoundingClientRect().top ?? 0, window.innerHeight)
         : -80;
       gsap.set(container, { y: heroOffset });
 
@@ -104,7 +105,7 @@ export default function OrbScene() {
             .to(container, { y: heroOffset + amplitude, duration: 5, ease: 'sine.inOut' });
           oscillate.add(cycle);
         };
-        const delayedStart = gsap.delayedCall(3, startOscillate);
+        const delayedStart = gsap.delayedCall(3, () => { if ((hero?.getBoundingClientRect().bottom ?? 0) > 0) startOscillate(); });
 
         ScrollTrigger.create({
           trigger: '#hero',
@@ -192,8 +193,10 @@ export default function OrbScene() {
       // footer and stutters. Mobile users see the orb remain at its last
       // section state through to the end of the page.
       if (!isMobile) {
-        gsap.to(wrapper, {
+        gsap.fromTo(wrapper, { opacity: targetOpacity }, {
           opacity: 0,
+          immediateRender: false,
+          ease: 'power1.out',
           scrollTrigger: {
             trigger: 'footer',
             start: 'top 80%',
@@ -203,10 +206,16 @@ export default function OrbScene() {
           },
         });
       }
+      // Imports/HDR can finish after a fast scroll or a deep-link landing.
+      // Reconcile current geometry instead of relying on an onLeave we missed.
+      const heroBottom = hero?.getBoundingClientRect().bottom ?? 0;
+      if (heroBottom <= 0) gsap.set(container, { y: 0 });
+      gsap.set(wrapper, { opacity: initialOrbOpacity(heroBottom, document.querySelector('footer')?.getBoundingClientRect().top, window.innerHeight, isMobile, targetOpacity) });
+      Object.assign(controlsRef.current, initialOrbTargets(document.getElementById('about')?.getBoundingClientRect().top, document.getElementById('smart-living')?.getBoundingClientRect().top, window.innerHeight));
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [palette.slot]);
 
   return (
     <div

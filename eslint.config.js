@@ -20,4 +20,17 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // These intentional co-located hooks/style factories are part of the existing
+    // component API; keep all other Fast Refresh export checks enabled.
+    files: ['src/components/ui/*.tsx', 'src/contexts/*.tsx', 'src/components/JournalCard.tsx'],
+    rules: {
+      'react-refresh/only-export-components': ['error', {
+        allowConstantExport: true,
+        allowExportNames: ['badgeVariants', 'buttonVariants', 'buttonGroupVariants',
+          'toggleVariants', 'navigationMenuTriggerStyle', 'useFormField',
+          'useSidebar', 'useLanguage', 'useTimeOfDay', 'titleFont'],
+      }],
+    },
+  },
 ])

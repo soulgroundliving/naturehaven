@@ -13,7 +13,7 @@ export default async function run({ check, driver }) {
   await lp.keyboard.press('ArrowUp');
   await lp.keyboard.up('Shift');
   const english = await settle(lp);
-  await lp.evaluate(() => document.querySelector('button[aria-label="Switch language"]').click());
+  await lp.evaluate(() => document.querySelector('button[data-language-toggle]').click());
   await sleep(400);
   const thai = await settle(lp);
   const thaiText = await lp.evaluate(() => ({

@@ -36,7 +36,7 @@ const JournalPage: React.FC = () => {
             {j.indexIntro[lang]}
           </p>
 
-          <JournalMosaicGrid articles={ARTICLES} className="mt-10 md:mt-14" />
+          <JournalMosaicGrid criticalFirstTile articles={ARTICLES} className="mt-10 md:mt-14" />
 
           <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl border sec-border bg-pure-white/50 p-7 backdrop-blur-sm md:mt-16 md:flex-row md:items-center">
             <div>

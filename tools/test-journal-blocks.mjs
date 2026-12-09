@@ -187,7 +187,7 @@ try {
   // Language: every block switches, and so does <html lang> (a screen reader picks its voice by it).
   await page.evaluate(() => window.scrollTo(0, 0));
   const htmlLangBefore = await page.evaluate(() => document.documentElement.lang);
-  await page.click('button[aria-label="Switch language"]');
+  await page.click('button[data-language-toggle]');
   await sleep(500);
   const thai = await page.evaluate(() => ({
     htmlLang: document.documentElement.lang,
