@@ -35,18 +35,18 @@ function GreenGreeting({ alt, pause, play }: { alt: string; pause: string; play:
   }, []);
   return <div ref={stage} className="relative min-w-0 self-center">
     <img src={src} alt={alt} width={512} height={512} loading="lazy" decoding="async" className="block aspect-square w-full max-w-[270px] object-contain mx-auto" />
-    {!reduced && <button type="button" onClick={() => setPaused(p => !p)} aria-label={paused ? play : pause} className="absolute bottom-0 left-1/2 -translate-x-1/2 min-h-11 min-w-11 rounded-full sec-text-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" title={paused ? play : pause}>{paused ? '▶' : 'Ⅱ'}</button>}
+    {!reduced && <button type="button" onClick={() => setPaused(p => !p)} aria-label={paused ? play : pause} className="absolute bottom-0 right-0 min-h-11 min-w-11 rounded-full sec-text-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" title={paused ? play : pause}>{paused ? '▶' : 'Ⅱ'}</button>}
   </div>;
 }
 
 export default function SmartLivingSection() {
   const { lang } = useLanguage(); const c = COPY[lang]; const sl = TR.smart;
-  return <section id="smart-living" className="section-padding frosted-section backdrop-blur-xl">
+  return <section id="smart-living" className="py-8 sm:py-14 lg:py-20 frosted-section backdrop-blur-xl">
     <div className="container-main">
-      <div className="grid grid-cols-1 lg:grid-cols-[.85fr_1.3fr] items-center gap-x-12 gap-y-4 lg:gap-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[.85fr_1.3fr] items-center gap-x-12 gap-y-3 lg:gap-y-6">
         <div className="min-w-0 order-1 lg:col-start-1 lg:row-start-1">
-          <p className="section-label sec-text-60 tracking-[.17em] mb-3">Quietly Connected</p>
-          <h2 className="font-serif text-[30px] md:text-4xl lg:text-[44px] leading-[1.2] sec-text mb-3">{c.title}<br/>{c.title2}</h2>
+          <p className="section-label sec-text-60 tracking-[.17em] mb-2">Quietly Connected</p>
+          <h2 className="font-serif text-[30px] md:text-4xl lg:text-[44px] leading-[1.2] sec-text mb-2">{c.title}<br/>{c.title2}</h2>
           <p className="font-sans text-[15px] sec-text-70 leading-relaxed max-w-md">{c.intro}</p>
         </div>
         <div className="relative isolate grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-2 sm:gap-4 min-w-0 order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
@@ -63,23 +63,23 @@ export default function SmartLivingSection() {
           </div>
         </div>
         <div className="min-w-0 order-3 lg:col-start-1 lg:row-start-2">
-          <ul className="flex flex-wrap gap-x-3 gap-y-1 mb-4 font-sans text-[13px] sec-text-80">{c.topics.map(topic => <li key={topic} className="before:content-['·'] before:mr-2 first:before:hidden">{topic}</li>)}</ul>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 mb-3 font-sans text-[13px] sec-text-80">{c.topics.map(topic => <li key={topic} className="before:content-['·'] before:mr-2 first:before:hidden">{topic}</li>)}</ul>
           <a href={PROPERTY.lineUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full px-5 py-3 font-medium text-white bg-[#3D5A4C] hover:bg-[#314a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><LineIcon size={18}/>{c.cta}<span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div className="mt-7 lg:mt-12 border-t sec-border">
-        <details className="border-b sec-border py-2">
+      <div className="mt-5 lg:mt-9 border-t sec-border">
+        <details className="border-b sec-border py-1 lg:py-2">
           <summary className="cursor-pointer min-h-11 flex items-center justify-between gap-3 sec-text-90 text-sm list-none">{c.care}<span aria-hidden="true">＋</span></summary>
           <p className="sec-text-70 text-sm mb-3">{c.careIntro}</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3">{[...sl.appFeatures[lang], sl.phone.tiles[lang][2], sl.phone.tiles[lang][5]].map(item => <li key={'label' in item ? item.label : item.title} className="text-sm sec-text-80">{'label' in item ? item.label : item.title}{item.sub && <span className="block sec-text-70 text-xs mt-1">{item === sl.phone.tiles[lang][5] ? (lang === 'th' ? 'ข้อมูลคุณภาพอากาศ' : 'Air quality information') : item.sub}</span>}</li>)}</ul>
         </details>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-6 items-end pt-5 pb-3 lg:pt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-6 items-end pt-4 pb-2 lg:pt-7">
           <div><p className="section-label sec-text-60 tracking-[.17em] mb-2">Sustainable by Intention</p><h3 className="font-serif text-3xl lg:text-[42px] sec-text">Built to Last.</h3></div>
           <p className="sec-text-70 text-sm leading-relaxed">{c.lasting}</p>
         </div>
-        <details className="border-b sec-border py-2"><summary className="cursor-pointer min-h-11 flex items-center justify-between gap-3 sec-text-90 text-sm list-none">{c.design}<span aria-hidden="true">＋</span></summary><ul className="space-y-3 pb-3">{sl.sustainable[lang].map(item => <li key={item.title}><p className="font-medium text-sm sec-text-90">{item.title}</p><p className="text-sm sec-text-70">{item.body}</p></li>)}</ul></details>
-        <details className="border-b sec-border py-2"><summary className="cursor-pointer min-h-11 flex items-center justify-between gap-3 sec-text-90 text-sm list-none">{c.building}<span aria-hidden="true">＋</span></summary><ul className="space-y-3 pb-3">{sl.features[lang].map(item => <li key={item.label}><p className="font-medium text-sm sec-text-90">{item.label}</p><p className="text-sm sec-text-70">{item.sub}</p></li>)}</ul></details>
-        <p className="mt-6 text-center italic font-serif text-lg md:text-xl sec-text-70">Life at Its Own Rhythm.</p>
+        <details className="border-b sec-border py-1 lg:py-2"><summary className="cursor-pointer min-h-11 flex items-center justify-between gap-3 sec-text-90 text-sm list-none">{c.design}<span aria-hidden="true">＋</span></summary><ul className="space-y-3 pb-3">{sl.sustainable[lang].map(item => <li key={item.title}><p className="font-medium text-sm sec-text-90">{item.title}</p><p className="text-sm sec-text-70">{item.body}</p></li>)}</ul></details>
+        <details className="border-b sec-border py-1 lg:py-2"><summary className="cursor-pointer min-h-11 flex items-center justify-between gap-3 sec-text-90 text-sm list-none">{c.building}<span aria-hidden="true">＋</span></summary><ul className="space-y-3 pb-3">{sl.features[lang].map(item => <li key={item.label}><p className="font-medium text-sm sec-text-90">{item.label}</p><p className="text-sm sec-text-70">{item.sub}</p></li>)}</ul></details>
+        <p className="mt-4 lg:mt-6 text-center italic font-serif text-lg md:text-xl sec-text-70">Life at Its Own Rhythm.</p>
       </div>
     </div>
   </section>;
