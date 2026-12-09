@@ -145,9 +145,9 @@ const ResidenceDetails: React.FC<ResidenceDetailsProps> = ({ showInteriorImage =
 
           {/* Pet-friendly banner — every floor */}
           <div className="flex items-center gap-3 mb-5 rounded-xl border border-sage-green/30 bg-sage-green/5 px-5 py-3.5">
-            <PawPrint size={18} className="text-sage-green flex-shrink-0" />
+            <PawPrint size={18} className="sec-text-80 flex-shrink-0" />
             <p className="font-sans text-sm font-light leading-snug">
-              <span className="font-medium text-sage-green">{r.petsEverywhere[lang]}</span>
+              <span className="font-medium sec-text-90">{r.petsEverywhere[lang]}</span>
               <span className="hidden md:inline sec-text-70"> — {r.petsEverywhereSub[lang]}</span>
               <span className="sec-text-70" data-pet-fee> · {r.petFeeNote[lang]}</span>
             </p>
@@ -239,7 +239,7 @@ const ResidenceDetails: React.FC<ResidenceDetailsProps> = ({ showInteriorImage =
               </li>
             </ul>
             <div className="w-full h-px mt-8 mb-5" style={{ background: 'var(--sec-border)' }} />
-            <p className="font-sans text-sm italic text-sage-green leading-relaxed">
+            <p className="font-sans text-sm sec-text-90 leading-relaxed [text-wrap:pretty]">
               {r.allinclusive[lang]}
             </p>
           </div>
@@ -278,7 +278,7 @@ const ResidenceDetails: React.FC<ResidenceDetailsProps> = ({ showInteriorImage =
                 <p className="mt-3 font-sans text-base font-light leading-relaxed sec-text-80">{pw.species[lang]}</p>
               </div>
               <p className="flex shrink-0 items-end gap-3 md:max-w-xs" data-pet-weight>
-                <span className="font-serif text-[64px] md:text-[88px] leading-[0.8] text-sage-green tabular-nums">{pw.weightNum[lang]}</span>
+                <span className="font-serif text-[64px] md:text-[88px] leading-[0.8] sec-text tabular-nums">{pw.weightNum[lang]}</span>
                 <span className="pb-1 font-sans text-sm font-light sec-text-70 leading-snug">
                   <span className="block font-serif text-2xl sec-text">{pw.weightUnit[lang]}</span>
                   {pw.weightCaption[lang]}
@@ -296,7 +296,7 @@ const ResidenceDetails: React.FC<ResidenceDetailsProps> = ({ showInteriorImage =
                   const Icon = PET_GROUP_ICONS[i] ?? PawPrint;
                   return (
                     <li key={g.title} className="flex items-start gap-4">
-                      <Icon size={22} strokeWidth={1.5} className="text-sage-green flex-shrink-0 mt-[3px]" />
+                      <Icon size={22} strokeWidth={1.5} className="sec-text-80 flex-shrink-0 mt-[3px]" />
                       <div>
                         <p className="font-sans text-[11px] sec-text-60 uppercase tracking-[0.16em] mb-1">{g.title}</p>
                         <p className="font-sans text-base font-light leading-relaxed sec-text">{g.body}</p>
