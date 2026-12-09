@@ -8,7 +8,7 @@ import type { TimePalette } from '@/lib/timeOfDay';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TR } from '@/lib/translations';
 import { PROPERTY } from '@/data/propertyFacts';
-import { scrollToTarget } from '@/lib/scrollTo';
+import { scrollToTarget, stopScroll } from '@/lib/scrollTo';
 import { startAnchorRequest } from '@/lib/pendingAnchor';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -107,13 +107,13 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
     pendingAnchor.current = startAnchorRequest({
       readDestination: () => {
         const target = document.querySelector(href);
-        return target ? Math.max(0, target.getBoundingClientRect().top + window.scrollY - 80) : null;
+        if (!target) return null;
+        const limit = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        return Math.min(limit, Math.max(0, target.getBoundingClientRect().top + window.scrollY - 80));
       },
+      readPosition: () => window.scrollY,
       scroll: destination => scrollToTarget(destination, lenisRef.current),
-      cancelScroll: () => {
-        if (lenisRef.current) lenisRef.current.scrollTo(window.scrollY, { immediate: true });
-        else window.scrollTo({ top: window.scrollY, left: window.scrollX, behavior: 'instant' });
-      },
+      cancelScroll: () => stopScroll(lenisRef.current),
       observe: changed => {
         const mutations = new MutationObserver(changed);
         mutations.observe(document.body, { childList: true, subtree: true });
@@ -126,8 +126,9 @@ const Navigation: React.FC<NavigationProps> = ({ lenisRef, activeSection, palett
         // An Enter-generated click can run before its keydown reaches Window.
         // Do not let that same activating event cancel the request it started.
         const stop = (event: Event) => { if (event.timeStamp > activatedAt) cancel(); };
-        events.forEach(type => window.addEventListener(type, stop, { passive: true }));
-        return () => events.forEach(type => window.removeEventListener(type, stop));
+        // Release the owned tween before Lenis handles this first user gesture.
+        events.forEach(type => window.addEventListener(type, stop, { passive: true, capture: true }));
+        return () => events.forEach(type => window.removeEventListener(type, stop, true));
       },
       frame: callback => {
         const id = window.requestAnimationFrame(callback);
