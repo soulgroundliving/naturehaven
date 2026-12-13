@@ -37,7 +37,7 @@ jobs:
           npm run build
       - name: Verify candidate preload contract
         if: matrix.variant == 'candidate'
-        run: node --test tools/certification/home-prerender-preloads.test.mjs
+        run: node --test tools/certification/home-prerender-preloads.test.mjs tools/__tests__/belowFoldReadiness.test.ts
       - name: Lighthouse pinned Home comparison (5 mobile, 1 desktop)
         run: |
           npm install --prefix "$RUNNER_TEMP/nh-lighthouse" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --save-exact lighthouse@13.7.0
