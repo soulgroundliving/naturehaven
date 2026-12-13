@@ -1,4 +1,4 @@
-name: Production public read-only Lighthouse audit
+name: Production public Lighthouse outlier repeat
 on:
   push:
     branches: ['review/production-audit-2026-12-13']
@@ -14,9 +14,9 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 1
       matrix:
-        group: [critical-mobile, critical-desktop, pages-a-mobile, pages-a-desktop, pages-b-mobile, pages-b-desktop]
+        group: [critical-mobile]
     env:
       AUDIT_GROUP: ${{ matrix.group }}
       PUPPETEER_SKIP_DOWNLOAD: 'true'
@@ -44,7 +44,7 @@ jobs:
           const base='https://naturehaven-living.vercel.app';
           const expectedSha='a47301d9fc467612247b3f3675d70891d3f54d31';
           const groups={
-            critical:['/','/residence','/journal','/places'],
+            critical:['/','/links','/journal/quiet-by-design'],
             'pages-a':['/links','/privacy','/journal/build-diary-01','/journal/build-diary-02-materials','/journal/design-notes-01','/journal/nest','/journal/pets-at-home-25-sqm'],
             'pages-b':['/journal/quiet-by-design','/journal/saimai-in-numbers','/collections/atmospheric-structure','/collections/ergonomic-pet-friendly','/collections/the-balcony','/collections/the-bath','/collections/the-sanctuary']
           };
@@ -99,3 +99,4 @@ jobs:
           name: production-${{ matrix.group }}-${{ github.run_id }}
           path: evidence/
           retention-days: 30
+
