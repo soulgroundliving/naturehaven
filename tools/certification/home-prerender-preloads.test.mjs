@@ -19,6 +19,21 @@ test('follows only recursive static imports, handles sharing/cycles', () => {
   assert.deepEqual(homeStaticPreloads(manifest), ['/assets/App-a1.js', '/assets/shared-b2.js', '/assets/leaf-c3.js']);
 });
 
+test('resolves Rollup generated Home key only from index direct dynamic entries', () => {
+  const generated = {
+    'index.html': { file: 'assets/index-z0.js', isEntry:true, dynamicImports: ['_App-a1.js', 'src/BelowFold.tsx'] },
+    '_App-a1.js': { ...manifest['src/App.tsx'], isDynamicEntry:true, name:'App', imports:['index.html', '_shared.js'] },
+    '_shared.js': manifest['_shared.js'], '_leaf.js': manifest['_leaf.js'],
+    'src/BelowFold.tsx': manifest['src/BelowFold.tsx'],
+    '_NotDirect.js': { file:'assets/NotDirect.js', isDynamicEntry:true, name:'App' },
+  };
+  assert.deepEqual(homeStaticPreloads(generated), ['/assets/App-a1.js', '/assets/index-z0.js', '/assets/shared-b2.js', '/assets/leaf-c3.js']);
+  generated['index.html'].dynamicImports.push('_NotDirect.js');
+  assert.throws(() => homeStaticPreloads(generated), /ambiguous/);
+  generated['index.html'].dynamicImports = ['src/BelowFold.tsx'];
+  assert.throws(() => homeStaticPreloads(generated), /ambiguous/);
+});
+
 test('Home removes captured lazy preloads but preserves exact non-module nodes and Hero', () => {
   const font = '<link rel="preload" as="font" href="/font.woff2" crossorigin>';
   const stylesheet = '<link rel="stylesheet" href="/assets/BelowFold.css">';

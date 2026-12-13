@@ -36,7 +36,18 @@ export function homeStaticPreloads(manifest) {
     // Crucially: do not follow dynamicImports (the below-fold lazy sections).
     for (const dependency of chunk.imports ?? []) visit(dependency);
   };
-  visit('src/App.tsx');
+  // Rollup can emit a generated key for a dynamic entry that also imports
+  // the entry chunk (as Home currently does). Resolve it from the actual
+  // index entry's direct imports, not by guessing the hashed filename.
+  let homeKey = 'src/App.tsx';
+  if (!manifest?.[homeKey]) {
+    const entry = manifest?.['index.html'];
+    const directImports = entry?.isEntry && Array.isArray(entry.dynamicImports) ? entry.dynamicImports : [];
+    const candidates = directImports.filter(key => manifest[key]?.isDynamicEntry && manifest[key]?.name === 'App');
+    if (candidates.length !== 1) throw new Error('Missing or ambiguous static Home manifest chunk');
+    [homeKey] = candidates;
+  }
+  visit(homeKey);
   return [...hrefs];
 }
 
