@@ -219,7 +219,7 @@ const PlacesPage: React.FC = () => {
                   <span className="sr-only">{lang === 'th' ? 'ค้นหาชื่อร้าน ย่าน หรือคำแนะนำ' : 'Search names, neighbourhoods or recommendations'}</span>
                   <input ref={searchRef} type="search" value={query}
                     onChange={event => { setQuery(event.target.value); setResultLimit(PAGE_SIZE); }}
-                    className="min-h-11 w-full rounded-lg border sec-border bg-transparent px-4 py-2 font-sans text-base sec-text placeholder:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green"
+                    className="min-h-11 w-full rounded-lg border sec-border bg-transparent px-4 py-2 font-sans text-base sec-text placeholder:text-[color:var(--sec-text-80)] placeholder:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green"
                     placeholder={lang === 'th' ? 'ค้นหาร้าน ย่าน หรือสิ่งที่มองหา' : 'Search places, areas or recommendations'}
                     aria-controls="places-results" />
                 </label>
