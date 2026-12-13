@@ -177,11 +177,12 @@ const PlacesPage: React.FC = () => {
   }, [retryKey]);
 
   const categories = feed?.categories ?? EMPTY_CATEGORIES;
+  const categoryByPlace = useMemo(() => new Map(categories.flatMap(category => category.places.map(place => [place, category.label] as const))), [categories]);
   const visible = useMemo(() => {
     const list = active === 'all'
       ? categories.flatMap((category) => category.places)
       : (categories.find((category) => category.key === active)?.places ?? []);
-    return searchPlaces([...list].sort((a, b) => Number(b.pinned) - Number(a.pinned)), query);
+    return searchPlaces([...list].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))), query);
   }, [categories, active, query]);
   const shown = visible.slice(0, resultLimit);
 
@@ -213,14 +214,14 @@ const PlacesPage: React.FC = () => {
           </div>
 
           {categories.length > 0 && (
-            <div className="places-filter-shell sticky top-16 z-20 -mx-4 mt-6 border-y sec-border px-4 py-3 backdrop-blur-xl md:mx-0 md:mt-8 md:rounded-xl md:border" style={{ backgroundColor: 'var(--sec-bg)' }}>
-              <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_240px]">
+            <div className="places-filter-shell mt-6 rounded-xl border sec-border card-surface p-3 md:sticky md:top-16 md:z-20 md:mt-8 md:p-4 md:backdrop-blur-xl" style={{ backgroundColor: 'var(--sec-bg)' }}>
+              <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_240px] md:gap-3">
                 <label className="block min-w-0">
                   <span className="sr-only">{lang === 'th' ? 'ค้นหาชื่อร้าน ย่าน หรือคำแนะนำ' : 'Search names, neighbourhoods or recommendations'}</span>
                   <input ref={searchRef} type="search" value={query}
                     onChange={event => { setQuery(event.target.value); setResultLimit(PAGE_SIZE); }}
                     className="min-h-11 w-full rounded-lg border sec-border bg-transparent px-4 py-2 font-sans text-base sec-text placeholder:text-[color:var(--sec-text-80)] placeholder:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green"
-                    placeholder={lang === 'th' ? 'ค้นหาร้าน ย่าน หรือสิ่งที่มองหา' : 'Search places, areas or recommendations'}
+                    placeholder={lang === 'th' ? 'ค้นหาร้านหรือย่าน' : 'Search places or areas'}
                     aria-controls="places-results" />
                 </label>
                 <label className="block min-w-0">
@@ -228,14 +229,14 @@ const PlacesPage: React.FC = () => {
                   <select value={active} onChange={event => selectCategory(event.target.value)} aria-controls="places-results"
                     className="min-h-11 w-full rounded-lg border sec-border bg-transparent px-3 py-2 font-sans text-sm sec-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green">
                     <option value="all" className="bg-pure-white text-dark-charcoal">{lang === 'th' ? 'ทุกหมวดหมู่' : 'All categories'}</option>
-                    {categories.map(category => <option key={category.key} value={category.key} className="bg-pure-white text-dark-charcoal">{category.label}</option>)}
+                    {categories.map(category => <option key={category.key} value={category.key} className="bg-pure-white text-dark-charcoal">{category.label} ({category.places.length})</option>)}
                   </select>
                 </label>
               </div>
             </div>
           )}
 
-          <div id="places-results" className="scroll-mt-56 md:scroll-mt-36">
+          <div id="places-results" className="scroll-mt-24 md:scroll-mt-36">
           {feed && <script id="nh-places-snapshot" type="application/json" dangerouslySetInnerHTML={{ __html: serializePlacesSnapshot(feed) }} />}
           {loading && <div className="mt-10 min-h-[70vh]" role="status" aria-live="polite"><p className="font-sans text-sm sec-text-60">{COPY.loading[lang]}</p><div aria-hidden="true" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="h-64 rounded-2xl border sec-border card-surface" />)}</div></div>}
 
@@ -258,7 +259,8 @@ const PlacesPage: React.FC = () => {
 
           {feed !== null && visible.length > 0 && (
             <>
-              <div className="mb-3 mt-5 flex min-h-11 items-center justify-between gap-3 md:mb-0 md:mt-6" aria-live="polite">
+              <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 md:mb-0 md:mt-6" aria-live="polite">
+                <p className="font-sans text-sm font-medium sec-text">{active === 'all' ? (lang === 'th' ? 'สำรวจทุกหมวด' : 'Explore all categories') : categories.find(category => category.key === active)?.label}</p>
                 <p className="font-sans text-sm sec-text-70">{lang === 'th' ? `แสดง ${shown.length} จาก ${visible.length} แห่ง` : `Showing ${shown.length} of ${visible.length} places`}</p>
 
               </div>
@@ -266,7 +268,7 @@ const PlacesPage: React.FC = () => {
                 id="places-list"
                 className="grid grid-cols-1 items-start gap-3 md:mt-3 md:grid-cols-2 md:gap-5"
               >
-                {shown.map((place, index) => <PlaceCard key={`${place.name}-${index}`} place={place} lang={lang} id={`place-${index}`} />)}
+                {shown.map((place, index) => <PlaceCard key={`${place.name}-${index}`} place={place} category={categoryByPlace.get(place)} lang={lang} id={`place-${index}`} />)}
               </div>
               {shown.length < visible.length && (
                 <button
@@ -294,7 +296,7 @@ const PlacesPage: React.FC = () => {
             </div>
             <Link
               to="/residence"
-              className="inline-flex min-h-11 flex-none items-center justify-center rounded-full bg-sage-green px-6 py-2.5 font-sans text-xs uppercase tracking-[0.1em] text-pure-white transition-opacity duration-300 hover:opacity-85"
+              className="inline-flex min-h-11 flex-none items-center justify-center rounded-full border sec-border card-surface px-6 py-2.5 font-sans text-sm sec-text transition-opacity duration-300 hover:opacity-85"
             >
               {TR.about.aboutButton[lang]}
             </Link>
@@ -305,24 +307,25 @@ const PlacesPage: React.FC = () => {
   );
 };
 
-const PlaceCard: React.FC<{ place: Place; lang: Lang; id: string }> = ({ place, lang, id }) => {
+const PlaceCard: React.FC<{ place: Place; category?: string; lang: Lang; id: string }> = ({ place, category, lang, id }) => {
   const loc = place.road || place.area;
   const telHref = place.tel?.replace(/[^\d+]/g, '');
   const hasDetails = Boolean(place.note || place.hours || place.price || place.lastVerified || place.tags?.length || (place.road && place.area));
   return (
-    <article id={id} tabIndex={-1} className="min-w-0 scroll-mt-56 rounded-xl border sec-border card-surface p-5 focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-sage-green md:scroll-mt-36 md:p-6">
-      <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
-        <h2 className="min-w-0 flex-1 break-words font-sans text-lg font-medium leading-snug sec-text">{place.name}</h2>
-        {place.pinned && <span className="rounded-full border sec-border px-2.5 py-1 font-sans text-xs sec-text-80">{COPY.recommended[lang]}</span>}
-      </div>
-      {(loc || place.dist) && <dl className="mt-3 space-y-1 font-sans text-sm leading-relaxed sec-text-70">
+    <article id={id} tabIndex={-1} className="min-w-0 scroll-mt-24 rounded-xl border sec-border card-surface p-4 focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-sage-green md:scroll-mt-36 md:p-5">
+      {(category || place.pinned) && <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-sans text-xs sec-text-80">
+        {category && <span>{category}</span>}
+        {place.pinned && <span className="font-medium">{COPY.recommended[lang]}</span>}
+      </div>}
+      <h2 className="min-w-0 break-words font-sans text-lg font-medium leading-snug sec-text">{place.name}</h2>
+      {(loc || place.dist) && <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm leading-relaxed sec-text-80">
         {loc && <Row label={lang === 'th' ? 'ย่าน' : 'Area'} v={loc} />}
         {place.dist && <Row label={lang === 'th' ? 'ระยะหรือเวลาเดินทางโดยประมาณ' : 'Approximate distance or travel time'} v={place.dist} />}
       </dl>}
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-        {place.mapUrl && <a href={place.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={COPY.map[lang] + ' — ' + place.name} className="inline-flex min-h-11 items-center gap-2 font-sans text-sm sec-text underline decoration-sage-green/50 underline-offset-4 hover:text-sage-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">{COPY.map[lang]} <span aria-hidden="true">↗</span></a>}
+      {(place.mapUrl || (place.tel && telHref)) && <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+        {place.mapUrl && <a href={place.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={COPY.map[lang] + ' — ' + place.name} className="inline-flex min-h-11 items-center gap-2 rounded-full border sec-border px-3 font-sans text-sm font-medium sec-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">{COPY.map[lang]} <span aria-hidden="true">↗</span></a>}
         {place.tel && telHref && <a href={'tel:' + telHref} aria-label={COPY.call[lang] + ' — ' + place.name} className="inline-flex min-h-11 items-center font-sans text-sm sec-text-70 underline decoration-current/30 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green">{COPY.call[lang]}</a>}
-      </div>
+      </div>}
       {hasDetails && <details className="group mt-2 border-t sec-border">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 font-sans text-sm sec-text-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green [&::-webkit-details-marker]:hidden">
           {lang === 'th' ? 'รายละเอียดและคำแนะนำ' : 'Details & recommendations'}<span aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none">⌄</span>
