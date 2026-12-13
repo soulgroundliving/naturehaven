@@ -4,6 +4,7 @@
 
 export const PROPERTY = {
   name: 'Nature Haven',
+  buildingName: 'NEST',
   legalName: 'The Green Haven',
   url: 'https://naturehaven-living.vercel.app',
   // Confirmed 2026-09-12 from the property's own Google Business listing
@@ -116,6 +117,13 @@ export const AMENITIES = [
 ] as const;
 
 export const FAQ_ITEMS = [
+  {
+    id: 'nature-haven',
+    q_th: 'Nature Haven มีอะไรบ้าง?',
+    q_en: 'What does Nature Haven offer?',
+    a_th: `${PROPERTY.name} คือแบรนด์ที่พักอาศัยในสายไหม กรุงเทพฯ อาคาร ${PROPERTY.buildingName} มี 4 ชั้น ${PROPERTY.totalUnits} ห้อง ไม่มีลิฟต์ ห้องละ ${UNITS[0].sqm} ตร.ม. มีระเบียงส่วนตัว เลี้ยงสัตว์ได้ทุกชั้น และค่าเช่าเริ่มต้น ${PRICE_FROM.toLocaleString('en-US')} บาท/เดือน ${MOVE_IN_LABEL.th}`,
+    a_en: `${PROPERTY.name} is a residential brand in Sai Mai, Bangkok. Its ${PROPERTY.buildingName} building has ${PROPERTY.totalUnits} apartments over four floors with stairs and no elevator. Each apartment is ${UNITS[0].sqm} sqm with a private balcony. Pets are welcome on every floor, and rent starts at ${PRICE_FROM.toLocaleString('en-US')} THB/month. ${MOVE_IN_LABEL.en}.`,
+  },
   {
     id: 'price',
     q_th: 'ค่าเช่าต่อเดือนเท่าไหร่?',
