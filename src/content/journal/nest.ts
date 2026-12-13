@@ -7,6 +7,10 @@ const article: Article = {
     en: "NEST · Tang Man — the story behind our first building's name",
     th: 'NEST · ตั้งมั่น — เรื่องราวเบื้องหลังชื่ออาคารหลังแรกของเรา',
   },
+  seoTitle: {
+    th: 'NEST by Nature Haven คืออะไร | อาคาร NEST สายไหม',
+    en: 'What is NEST by Nature Haven? | Sai Mai, Bangkok',
+  },
   excerpt: {
     en: 'The story behind NEST · Tang Man, and the first intention we wanted to leave with Nature Haven’s first building.',
     th: 'ที่มาของชื่อ NEST · ตั้งมั่น และความตั้งใจแรกที่เราอยากฝากไว้กับอาคารหลังแรกของ Nature Haven',

@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { documentTitle } from '../../src/lib/journalBlocks.ts';
 import { SEO_TITLE_MAX, validateArticle } from '../../src/lib/journalContract.ts';
 import quietByDesign from '../../src/content/journal/quiet-by-design.ts';
+import petsAtHome from '../../src/content/journal/pets-at-home-25-sqm.ts';
+import nest from '../../src/content/journal/nest.ts';
 import type { Article } from '../../src/data/journalTypes.ts';
 
 const t = (en: string, th: string) => ({ en, th });
@@ -67,3 +69,11 @@ describe('quiet-by-design', () => {
     assert.ok(outside.type === 'callout' && /outside/i.test(outside.text.en), 'the English must say it too');
   });
 });
+
+for (const article of [petsAtHome, nest]) {
+  it(article.slug + ' has an accurate branded search title', () => {
+    assert.deepEqual(validateArticle(article), []);
+    assert.match(documentTitle(article, 'th'), /สายไหม.*Nature Haven|Nature Haven.*สายไหม/);
+    assert.match(documentTitle(article, 'en'), /Nature Haven/);
+  });
+}

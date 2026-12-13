@@ -7,6 +7,10 @@ const article: Article = {
     en: 'Pets on every floor — how 25.2 sqm becomes home for both of you',
     th: 'เลี้ยงสัตว์ได้ทุกชั้น — 25.2 ตร.ม. ที่เป็นบ้านของทั้งคนและน้อง',
   },
+  seoTitle: {
+    th: 'อพาร์ตเมนต์สายไหม เลี้ยงแมวและสัตว์ได้ | Nature Haven',
+    en: 'Pet-friendly apartments in Sai Mai | Nature Haven',
+  },
   excerpt: {
     en: 'No pet floor, no pet wing — the whole building welcomes dogs (up to 15 kg full-grown by breed standard), cats, rabbits and hamsters, with numbers reviewed case by case for the room size. One rule for the whole building, and a room that thinks of four legs too.',
     th: 'ไม่มีชั้นหรือโซนเฉพาะสัตว์เลี้ยง — ทุกห้องเลี้ยงสุนัข แมว กระต่าย หรือหนูแฮมสเตอร์ได้ตามจำนวนที่ทีมงานพิจารณาตามขนาดห้องเป็นรายกรณี สุนัขตัวเต็มวัยตามมาตรฐานสายพันธุ์ไม่เกิน 15 กก. กติกาเดียวกันทั้งตึก และห้องที่จัดไว้เผื่อเพื่อนสี่ขา',
