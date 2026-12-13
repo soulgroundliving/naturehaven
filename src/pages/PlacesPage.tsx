@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Coffee, Dumbbell, Fuel, MapPin, Pill, ShoppingBasket, Ticket, Utensils, type LucideIcon } from 'lucide-react';
+import { Coffee, Dumbbell, Fuel, Gamepad2, MapPin, PawPrint, Pill, ShoppingBasket, Ticket, Utensils, Wrench, type LucideIcon } from 'lucide-react';
 import JournalShell from '@/components/JournalShell';
 import usePageMeta from '@/hooks/usePageMeta';
 import { PROPERTY } from '@/data/propertyFacts';
@@ -8,6 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { TR } from '@/lib/translations';
 import { searchPlaces } from '@/lib/placeSearch';
 import { initialPlacesSnapshot, serializePlacesSnapshot } from '@/lib/placesSnapshot';
+import { checkedDate, placeCategoryLabel } from '@/lib/placesPresentation';
 
 // Neighbourhood guide ("ไปไหนดี") — fetches the owner-curated ร้านแนะนำย่าน from the resident app's
 // public /api/places feed (the SAME Firestore source the LINE bot reads → no data drift, and this
@@ -27,23 +28,12 @@ interface Feed { categories: Category[]; count: number; generatedAt: string }
 const EMPTY_CATEGORIES: Category[] = [];
 
 type Lang = 'en' | 'th';
-// Keep the owner's feed and category keys intact; present the category names
-// without decorative emoji, using the site's bilingual editorial vocabulary.
-const CATEGORY_LABELS: Record<string, Record<Lang, string>> = {
-  food: { th: 'ร้านอาหาร', en: 'Restaurants' },
-  foodhub: { th: 'ย่านของกิน', en: 'Food destinations' },
-  cafe: { th: 'คาเฟ่และของหวาน', en: 'Cafés & desserts' },
-  market: { th: 'ตลาดและของใช้', en: 'Markets & essentials' },
-  health: { th: 'ร้านยาและคลินิก', en: 'Pharmacies & clinics' },
-  sport: { th: 'กีฬาและฟิตเนส', en: 'Sports & fitness' },
-  lifestyle: { th: 'ไลฟ์สไตล์', en: 'Lifestyle' },
-  fuel: { th: 'ปั๊มน้ำมันและชาร์จ EV', en: 'Fuel & EV charging' },
-};
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   food: Utensils, foodhub: MapPin, cafe: Coffee, market: ShoppingBasket,
   health: Pill, sport: Dumbbell, lifestyle: Ticket, fuel: Fuel,
+  pet: PawPrint, activity: Gamepad2, service: Wrench,
 };
-const categoryLabel = (category: Category, lang: Lang) => CATEGORY_LABELS[category.key]?.[lang] ?? category.label;
+const categoryLabel = (category: Category, lang: Lang) => placeCategoryLabel(category.key, category.label, lang);
 const COPY = {
   label: { en: 'The Neighbourhood', th: 'ย่านของเรา' },
   headline: { en: 'Your everyday neighbourhood', th: 'ย่านที่ใช้ชีวิตได้จริง' },
@@ -109,7 +99,7 @@ const toPlace = (value: unknown): Place | null => {
     tags: tags?.length ? tags : undefined,
     pinned: value.pinned === true ? true : undefined,
     road: textValue(value.road),
-    lastVerified: textValue(value.lastVerified),
+    lastVerified: checkedDate(value.verification, value.lastVerified),
   };
 };
 
