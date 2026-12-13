@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Coffee, Dumbbell, Fuel, MapPin, Pill, ShoppingBasket, Ticket, Utensils, type LucideIcon } from 'lucide-react';
 import JournalShell from '@/components/JournalShell';
 import usePageMeta from '@/hooks/usePageMeta';
 import { PROPERTY } from '@/data/propertyFacts';
@@ -26,6 +27,23 @@ interface Feed { categories: Category[]; count: number; generatedAt: string }
 const EMPTY_CATEGORIES: Category[] = [];
 
 type Lang = 'en' | 'th';
+// Keep the owner's feed and category keys intact; present the category names
+// without decorative emoji, using the site's bilingual editorial vocabulary.
+const CATEGORY_LABELS: Record<string, Record<Lang, string>> = {
+  food: { th: 'ร้านอาหาร', en: 'Restaurants' },
+  foodhub: { th: 'ย่านของกิน', en: 'Food destinations' },
+  cafe: { th: 'คาเฟ่และของหวาน', en: 'Cafés & desserts' },
+  market: { th: 'ตลาดและของใช้', en: 'Markets & essentials' },
+  health: { th: 'ร้านยาและคลินิก', en: 'Pharmacies & clinics' },
+  sport: { th: 'กีฬาและฟิตเนส', en: 'Sports & fitness' },
+  lifestyle: { th: 'ไลฟ์สไตล์', en: 'Lifestyle' },
+  fuel: { th: 'ปั๊มน้ำมันและชาร์จ EV', en: 'Fuel & EV charging' },
+};
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  food: Utensils, foodhub: MapPin, cafe: Coffee, market: ShoppingBasket,
+  health: Pill, sport: Dumbbell, lifestyle: Ticket, fuel: Fuel,
+};
+const categoryLabel = (category: Category, lang: Lang) => CATEGORY_LABELS[category.key]?.[lang] ?? category.label;
 const COPY = {
   label: { en: 'The Neighbourhood', th: 'ย่านของเรา' },
   headline: { en: 'Your everyday neighbourhood', th: 'ย่านที่ใช้ชีวิตได้จริง' },
@@ -177,7 +195,8 @@ const PlacesPage: React.FC = () => {
   }, [retryKey]);
 
   const categories = feed?.categories ?? EMPTY_CATEGORIES;
-  const categoryByPlace = useMemo(() => new Map(categories.flatMap(category => category.places.map(place => [place, category.label] as const))), [categories]);
+  const selectedCategory = categories.find(category => category.key === active);
+  const categoryByPlace = useMemo(() => new Map(categories.flatMap(category => category.places.map(place => [place, category] as const))), [categories]);
   const visible = useMemo(() => {
     const list = active === 'all'
       ? categories.flatMap((category) => category.places)
@@ -229,7 +248,7 @@ const PlacesPage: React.FC = () => {
                   <select value={active} onChange={event => selectCategory(event.target.value)} aria-controls="places-results"
                     className="min-h-11 w-full rounded-lg border sec-border bg-transparent px-3 py-2 font-sans text-sm sec-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green">
                     <option value="all" className="bg-pure-white text-dark-charcoal">{lang === 'th' ? 'ทุกหมวดหมู่' : 'All categories'}</option>
-                    {categories.map(category => <option key={category.key} value={category.key} className="bg-pure-white text-dark-charcoal">{category.label} ({category.places.length})</option>)}
+                    {categories.map(category => <option key={category.key} value={category.key} className="bg-pure-white text-dark-charcoal">{categoryLabel(category, lang)} ({category.places.length})</option>)}
                   </select>
                 </label>
               </div>
@@ -260,7 +279,7 @@ const PlacesPage: React.FC = () => {
           {feed !== null && visible.length > 0 && (
             <>
               <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 md:mb-0 md:mt-6" aria-live="polite">
-                <p className="font-sans text-sm font-medium sec-text">{active === 'all' ? (lang === 'th' ? 'สำรวจทุกหมวด' : 'Explore all categories') : categories.find(category => category.key === active)?.label}</p>
+                <p className="font-sans text-sm font-medium sec-text">{selectedCategory ? categoryLabel(selectedCategory, lang) : (lang === 'th' ? 'สำรวจทุกหมวด' : 'Explore all categories')}</p>
                 <p className="font-sans text-sm sec-text-70">{lang === 'th' ? `แสดง ${shown.length} จาก ${visible.length} แห่ง` : `Showing ${shown.length} of ${visible.length} places`}</p>
 
               </div>
@@ -307,14 +326,15 @@ const PlacesPage: React.FC = () => {
   );
 };
 
-const PlaceCard: React.FC<{ place: Place; category?: string; lang: Lang; id: string }> = ({ place, category, lang, id }) => {
+const PlaceCard: React.FC<{ place: Place; category?: Category; lang: Lang; id: string }> = ({ place, category, lang, id }) => {
   const loc = place.road || place.area;
+  const CategoryIcon = category && Object.hasOwn(CATEGORY_ICONS, category.key) ? CATEGORY_ICONS[category.key] : MapPin;
   const telHref = place.tel?.replace(/[^\d+]/g, '');
   const hasDetails = Boolean(place.note || place.hours || place.price || place.lastVerified || place.tags?.length || (place.road && place.area));
   return (
     <article id={id} tabIndex={-1} className="min-w-0 scroll-mt-24 rounded-xl border sec-border card-surface p-4 focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-sage-green md:scroll-mt-36 md:p-5">
       {(category || place.pinned) && <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-sans text-xs sec-text-80">
-        {category && <span>{category}</span>}
+        {category && <span className="inline-flex min-w-0 items-center gap-1.5"><CategoryIcon aria-hidden="true" strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0" /><span>{categoryLabel(category, lang)}</span></span>}
         {place.pinned && <span className="font-medium">{COPY.recommended[lang]}</span>}
       </div>}
       <h2 className="min-w-0 break-words font-sans text-lg font-medium leading-snug sec-text">{place.name}</h2>
