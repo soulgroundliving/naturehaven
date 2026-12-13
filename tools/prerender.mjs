@@ -21,6 +21,7 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import Prerenderer from '@prerenderer/prerenderer';
 import PuppeteerRenderer from '@prerenderer/renderer-puppeteer';
+import { pruneHomePrerenderPreloads } from './home-prerender-preloads.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot  = path.resolve(__dirname, '..');
@@ -103,6 +104,11 @@ try {
   process.exit(1);
 }
 
+// Capture the untouched Vite HTML before Home's runtime adds lazy preloads.
+// The graph is build-specific: fail rather than guessing hashed chunk names.
+const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
+const manifest = JSON.parse(await fs.readFile(path.join(distDir, '.vite', 'manifest.json'), 'utf8'));
+
 const prerenderer = new Prerenderer({
   staticDir: distDir,
   renderer: new PuppeteerRenderer({
@@ -152,8 +158,9 @@ try {
     const outDir = path.join(distDir, r.route === '/' ? '' : r.route);
     const outFile = path.join(outDir, 'index.html');
     await fs.mkdir(outDir, { recursive: true });
-    await fs.writeFile(outFile, r.html, 'utf8');
-    const bytes = Buffer.byteLength(r.html, 'utf8');
+    const html = pruneHomePrerenderPreloads(r.route, r.html, template, manifest);
+    await fs.writeFile(outFile, html, 'utf8');
+    const bytes = Buffer.byteLength(html, 'utf8');
     console.log(`[prerender] ${r.route} → ${path.relative(repoRoot, outFile)} (${bytes.toLocaleString()} bytes)`);
   }
 } catch (err) {

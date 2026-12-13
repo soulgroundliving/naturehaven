@@ -1,0 +1,86 @@
+name: Home LCP comparison
+on:
+  push:
+    branches: ['review/home-lcp-2026-12-13']
+permissions:
+  contents: read
+concurrency:
+  group: home-lcp-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lab:
+    if: github.ref == 'refs/heads/review/home-lcp-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, candidate]
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.variant == 'baseline' && 'e0588d1940a0c01b212a97b409f81f9090619b56' || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Build and identify source
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD | tee evidence/source.txt
+          git ls-tree HEAD src/sections/HeroSection.tsx > evidence/hero-source-blob.txt
+          google-chrome --version | tee evidence/chrome.txt
+          npm ci --ignore-scripts
+          npm run lint
+          npm run build
+      - name: Verify candidate preload contract
+        if: matrix.variant == 'candidate'
+        run: node --test tools/certification/home-prerender-preloads.test.mjs
+      - name: Lighthouse pinned Home comparison (5 mobile, 1 desktop)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nh-lighthouse" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --save-exact lighthouse@13.7.0
+          export LIGHTHOUSE_CLI="$RUNNER_TEMP/nh-lighthouse/node_modules/lighthouse/cli/index.js"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=module <<'JS'
+          import { serveBuild, assertReport, statistics, ORIGIN, DELIVERY_MODEL } from './tools/certification/run-lighthouse.mjs';
+          import fs from 'node:fs/promises';
+          import { execFile } from 'node:child_process';
+          import { promisify } from 'node:util';
+          const run = promisify(execFile);
+          const server = await serveBuild('dist');
+          const rows = [];
+          const url = ORIGIN + '/';
+          try {
+            const page = await fetch(url);
+            const html = await page.text();
+            if (!page.ok || !html.includes('<h1')) throw Error('Missing prerendered Home');
+            const hints = [...html.matchAll(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi)].map(match=>match[0]);
+            await fs.writeFile('evidence/snapshot-preloads.json', JSON.stringify(hints, null, 2));
+            await fs.writeFile('evidence/metadata.json', JSON.stringify({url, deliveryModel:DELIVERY_MODEL, source:(await fs.readFile('evidence/source.txt','utf8')).trim(), lighthouseVersion:'13.7.0', planned:{mobile:5,desktop:1}, scope:'CI compressed loopback lab, not Vercel CDN, field or physical devices'}, null, 2));
+            for (const device of ['mobile', 'desktop']) {
+              for (let i = 1; i <= (device === 'mobile' ? 5 : 1); i++) {
+                const stem = `evidence/home-${device}-${i}`;
+                const args = [process.env.LIGHTHOUSE_CLI, url, '--output=json', '--output-path='+stem+'.json', '--chrome-flags=--headless', '--max-wait-for-load=45000'];
+                if (device === 'desktop') args.push('--preset=desktop');
+                await run(process.execPath, args, { timeout:120000, maxBuffer:4*1024*1024 });
+                const r = JSON.parse(await fs.readFile(stem+'.json','utf8'));
+                assertReport(r,url);
+                rows.push({device,run:i,score:r.categories.performance.score*100,accessibility:r.categories.accessibility.score*100,bestPractices:r.categories['best-practices'].score*100,seo:r.categories.seo.score*100,lcp:r.audits['largest-contentful-paint'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,tbt:r.audits['total-blocking-time'].numericValue,fcp:r.audits['first-contentful-paint'].numericValue,bytes:r.audits['total-byte-weight'].numericValue});
+                await fs.writeFile('evidence/results.json',JSON.stringify(rows,null,2));
+              }
+            }
+            const mobile = rows.filter(row=>row.device==='mobile');
+            const summary = ['# Home Lighthouse 13.7.0 compressed loopback lab', 'Not Vercel CDN or field performance.', `Snapshot preloads: ${hints.length}`, ...['score','lcp','fcp','tbt','cls','bytes'].map(key=>`${key}: ${JSON.stringify(statistics(mobile.map(row=>row[key])))}`), `Desktop: ${JSON.stringify(rows.find(row=>row.device==='desktop'))}`].join('\n');
+            await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,summary);
+          } finally {
+            server.closeAllConnections(); await new Promise(resolve=>server.close(resolve));
+          }
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: home-lcp-${{ matrix.variant }}-${{ github.run_id }}
+          path: evidence/
+          retention-days: 30
