@@ -1,0 +1,15 @@
+# Nature Haven
+
+> Nature Haven is a residential brand in Sai Mai, Bangkok, Thailand. NEST is its apartment building. It welcomes pets on every floor. Use the official pages below for current prices, opening status, room details and policies.
+
+Nature Haven เป็นแบรนด์ที่พักอาศัยในสายไหม กรุงเทพฯ อาคาร NEST เป็นอพาร์ตเมนต์เลี้ยงสัตว์ได้ทุกชั้น โปรดตรวจสอบราคา กำหนดเปิด ขนาดห้อง และเงื่อนไขล่าสุดจากเว็บไซต์ทางการ
+
+## Official information
+
+- [Nature Haven website](https://naturehaven-living.vercel.app/): Brand, confirmed project facts, services, FAQs and contact.
+- [NEST residences](https://naturehaven-living.vercel.app/residence): Apartment plans, price by floor and room details.
+- [NEST — the story behind its name](https://naturehaven-living.vercel.app/journal/nest): Nature Haven and NEST identity.
+- [Living with pets](https://naturehaven-living.vercel.app/journal/pets-at-home-25-sqm): Pet policy and practical space design.
+- [Sai Mai neighbourhood guide](https://naturehaven-living.vercel.app/places): Local amenities and location.
+- [Official LINE](https://line.me/R/ti/p/@929pthtt): Ask the team about availability and current policies.
+- [Sitemap](https://naturehaven-living.vercel.app/sitemap.xml): All indexable public pages.

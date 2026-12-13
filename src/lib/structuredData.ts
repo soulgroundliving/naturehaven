@@ -44,7 +44,7 @@ const organizationSchema = {
     availableLanguage: ['th', 'en'],
   },
   sameAs,
-  subjectOf: { '@id': `${siteUrl}/#apartmentcomplex` },
+  location: { '@id': `${siteUrl}/#apartmentcomplex` },
 };
 
 // Exported on its own so /residence (ResidencePage.tsx) can reuse it as its
@@ -54,10 +54,12 @@ export const apartmentComplexSchema = {
   '@type': 'ApartmentComplex',
   '@id': `${siteUrl}/#apartmentcomplex`,
   name: PROPERTY.buildingName,
+  alternateName: `${PROPERTY.buildingName} by ${PROPERTY.name}`,
   description:
     `${PROPERTY.buildingName} is the ${PROPERTY.totalUnits}-unit residential building of ${PROPERTY.name} on Chaloem Phong Road, Sai Mai, Bangkok. อพาร์ทเมนท์เลี้ยงสัตว์ได้. 25.2 sqm homes with 1 bedroom, 1 bathroom, a multi-purpose storage cabinet with a microwave station, and a private balcony. Rent includes common Wi-Fi with device and usage limits, cleaning and A/C maintenance; private internet costs extra and utilities are metered separately. ${MOVE_IN_LABEL.en}.`,
-  url: siteUrl,
+  url: `${siteUrl}/residence`,
   image: `${siteUrl}/og-image-v2.jpg`,
+  hasMap: PROPERTY.mapsUrl,
   address: postalAddress,
   geo: {
     '@type': 'GeoCoordinates',
@@ -129,7 +131,7 @@ const pageSchema = (type: 'CollectionPage' | 'WebPage', pathname: string, name: 
 export function routeStructuredData(pathname: string) {
   if (pathname === '/') return homeStructuredData;
   if (pathname === '/residence') {
-    return { ...apartmentComplexSchema, '@id': `${siteUrl}/residence#apartmentcomplex`, url: `${siteUrl}/residence` };
+    return apartmentComplexSchema;
   }
   if (pathname === '/places') {
     return pageSchema(

@@ -71,3 +71,13 @@ export default defineConfig([
   },
 ])
 ```
+
+## Nature Haven search and measurement
+
+The deployed public pages, sitemap, robots.txt, and llms.txt provide crawlable project facts. Run npm run build and npm run test:seo before release. IndexNow is opt-in after production deploy: npm run seo:indexnow -- / /residence. Pass only changed sitemap routes; the command verifies the live public ownership key before submitting.
+
+Vercel Analytics and Speed Insights run after analytics consent. Vercel custom events (line_contact_click) are optional: set VITE_VERCEL_CUSTOM_EVENTS=true only when the current plan includes them and their use has been approved.
+
+To use Google Analytics 4, configure an existing GA4 web data stream and set VITE_GA_MEASUREMENT_ID to its G- measurement ID in the deployment environment. Disable enhanced measurement (especially outbound clicks and form interactions) and Google Signals/advertising features in that stream before enabling the integration. The site loads the tag only after the refreshed analytics consent; it sends explicit page views and LINE contact-click intent without the deep-link message. Test with GA4 DebugView and verify consent refusal and withdrawal before activating in production. Google Tag Manager is unnecessary for this direct integration.
+
+Google Search Console, Bing Webmaster Tools, OpenSEO, and directory listings are managed in their own account dashboards. Submit sitemap.xml and verify the production host from the authorized account. Do not publish an office listing until the business qualifies.

@@ -5,7 +5,8 @@ import { PROPERTY } from '@/data/propertyFacts';
 import { createPortal } from 'react-dom';
 import useDialog from '@/hooks/useDialog';
 import { CONSENT_KEY } from '@/lib/analyticsConsent';
-import { analyticsAllowed, saveAnalyticsChoice } from '@/lib/browserAnalyticsConsent';
+import { analyticsAllowed, currentAnalyticsChoice, saveAnalyticsChoice } from '@/lib/browserAnalyticsConsent';
+import { googleAnalyticsConfigured } from '@/lib/siteMeasurement';
 
 function Preferences({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -20,7 +21,7 @@ export default function CookieConsent() {
   const t = TR.cookieNotice;
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return false;
-    try { return !localStorage.getItem(CONSENT_KEY); } catch { return true; }
+    try { return !localStorage.getItem(CONSENT_KEY) || (googleAnalyticsConfigured && !currentAnalyticsChoice()); } catch { return true; }
   });
   const [showCustomize, setShowCustomize] = useState(false);
   const [analyticsChecked, setAnalyticsChecked] = useState(false);
@@ -85,8 +86,8 @@ export default function CookieConsent() {
                 </div>
                 <p className="text-[12px] text-gray-600 mt-0.5">
                   {lang === 'th'
-                    ? 'ช่วยให้เราเข้าใจวิธีใช้ของผู้เยี่ยมชม (ไม่มีคุกกี้)'
-                    : 'Help us understand how visitors use this site (cookieless)'
+                    ? 'ช่วยให้เราเข้าใจการใช้งานและประสิทธิภาพเว็บไซต์ โดยอาจใช้คุกกี้เมื่อเปิด Google Analytics'
+                    : 'Help us understand use and performance; Google Analytics may use cookies when configured'
                   }
                 </p>
               </div>

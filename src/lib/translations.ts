@@ -633,8 +633,8 @@ export const TR = {
   },
   cookieNotice: {
     message: {
-      en: "This site stores your language choice in your browser and uses cookieless, first-party analytics. See our",
-      th: 'เว็บไซต์นี้จัดเก็บภาษาที่คุณเลือกไว้ในเบราว์เซอร์ และใช้ระบบวิเคราะห์แบบไม่ใช้คุกกี้ อ่านรายละเอียดเพิ่มเติมได้ที่',
+      en: "This site stores your language choice in your browser and uses optional site analytics and performance measurement. See our",
+      th: 'เว็บไซต์นี้จัดเก็บภาษาที่คุณเลือกไว้ในเบราว์เซอร์ และใช้การวิเคราะห์และวัดประสิทธิภาพเว็บไซต์เมื่อคุณอนุญาต อ่านรายละเอียดเพิ่มเติมได้ที่',
     },
     accept: { en: 'Accept All', th: 'ยอมรับทั้งหมด' },
     reject: { en: 'Reject', th: 'ปฏิเสธ' },

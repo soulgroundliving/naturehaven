@@ -4,6 +4,7 @@ import JournalShell from '@/components/JournalShell';
 import usePageMeta from '@/hooks/usePageMeta';
 import { PROPERTY } from '@/data/propertyFacts';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { googleAnalyticsConfigured } from '@/lib/siteMeasurement';
 
 // This site's OWN privacy policy — scoped to what naturehaven-living.vercel.app
 // itself does. Analytics uses a temporary provider hash after opt-in. The
@@ -23,8 +24,8 @@ const PrivacyPage: React.FC = () => {
         : 'Privacy Policy — Nature Haven',
     description:
       lang === 'th'
-        ? 'นโยบายความเป็นส่วนตัวของเว็บไซต์ naturehaven-living.vercel.app — เว็บไซต์นี้ไม่มีคุกกี้ติดตามและไม่มีแบบฟอร์มเก็บข้อมูลส่วนบุคคล'
-        : 'Privacy policy for naturehaven-living.vercel.app — no tracking cookies, no personal-data forms.',
+        ? 'นโยบายความเป็นส่วนตัวของเว็บไซต์ naturehaven-living.vercel.app — เว็บไซต์นี้ใช้การวิเคราะห์เมื่อคุณอนุญาตและไม่มีแบบฟอร์มเก็บข้อมูลส่วนบุคคล'
+        : 'Privacy policy for naturehaven-living.vercel.app — optional analytics and no personal-data forms.',
     canonical: `${PROPERTY.url}/privacy`,
   });
 
@@ -41,7 +42,7 @@ const PrivacyPage: React.FC = () => {
           {
             h: '2. ข้อมูลที่เว็บไซต์นี้จัดเก็บ',
             body: [
-              'เว็บไซต์นี้ไม่มีแบบฟอร์มกรอกข้อมูลส่วนบุคคล และไม่ใช้คุกกี้ติดตาม (tracking cookie) สิ่งที่จัดเก็บไว้ในเบราว์เซอร์ของคุณมีเพียง:',
+              'เว็บไซต์นี้ไม่มีแบบฟอร์มกรอกข้อมูลส่วนบุคคล ข้อมูลการตั้งค่าที่จำเป็นซึ่งจัดเก็บในเบราว์เซอร์ของคุณมีดังนี้:',
             ],
             list: [
               'nh_lang — ภาษาที่คุณเลือก (ไทย/อังกฤษ) เก็บถาวรใน localStorage',
@@ -52,6 +53,8 @@ const PrivacyPage: React.FC = () => {
           {
             h: '3. การวิเคราะห์เว็บไซต์',
             body: [
+              'เมื่อคุณอนุญาต เราวัดประสิทธิภาพหน้าเว็บด้วย Vercel Speed Insights และจำนวนครั้งที่กดลิงก์ LINE เพื่อประเมินความสนใจ โดยไม่เก็บข้อความใน LINE',
+              ...(googleAnalyticsConfigured ? ['เว็บไซต์ใช้ Google Analytics 4 หลังได้รับความยินยอมใหม่ ซึ่งอาจตั้งคุกกี้เพื่อวัดการเข้าชมและการคลิกลิงก์ คุณสามารถถอนความยินยอมได้ตลอดเวลาในหน้าตั้งค่า'] : []),
               'เราใช้ Vercel Web Analytics ซึ่งเป็นระบบวิเคราะห์แบบไม่ใช้คุกกี้ (cookieless) เก็บเฉพาะสถิติภาพรวม เช่น หน้าที่มีผู้เข้าชมและเว็บไซต์ต้นทางที่พาคุณมา หลังจากคุณอนุญาต ผู้ให้บริการใช้ hash ชั่วคราวที่รีเซ็ตภายใน 24 ชั่วโมง ไม่ใช่รหัสติดตามถาวรข้ามเว็บไซต์ คุณเปลี่ยนตัวเลือกได้ที่ปุ่มตั้งค่าด้านบน',
             ],
           },
@@ -86,7 +89,7 @@ const PrivacyPage: React.FC = () => {
           },
           {
             h: '2. What this website stores',
-            body: ["This website has no data-collection forms and sets no tracking cookies. The only things stored in your browser are:"],
+            body: ["This website has no data-collection forms. Essential preferences stored in your browser are:"],
             list: [
               'nh_lang — your chosen language (Thai/English), kept permanently in localStorage',
               'nh_cookie_consent — the choice you make in this notice banner, kept permanently in localStorage',
@@ -96,6 +99,8 @@ const PrivacyPage: React.FC = () => {
           {
             h: '3. Website analytics',
             body: [
+              'With your permission we use Vercel Speed Insights to measure page performance and count LINE-link clicks as contact intent. We do not collect LINE message text.',
+              ...(googleAnalyticsConfigured ? ['When configured, Google Analytics 4 loads only after renewed consent and may set analytics cookies. You may withdraw consent at any time in preferences.'] : []),
               'We use Vercel Web Analytics, a cookieless analytics system. It records only aggregate statistics — which pages get visited and which sites referred you — after you allow analytics. The provider uses a temporary hash that resets within 24 hours, rather than a persistent cross-site identifier. You can change your choice using the preferences button above.',
             ],
           },

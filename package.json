@@ -16,7 +16,8 @@
     "test:journal": "node --test \"tools/__tests__/*.test.ts\" && node tools/test-journal-content.mjs",
     "test:journal:ui": "node tools/test-journal-blocks.mjs",
     "test:room-fit": "node tools/test-room-fit.mjs",
-    "test:guide": "node tools/test-journal-guide.mjs"
+    "test:guide": "node tools/test-journal-guide.mjs",
+    "seo:indexnow": "node tools/submit-indexnow.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-thai-looped": "^5.2.8",
@@ -51,6 +52,7 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
