@@ -83,6 +83,15 @@ export default function RoomCarousel({ className = '', criticalFirstSlide = fals
   const [userPaused, setUserPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [inView, setInView] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = carouselRef.current;
+    if (!node || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReducedMotion(media.matches);
@@ -98,11 +107,11 @@ export default function RoomCarousel({ className = '', criticalFirstSlide = fals
   // Auto-advance — restarts on every pos change (manual nav resets the clock);
   // holds while paused; skipped for reduced-motion (dots + swipe still work).
   useEffect(() => {
-    if (paused || userPaused || focusPaused || reducedMotion) return;
+    if (!inView || paused || userPaused || focusPaused || reducedMotion) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => setPos((p) => p + 1), AUTO_MS);
     return () => window.clearInterval(id);
-  }, [paused, userPaused, focusPaused, reducedMotion, pos]);
+  }, [inView, paused, userPaused, focusPaused, reducedMotion, pos]);
 
   // Landed on a clone → jump to the real twin with animation off.
   const onTransitionEnd = (e: React.TransitionEvent) => {
@@ -144,6 +153,7 @@ export default function RoomCarousel({ className = '', criticalFirstSlide = fals
 
   return (
     <div
+      ref={carouselRef}
       className={`relative overflow-hidden card-surface ${className}`}
       style={{ touchAction: 'pan-y' }}
       role="group"
@@ -173,14 +183,17 @@ export default function RoomCarousel({ className = '', criticalFirstSlide = fals
             aria-roledescription="slide"
             aria-hidden={i !== pos}
           >
+            <picture>
+            <source media="(max-width: 767px)" srcSet={s.src.replace(/\.jpg$/, '-mobile.webp')} type="image/webp" />
             <img
               src={s.src}
               alt={s.alt[lang]}
-              loading={i === 1 ? 'eager' : 'lazy'}
-              fetchPriority={criticalFirstSlide && i === 1 ? 'high' : undefined}
+              loading={criticalFirstSlide && i === 1 ? 'eager' : 'lazy'}
+              fetchPriority={criticalFirstSlide && i === 1 ? 'high' : 'low'}
               draggable={false}
               className="h-full w-full object-contain select-none"
             />
+            </picture>
           </div>
         ))}
       </div>

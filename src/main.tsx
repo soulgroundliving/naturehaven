@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, lazy } from 'react'
+import { StrictMode, Suspense, lazy, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import ConsentAnalytics from '@/components/ConsentAnalytics'
@@ -15,13 +15,14 @@ import '@fontsource/ibm-plex-sans-thai-looped/500.css'
 import '@fontsource/ibm-plex-sans-thai-looped/600.css'
 import './styles/dm-serif-display.css'
 import './index.css'
-import App from './App.tsx'
 import ScrollToTop from '@/components/ScrollToTop'
 import RouteStructuredData from '@/components/RouteStructuredData'
 
 // Journal routes are real prerendered pages (tools/prerender.mjs renders
 // every route to dist/<route>/index.html), so each article is crawlable HTML.
 // The homepage stays exactly as it was — the router wraps around it.
+const loadHome = () => import('./App.tsx')
+const App = lazy(loadHome)
 const JournalPage = lazy(() => import('@/pages/JournalPage'))
 const ArticlePage = lazy(() => import('@/pages/ArticlePage'))
 const LinksPage = lazy(() => import('@/pages/LinksPage'))
@@ -40,7 +41,8 @@ const JournalSandbox = import.meta.env.DEV ? lazy(() => import('@/pages/JournalS
 // ScrollToTop and RouteStructuredData mount before <Routes> so navigation
 // resets the scroll position and schema before route content is prerendered.
 capturePlacesSnapshot(document)
-createRoot(document.getElementById('root')!).render(
+function mount(Home: ComponentType = App) {
+  createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <TimeOfDayProvider>
       <LanguageProvider>
@@ -48,7 +50,7 @@ createRoot(document.getElementById('root')!).render(
           <ScrollToTop />
           <RouteStructuredData />
           <Routes>
-            <Route path="/" element={<App />} />
+            <Route path="/" element={<Suspense fallback={null}><Home /></Suspense>} />
             <Route
               path="/journal"
               element={
@@ -132,4 +134,29 @@ createRoot(document.getElementById('root')!).render(
       </LanguageProvider>
     </TimeOfDayProvider>
   </StrictMode>,
-)
+  )
+}
+
+// Keep the prerendered homepage visible while its route-only bundle loads;
+// secondary routes no longer download the homepage/animation bundle first.
+if (window.location.pathname === '/') {
+  void loadHome().then(({ default: Home }) => mount(Home)).catch((error: unknown) => {
+    // Do not destroy the prerendered page on a failed initial chunk fetch.
+    console.error('Could not load homepage; preserved static content.', error)
+    document.getElementById('nh-prelock')?.remove()
+    const message = document.createElement('p')
+    message.setAttribute('role', 'alert')
+    message.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;padding:12px;background:#fff;color:#202522;text-align:center'
+    const english = new URLSearchParams(location.search).get('lang') === 'en' || document.documentElement.lang === 'en'
+    message.append(english ? 'Some features could not load. ' : 'โหลดบางฟังก์ชันไม่สำเร็จ ')
+    const reload = document.createElement('button')
+    reload.type = 'button'
+    reload.textContent = english ? 'Reload page' : 'โหลดหน้าใหม่'
+    reload.style.cssText = 'min-height:44px;padding:0 12px;text-decoration:underline'
+    reload.addEventListener('click', () => location.reload())
+    message.append(reload)
+    document.body.append(message)
+  })
+} else {
+  mount()
+}

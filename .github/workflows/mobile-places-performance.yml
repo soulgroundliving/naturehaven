@@ -1,0 +1,76 @@
+name: Mobile performance comparison
+on:
+  push:
+    branches: ['review/mobile-places-2026-12-13']
+permissions:
+  contents: read
+concurrency:
+  group: mobile-places-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lab:
+    if: github.ref == 'refs/heads/review/mobile-places-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, candidate]
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.variant == 'baseline' && '3cb1d0c86f308dcf9c6b608acfaa674fe361afa9' || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Build and identify source
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD | tee evidence/source.txt
+          google-chrome --version | tee evidence/chrome.txt
+          npm ci --ignore-scripts
+          npm run lint
+          npm run build
+      - name: Lighthouse pinned comparison (3 runs x 4 routes)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nh-lighthouse" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --save-exact lighthouse@13.7.0
+          export LIGHTHOUSE_CLI="$RUNNER_TEMP/nh-lighthouse/node_modules/lighthouse/cli/index.js"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=module <<'JS'
+          import { serveBuild, assertReport, statistics, ORIGIN } from './tools/certification/run-lighthouse.mjs';
+          import fs from 'node:fs/promises';
+          import { execFile } from 'node:child_process';
+          import { promisify } from 'node:util';
+          const run = promisify(execFile);
+          const server = await serveBuild('dist');
+          const rows = [];
+          try {
+            for (const route of ['/', '/residence', '/journal', '/places']) {
+              for (let i = 1; i <= 3; i++) {
+                const stem = 'evidence/' + (route.slice(1) || 'home') + '-' + i;
+                const url = ORIGIN + route;
+                const page = await fetch(url);
+                if (!page.ok || !(await page.text()).includes('<h1')) throw Error('Missing prerendered page: ' + route);
+                await run(process.execPath, [process.env.LIGHTHOUSE_CLI, url, '--output=json', '--output-path='+stem+'.json', '--chrome-flags=--headless', '--max-wait-for-load=45000'], { timeout: 120000, maxBuffer: 4*1024*1024 });
+                const r = JSON.parse(await fs.readFile(stem+'.json', 'utf8'));
+                assertReport(r,url);
+                rows.push({route, run:i, score:r.categories.performance.score*100, accessibility:r.categories.accessibility.score*100, lcp:r.audits['largest-contentful-paint'].numericValue, cls:r.audits['cumulative-layout-shift'].numericValue, tbt:r.audits['total-blocking-time'].numericValue, bytes:r.audits['total-byte-weight'].numericValue});
+                await fs.writeFile('evidence/results.json', JSON.stringify(rows,null,2));
+              }
+              console.log(route, JSON.stringify(statistics(rows.filter(x=>x.route===route).map(x=>x.score))));
+            }
+            const summary = ['# Mobile Lighthouse 13.7.0 compressed loopback lab', 'Not Vercel CDN or field performance.', ...['/','/residence','/journal','/places'].map(route=>route+': '+JSON.stringify(statistics(rows.filter(x=>x.route===route).map(x=>x.score))))].join('\n');
+            await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+          } finally {
+            server.closeAllConnections(); await new Promise(resolve=>server.close(resolve));
+          }
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mobile-${{ matrix.variant }}-${{ github.run_id }}
+          path: evidence/
+          retention-days: 30

@@ -16,6 +16,13 @@ type TileSize = 'large' | 'normal';
 // solid, at most leaving an ordinary partial last row, never a hole
 // punched next to the hero.
 const MIN_FOR_HERO = 5;
+// Only source images with an independently generated mobile derivative.
+const MOBILE_HEROES = new Set([
+  '/assets/unit-overview.jpg', '/assets/design-materials-detail.jpg',
+  '/assets/design-notes-01-hero.jpg', '/assets/corridor-approach.jpg',
+  '/assets/room-view-out.jpg', '/assets/room-view-in.jpg',
+  '/assets/location-area-map-th-16x9.jpg',
+]);
 function tileSizeAt(index: number, total: number): TileSize {
   return index === 0 && total >= MIN_FOR_HERO ? 'large' : 'normal';
 }
@@ -104,13 +111,16 @@ const JournalMosaicGrid: React.FC<JournalMosaicGridProps> = ({ articles, classNa
               to={`/journal/${article.slug}`}
               className={`jn-tile group relative block overflow-hidden rounded-xl ${SPAN[size]}`}
             >
+              <picture>
+                {MOBILE_HEROES.has(article.hero) && <source media="(max-width: 767px)" srcSet={article.hero.replace(/\.jpg$/, '-mobile.webp')} type="image/webp" />}
               <img
                 src={article.hero}
                 alt={article.heroAlt[lang]}
                 loading={criticalFirstTile && i === 0 ? 'eager' : 'lazy'}
-                fetchPriority={criticalFirstTile && i === 0 ? 'high' : undefined}
+                fetchPriority={criticalFirstTile && i === 0 ? 'high' : 'low'}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
               />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
               <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.12em] text-pure-white backdrop-blur-sm">
                 <span className={`h-[6px] w-[6px] flex-none rounded-full ${getCategoryAccent(article.category.en)}`} />

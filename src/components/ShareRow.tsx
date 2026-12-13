@@ -8,7 +8,7 @@ interface ShareRowProps {
   title: string;
 }
 
-// LINE is first and largest — it's the actual channel Thai readers share
+// LINE is first and emphasized — it's the actual channel Thai readers share
 // into (family groups, friend chats), not an afterthought next to FB/X.
 export default function ShareRow({ url, title }: ShareRowProps) {
   const { lang } = useLanguage();
@@ -24,21 +24,21 @@ export default function ShareRow({ url, title }: ShareRowProps) {
       label: 'LINE',
       href: `https://social-plugins.line.me/lineit/share?url=${encodedUrl}&text=${encodedTitle}`,
       Icon: LineIcon,
-      className: 'bg-[#06C755] text-white hover:opacity-90',
+      className: 'bg-[var(--cta-bg)] text-pure-white hover:bg-[var(--cta-bg-hover)]',
     },
     {
       key: 'facebook',
       label: 'Facebook',
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       Icon: FacebookIcon,
-      className: 'bg-[#1877F2] text-white hover:opacity-90',
+      className: 'border sec-border sec-text hover:opacity-80',
     },
     {
       key: 'x',
       label: 'X',
       href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
       Icon: XIcon,
-      className: 'bg-[#111] text-white hover:opacity-90',
+      className: 'border sec-border sec-text hover:opacity-80',
     },
   ];
 
@@ -65,7 +65,7 @@ export default function ShareRow({ url, title }: ShareRowProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${s.label[lang]} ${label}`}
-          className={`inline-flex items-center justify-center w-11 h-11 rounded-full transition-opacity duration-200 ${className}`}
+          className={`inline-flex items-center justify-center w-11 h-11 rounded-full motion-safe:transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green ${className}`}
         >
           <Icon size={16} />
         </a>
@@ -73,8 +73,8 @@ export default function ShareRow({ url, title }: ShareRowProps) {
       <button
         type="button"
         onClick={copyLink}
-        aria-label={s.copyLink[lang]}
-        className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-full border sec-border font-sans text-[13px] sec-text-70 transition-colors duration-200 hover:bg-pure-white/50"
+        aria-label={copied ? s.copied[lang] : s.copyLink[lang]}
+        className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-full border sec-border font-sans text-[13px] sec-text-80 motion-safe:transition-colors duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-green"
       >
         <LinkIcon size={14} />
         {copied ? s.copied[lang] : s.copyLink[lang]}
