@@ -21,9 +21,9 @@ interface PageMeta {
 // then kept the journal title. The only route that sets no meta is the
 // homepage, so restoring these constants is always correct.
 const HOME_META = {
-  title: 'อพาร์ทเม้นท์สายไหม เลี้ยงสัตว์ได้ | Nature Haven',
+  title: 'Nature Haven | อพาร์ทเม้นท์สายไหม เลี้ยงสัตว์ได้',
   description:
-    'Nature Haven อพาร์ทเม้นท์สายไหม เลี้ยงสัตว์ได้ทั้งตึก ห้อง 25.2 ตร.ม. เริ่มต้น 6,900–7,200 บาท/เดือน พร้อมระเบียงส่วนตัว Wi-Fi · คุยกับเราทาง LINE',
+    'Nature Haven ที่พักอาศัยในสายไหม กรุงเทพฯ อาคาร NEST เลี้ยงสัตว์ได้ทุกชั้น ห้อง 25.2 ตร.ม. มีระเบียงส่วนตัว ค่าเช่าเริ่มต้น 6,900 บาท/เดือน',
   canonical: 'https://naturehaven-living.vercel.app/',
   ogImage: 'https://naturehaven-living.vercel.app/og-image-v2.jpg',
   ogType: 'website',

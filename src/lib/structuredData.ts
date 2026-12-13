@@ -25,7 +25,7 @@ const organizationSchema = {
   name: PROPERTY.name,
   alternateName: ['เนเจอร์ เฮเว่น', PROPERTY.legalName],
   description:
-    `Nature Haven อพาร์ทเมนท์สายไหม บนถนนเฉลิมพงษ์ เลี้ยงสัตว์ได้ทั้งตึกในกรุงเทพฯ. 25.2 sqm one-bedroom homes with a multi-purpose storage cabinet (microwave station, next to the fridge) and a private balcony (with dish sink) — pets welcome throughout the entire building; Common Wi-Fi with device and usage limits, housekeeping and A/C maintenance included; private internet costs extra and utilities are metered separately. ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month by floor, enquiries via LINE. ${MOVE_IN_LABEL.en}.`,
+    `${PROPERTY.name} คือแบรนด์ที่พักอาศัยในสายไหม กรุงเทพฯ อาคาร ${PROPERTY.buildingName} อยู่บนถนนเฉลิมพงษ์และเลี้ยงสัตว์ได้ทุกชั้น. 25.2 sqm one-bedroom homes with a multi-purpose storage cabinet (microwave station, next to the fridge) and a private balcony (with dish sink) — pets welcome throughout the entire building; Common Wi-Fi with device and usage limits, housekeeping and A/C maintenance included; private internet costs extra and utilities are metered separately. ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month by floor, enquiries via LINE. ${MOVE_IN_LABEL.en}.`,
   url: siteUrl,
   image: `${siteUrl}/og-image-v2.jpg`,
   priceRange: '฿฿',
@@ -53,9 +53,9 @@ export const apartmentComplexSchema = {
   '@context': 'https://schema.org',
   '@type': 'ApartmentComplex',
   '@id': `${siteUrl}/#apartmentcomplex`,
-  name: PROPERTY.name,
+  name: PROPERTY.buildingName,
   description:
-    'Nature Haven is a newly built 20-unit อพาร์ทเมนท์เลี้ยงสัตว์ได้ on Chaloem Phong Road, Sai Mai, Bangkok. 25.2 sqm homes with 1 bedroom, 1 bathroom, a multi-purpose storage cabinet with a microwave station, and a private balcony — quiet low-density community. Rent includes common Wi-Fi with device and usage limits, cleaning and A/C maintenance; private internet costs extra and utilities are metered separately. ' + MOVE_IN_LABEL.en + '.',
+    `${PROPERTY.buildingName} is the ${PROPERTY.totalUnits}-unit residential building of ${PROPERTY.name} on Chaloem Phong Road, Sai Mai, Bangkok. อพาร์ทเมนท์เลี้ยงสัตว์ได้. 25.2 sqm homes with 1 bedroom, 1 bathroom, a multi-purpose storage cabinet with a microwave station, and a private balcony. Rent includes common Wi-Fi with device and usage limits, cleaning and A/C maintenance; private internet costs extra and utilities are metered separately. ${MOVE_IN_LABEL.en}.`,
   url: siteUrl,
   image: `${siteUrl}/og-image-v2.jpg`,
   address: postalAddress,
@@ -71,7 +71,6 @@ export const apartmentComplexSchema = {
   petsAllowed: PETS_POLICY.en,
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: 'Pet friendly (every floor)', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Quiet, low-density community', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Private balcony', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Free common Wi-Fi (device and usage limits)', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 CCTV', value: true },

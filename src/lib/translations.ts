@@ -1,5 +1,6 @@
 import type { Lang } from '@/contexts/LanguageContext';
 import {
+  PROPERTY,
   UNITS,
   PRICE_FROM,
   PRICE_TO,
@@ -222,8 +223,8 @@ export const TR = {
     // The four facts a visitor needs on the first screen: what, where, size,
     // price. Price is the floor range, not "เริ่ม" (an open owner question).
     facts: {
-      en: [`Pet-friendly apartments · Sai Mai, Bangkok`, `25.2 sqm · ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month`],
-      th: [`อพาร์ทเม้นท์เลี้ยงสัตว์ได้ทั้งตึก · สายไหม`, `25.2 ตร.ม. · ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} บาท/เดือน`],
+      en: [`${PROPERTY.buildingName} · Pet-friendly apartments · Sai Mai, Bangkok`, `25.2 sqm · ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month`],
+      th: [`อาคาร ${PROPERTY.buildingName} · อพาร์ทเม้นท์เลี้ยงสัตว์ได้ทั้งตึก · สายไหม`, `25.2 ตร.ม. · ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} บาท/เดือน`],
     },
     // Only the opening year is confirmed; do not promise a month or day.
     moveIn: {
@@ -447,12 +448,12 @@ export const TR = {
     // content itself lives in TR.residences via ResidenceDetails.tsx.
     eyebrow: { en: 'The Residence', th: 'ห้องพัก' },
     metaTitle: {
-      en: 'The Residence — 25.2 sqm, pet-friendly | Nature Haven',
-      th: 'ห้องเช่าสายไหม 25.2 ตร.ม. เลี้ยงสัตว์ได้ | Nature Haven',
+      en: 'Nature Haven | NEST apartments in Sai Mai',
+      th: 'Nature Haven | ห้องเช่าอาคาร NEST สายไหม',
     },
     metaDescription: {
-      en: 'A 25.2 sqm one-bedroom home in Sai Mai, Bangkok — pet-friendly, from 6,900 THB/month. Room facts, pricing by floor, and what is included, in one place.',
-      th: 'ห้องเช่า 25.2 ตร.ม. 1 ห้องนอน ย่านสายไหม กรุงเทพฯ เลี้ยงสัตว์ได้ เริ่มต้น 6,900 บาท/เดือน รวมข้อมูลห้อง ราคาตามชั้น และสิ่งที่ค่าเช่าครอบคลุมไว้ในที่เดียว',
+      en: 'A 25.2 sqm one-bedroom home in the NEST building at Nature Haven in Sai Mai, Bangkok — pet-friendly, from 6,900 THB/month. Room facts, pricing by floor, and what is included, in one place.',
+      th: 'ห้องเช่าอาคาร NEST ของ Nature Haven ขนาด 25.2 ตร.ม. 1 ห้องนอน ย่านสายไหม กรุงเทพฯ เลี้ยงสัตว์ได้ เริ่มต้น 6,900 บาท/เดือน รวมข้อมูลห้อง ราคาตามชั้น และสิ่งที่ค่าเช่าครอบคลุมไว้ในที่เดียว',
     },
     designLinkTitle: { en: 'See the design decisions behind this room', th: 'ดูว่าห้องนี้ออกแบบมาอย่างไร' },
     designLinkBody: {
