@@ -35,21 +35,15 @@ export default function FloatingLineChat() {
       aria-label={lang === 'th' ? 'คุยกับเราทาง LINE' : 'LINE · Ask us anything'}
       onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
       aria-hidden={hide || undefined} tabIndex={hide ? -1 : undefined}
-      className="inline-flex fixed right-4 md:right-6 z-[60] min-h-12 items-center gap-2.5 bg-[var(--cta-bg,#3D5A4C)] hover:bg-[var(--cta-bg-hover,#4a6e5d)] text-pure-white px-5 py-3.5 rounded-full font-sans text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green"
+      className="inline-flex fixed right-4 md:right-6 z-[60] min-h-12 items-center gap-2.5 bg-[var(--cta-bg,#3D5A4C)] hover:bg-[var(--cta-bg-hover,#4a6e5d)] text-pure-white px-5 py-3.5 rounded-full font-sans text-sm font-medium motion-safe:transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green"
       style={{
         bottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)', visibility: hide ? 'hidden' : 'visible',
         boxShadow:
-          '0 12px 32px -8px rgba(31,27,22,0.28), 0 4px 12px rgba(31,27,22,0.12)',
+          '0 12px 32px -8px rgba(31,27,22,0.12), 0 4px 12px rgba(31,27,22,0.08)',
       }}
     >
       <LineIcon size={18} />
       <span>{lang === 'th' ? 'คุยกับเราทาง LINE' : 'LINE · Ask us anything'}</span>
-      <span
-        aria-hidden="true"
-        className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-pure-white"
-      >
-        <span className="absolute inset-0 rounded-full bg-pure-white/60 animate-ping" />
-      </span>
     </a>
   );
 }
