@@ -1,11 +1,11 @@
-import { Suspense, lazy, useEffect, useRef, useState, Component, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, Component, type ReactNode } from 'react';
 
 class OrbErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   render() { return this.state.failed ? null : this.props.children; }
 }
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -22,6 +22,7 @@ import useSectionObserver from '@/hooks/useSectionObserver';
 import { isPrerender } from '@/lib/isPrerender';
 import { scrollToTarget } from '@/lib/scrollTo';
 import { shouldRequestOrb } from '@/lib/orbReadiness';
+import { BELOW_FOLD_DEADLINE_MS, createBelowFoldGate, shouldDeferBelowFold } from '@/lib/belowFoldReadiness';
 
 // Code-split the 3D scene — three + r3f + drei is ~1MB. Body CSS gradient
 // paints the sky immediately while this chunk loads.
@@ -31,20 +32,49 @@ const OrbScene = lazy(() => import('@/components/orb/OrbScene'));
 import HeroSection from '@/sections/HeroSection';
 import AmenitiesSection from '@/sections/AmenitiesSection';
 
-// Below-fold sections lazy-loaded — reduces initial JS parse time significantly.
-const AboutSection      = lazy(() => import('@/sections/AboutSection'));
-const CollectionsSection = lazy(() => import('@/sections/CollectionsSection'));
-const ResidencesSection = lazy(() => import('@/sections/ResidencesSection'));
-const LocationSection   = lazy(() => import('@/sections/LocationSection'));
-const SmartLivingSection   = lazy(() => import('@/sections/SmartLivingSection'));
+// Let the mobile Home shell paint before the below-fold imports compete for
+// the same network and JS resources. Direct links and prerender stay eager;
+// a visitor's interaction releases the gate immediately, and a short deadline
+// ensures lazy sections are requested even when frames are throttled.
+const belowFoldGate = createBelowFoldGate({
+  shouldDefer: () => typeof window !== 'undefined' && shouldDeferBelowFold({
+    mobile: typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches,
+    prerendering: isPrerender(),
+    hash: window.location.hash,
+  }),
+  frame: callback => {
+    if (typeof window.requestAnimationFrame !== 'function') return () => {};
+    const id = window.requestAnimationFrame(callback);
+    return () => window.cancelAnimationFrame(id);
+  },
+  deadline: callback => {
+    const id = window.setTimeout(callback, BELOW_FOLD_DEADLINE_MS);
+    return () => window.clearTimeout(id);
+  },
+  onIntent: callback => {
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'] as const;
+    events.forEach(type => window.addEventListener(type, callback, { capture: true, passive: true }));
+    return () => events.forEach(type => window.removeEventListener(type, callback, true));
+  },
+});
+function afterShellPaint<T>(load: () => Promise<T>): Promise<T> {
+  const pending = belowFoldGate.wait();
+  return pending ? pending.then(load) : load();
+}
+
+const AboutSection      = lazy(() => afterShellPaint(() => import('@/sections/AboutSection')));
+const CollectionsSection = lazy(() => afterShellPaint(() => import('@/sections/CollectionsSection')));
+const ResidencesSection = lazy(() => afterShellPaint(() => import('@/sections/ResidencesSection')));
+const LocationSection   = lazy(() => afterShellPaint(() => import('@/sections/LocationSection')));
+const SmartLivingSection   = lazy(() => afterShellPaint(() => import('@/sections/SmartLivingSection')));
 // TestimonialsSection intentionally NOT rendered until real residents exist
 // (owner decision 2026-07-03 — "เอาตามความจริง": no placeholder quotes while
 // the brand is selling transparency). The component + TR copy stay in the
 // repo for re-wiring after opening.
-const JournalSection       = lazy(() => import('@/sections/JournalSection'));
-const FAQSection           = lazy(() => import('@/sections/FAQSection'));
-const ContactSection    = lazy(() => import('@/sections/ContactSection'));
-const FooterSection     = lazy(() => import('@/sections/FooterSection'));
+const JournalSection       = lazy(() => afterShellPaint(() => import('@/sections/JournalSection')));
+const FAQSection           = lazy(() => afterShellPaint(() => import('@/sections/FAQSection')));
+const ContactSection    = lazy(() => afterShellPaint(() => import('@/sections/ContactSection')));
+const FooterSection     = lazy(() => afterShellPaint(() => import('@/sections/FooterSection')));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,6 +92,7 @@ const SECTION_IDS = [
 ];
 
 function App() {
+  useLayoutEffect(() => { belowFoldGate.afterCommit(); }, []);
   const { palette } = useTimeOfDay();
   const lenisRef = useRef<Lenis | null>(null);
   // During puppeteer prerender, keep prerender-only skips (below) so the
@@ -312,26 +343,37 @@ function App() {
     const isTouchPrimary = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
     if (reducedMotion || isTouchPrimary) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
+    // Touch/reduced-motion visitors never download the desktop scroll engine.
+    // Until it loads, Navigation and dots can already use native scrolling.
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+    void import('lenis').then(({ default: ScrollEngine }) => {
+      if (disposed) return;
+      const lenis = new ScrollEngine({
+        duration: 1.2,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 2,
+      });
+      const tick = (time: number) => lenis.raf(time * 1000);
+      cleanup = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        if (lenisRef.current === lenis) lenisRef.current = null;
+      };
+      lenisRef.current = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }).catch(error => {
+      cleanup?.();
+      cleanup = undefined;
+      if (!disposed) console.warn('Smooth scrolling unavailable, using native scrolling', error);
     });
-
-    lenisRef.current = lenis;
-
-    // Sync Lenis with GSAP ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
-    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      lenis.destroy();
-      lenisRef.current = null;
+      disposed = true;
+      cleanup?.();
+      cleanup = undefined;
     };
   }, []);
 

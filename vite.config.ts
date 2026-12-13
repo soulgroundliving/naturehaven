@@ -13,6 +13,8 @@ export default defineConfig(({ command }) => ({
   // element for the editor's inspector — dev server only, or it ships source
   // paths and ~1,000 extra attributes in every prerendered page.
   plugins: [command === 'serve' && inspectAttr(), react()],
+  // Prerender needs the exact static-import graph of the Home entry.
+  build: { manifest: true },
   server: {
     port: 3000,
   },
