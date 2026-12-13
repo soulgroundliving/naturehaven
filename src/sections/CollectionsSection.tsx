@@ -6,6 +6,11 @@ import { COLLECTIONS } from '@/data/collections';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TR } from '@/lib/translations';
 
+const MOBILE_COLLECTION_HEROES = new Set([
+  '/assets/corridor-approach.jpg', '/assets/room-view-out.jpg',
+  '/assets/balcony-view.jpg', '/assets/bathroom-functional.jpg', '/assets/room-view-in.jpg',
+]);
+
 // Independent native disclosures: revealing a chapter never removes height
 // above its clicked heading. Each existing image appears once, in its summary.
 const CollectionsSection: React.FC = () => {
@@ -34,7 +39,10 @@ const CollectionsSection: React.FC = () => {
               <summary className="min-h-11 cursor-pointer list-none rounded-2xl p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-green [&::-webkit-details-marker]:hidden md:p-5">
                 <h3 className="flex items-center gap-4 md:gap-6">
                   <span className="relative block h-40 w-32 flex-none overflow-hidden rounded-xl bg-pure-white/10 md:h-48 md:w-40">
-                    <img src={collection.hero} alt={collection.heroAlt[lang]} loading="lazy" className="h-full w-full object-contain" />
+                    <picture>
+                      {MOBILE_COLLECTION_HEROES.has(collection.hero) && <source media="(max-width: 767px)" type="image/webp" srcSet={collection.hero.replace(/\.jpg$/, '-mobile.webp')} />}
+                      <img src={collection.hero} alt={collection.heroAlt[lang]} loading="lazy" fetchPriority="low" className="h-full w-full object-contain" />
+                    </picture>
                     <AiRenderBadge className="absolute bottom-1 left-1 max-w-[calc(100%-8px)] !tracking-normal" />
                   </span>
                   <span className="min-w-0 flex-1">
