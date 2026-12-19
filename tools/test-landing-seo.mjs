@@ -59,7 +59,7 @@ for (const route of ['/', '/residence', '/places', '/journal', '/links', '/priva
     assert(schemas.find((item) => item['@type'] === 'Organization')?.name === 'Nature Haven', 'organization must be named Nature Haven');
     const building = schemas.find((item) => item['@type'] === 'ApartmentComplex');
     assert(building?.name === 'NEST' && building.description.includes('Nature Haven'), 'apartment schema must identify NEST as the Nature Haven building');
-    assert(html.includes('Nature Haven มีอะไรบ้าง?'), 'prerendered homepage must answer the brand question');
+    assert(html.includes('Nature Haven คืออะไร?'), 'prerendered homepage must answer the brand question');
     assert(html.includes('Coming Soon 2027'), 'homepage must use the confirmed year-level opening status');
     assert(!html.includes('2026-12-01') && !html.includes('2027-03-01'), 'homepage must not publish placeholder booking or move-in dates');
     assert(html.includes('500 บาท/ตัว/เดือน'), 'homepage FAQ schema must include the confirmed 500 THB pet fee');
