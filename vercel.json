@@ -7,7 +7,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/og-image.jpg", "destination": "/og-image-v2.jpg", "permanent": true }
+    { "source": "/og-image.jpg", "destination": "/share/v3/home.jpg", "permanent": true }
   ],
   "headers": [
     {

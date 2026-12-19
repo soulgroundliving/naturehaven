@@ -27,7 +27,7 @@ const organizationSchema = {
   description:
     `${PROPERTY.name} คือแบรนด์ที่พักอาศัยในสายไหม กรุงเทพฯ อาคาร ${PROPERTY.buildingName} อยู่บนถนนเฉลิมพงษ์และเลี้ยงสัตว์ได้ทุกชั้น. 25.2 sqm one-bedroom homes with a multi-purpose storage cabinet (microwave station, next to the fridge) and a private balcony (with dish sink) — pets welcome throughout the entire building; Common Wi-Fi with device and usage limits, housekeeping and A/C maintenance included; private internet costs extra and utilities are metered separately. ${PRICE_FROM.toLocaleString('en-US')}–${PRICE_TO.toLocaleString('en-US')} THB/month by floor, enquiries via LINE. ${MOVE_IN_LABEL.en}.`,
   url: siteUrl,
-  image: `${siteUrl}/og-image-v2.jpg`,
+  image: `${siteUrl}/share/v3/home.jpg`,
   priceRange: '฿฿',
   address: postalAddress,
   geo: {
@@ -58,7 +58,7 @@ export const apartmentComplexSchema = {
   description:
     `${PROPERTY.buildingName} is the ${PROPERTY.totalUnits}-unit residential building of ${PROPERTY.name} on Chaloem Phong Road, Sai Mai, Bangkok. อพาร์ทเมนท์เลี้ยงสัตว์ได้. 25.2 sqm homes with 1 bedroom, 1 bathroom, a multi-purpose storage cabinet with a microwave station, and a private balcony. Rent includes common Wi-Fi with device and usage limits, cleaning and A/C maintenance; private internet costs extra and utilities are metered separately. ${MOVE_IN_LABEL.en}.`,
   url: `${siteUrl}/residence`,
-  image: `${siteUrl}/og-image-v2.jpg`,
+  image: `${siteUrl}/share/v3/home.jpg`,
   hasMap: PROPERTY.mapsUrl,
   address: postalAddress,
   geo: {
