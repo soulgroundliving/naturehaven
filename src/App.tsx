@@ -176,7 +176,7 @@ function App() {
 
     let done = false;
     const snapToTarget = () => {
-      if (done) return;
+      if (done || window.location.hash !== `#${id}`) return;
       const target = document.getElementById(id);
       if (!target) return;
       const top = target.getBoundingClientRect().top + window.scrollY - 80;
@@ -187,10 +187,26 @@ function App() {
     ro.observe(document.body);
     snapToTarget();
 
+    // Lazy sections can mount while ResizeObserver delivery is throttled.
+    // React inserts the section roots directly under main. Coalesce a burst
+    // into one task so it runs after the commit, even without a paint.
+    let pending: number | undefined;
+    const sections = new MutationObserver(() => {
+      if (pending !== undefined) return;
+      pending = window.setTimeout(() => {
+        pending = undefined;
+        snapToTarget();
+      }, 0);
+    });
+    const main = document.getElementById('main');
+    if (main) sections.observe(main, { childList: true });
+
     // The moment the visitor scrolls, touches or presses a key the page is
     // theirs — stop pulling it back to the section.
     const stop = () => {
       done = true;
+      sections.disconnect();
+      window.clearTimeout(pending);
       ro.disconnect();
     };
     const takeover = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
