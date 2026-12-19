@@ -1,10 +1,10 @@
+import { shareCards } from '@/data/shareCards';
 import { useEffect } from 'react';
 
 interface PageMeta {
   title: string;
   description: string;
   canonical: string;
-  ogImage?: string;
   /** 'article' gives journal posts a proper social-share card (date +
    * section show up in LINE/Facebook previews). Defaults to 'website'. */
   ogType?: 'website' | 'article';
@@ -25,7 +25,6 @@ const HOME_META = {
   description:
     'Nature Haven ที่พักอาศัยในสายไหม กรุงเทพฯ อาคาร NEST เลี้ยงสัตว์ได้ทุกชั้น ห้อง 25.2 ตร.ม. มีระเบียงส่วนตัว ค่าเช่าเริ่มต้น 6,900 บาท/เดือน',
   canonical: 'https://naturehaven-living.vercel.app/',
-  ogImage: 'https://naturehaven-living.vercel.app/og-image-v2.jpg',
   ogType: 'website',
   robots: 'index, follow',
 } as const;
@@ -53,7 +52,12 @@ function setArticleMeta(property: string, content: string | undefined): void {
   el.setAttribute('content', content);
 }
 
-function applyMeta({ title, description, canonical, ogImage, ogType = 'website', publishedTime, section, robots = 'index, follow' }: PageMeta): void {
+function applyMeta({ title, description, canonical, ogType = 'website', publishedTime, section, robots = 'index, follow' }: PageMeta): void {
+  const card = shareCards[new URL(canonical, HOME_META.canonical).pathname] ?? shareCards['/'];
+  const ogImage = new URL(card.image, HOME_META.canonical).href;
+  const imageAlt = 'Nature Haven — ' + card.label + ' (ภาพจำลองด้วย AI)';
+  setAttr('meta[property="og:image:alt"]', 'content', imageAlt);
+  setAttr('meta[name="twitter:image:alt"]', 'content', imageAlt);
   document.title = title;
   setAttr('meta[name="description"]', 'content', description);
   setAttr('meta[name="robots"]', 'content', robots);
@@ -77,13 +81,13 @@ function applyMeta({ title, description, canonical, ogImage, ogType = 'website',
  * effects run, so crawlers see the per-article title/description/canonical.
  */
 export default function usePageMeta(meta: PageMeta) {
-  const { title, description, canonical, ogImage, ogType, publishedTime, section, robots } = meta;
+  const { title, description, canonical, ogType, publishedTime, section, robots } = meta;
   useEffect(() => {
-    applyMeta({ title, description, canonical, ogImage, ogType, publishedTime, section, robots });
+    applyMeta({ title, description, canonical, ogType, publishedTime, section, robots });
     return () => {
       applyMeta(HOME_META);
     };
-  }, [title, description, canonical, ogImage, ogType, publishedTime, section, robots]);
+  }, [title, description, canonical, ogType, publishedTime, section, robots]);
 }
 
 /** Inject or update a JSON-LD block for the lifetime of the page. Pass null to skip.

@@ -55,7 +55,6 @@ const ArticleView: React.FC<ArticleViewProps> = ({ article, noindex = false }) =
     title: documentTitle(article, lang),
     description: article.excerpt[lang],
     canonical,
-    ogImage: `${PROPERTY.url}${article.hero}`,
     ogType: 'article',
     publishedTime: `${article.date}T00:00:00+07:00`,
     section: article.category.en,

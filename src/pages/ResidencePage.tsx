@@ -26,7 +26,6 @@ const ResidencePage: React.FC = () => {
     title: rp.metaTitle[lang],
     description: rp.metaDescription[lang],
     canonical,
-    ogImage: `${PROPERTY.url}/og-image-v2.jpg`,
   });
 
   return (

@@ -125,7 +125,6 @@ const LinksPage: React.FC = () => {
     title: 'Nature Haven — ช่องทางทั้งหมด',
     description: l.pageDescription[lang],
     canonical: `${PROPERTY.url}/links`,
-    ogImage: `${PROPERTY.url}/og-image-v2.jpg`,
     // A link hub has no content of its own — indexed, it showed up as a
     // second "Nature Haven" result under the homepage. Bios still work.
     robots: 'noindex, follow',

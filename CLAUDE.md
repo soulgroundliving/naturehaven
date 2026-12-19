@@ -205,7 +205,7 @@ The first real piece is **`room-fit`** (Design Notes #01, section 06): drag the 
 
 - `robots.txt` allows public pages and declares the sitemap. Do not reintroduce the former stealth block.
 - Public pages use `index, follow`; `/links` intentionally uses `noindex, follow`.
-- Social metadata uses `/og-image-v2.jpg`; `/og-image.jpg` redirects to it.
+- Social metadata uses `/share/v3/home.jpg`; `/og-image.jpg` redirects to it.
 - Thai + English copy mixed intentionally. `index.html` ships `<html lang="th">` (the default, and what the prerendered snapshots carry); `LanguageProvider` then keeps `document.documentElement.lang` on the active language so screen readers pick the right voice (WCAG 3.1.1) — the page-level `lang` lives there, not in components (a `lang` on an inline foreign-language passage is a separate, fine thing)
 - **SSG is live**: `npm run build` prerenders 18 public routes. `npm run test:seo` checks the sitemap and route schemas. `/places` embeds a safely serialized public feed snapshot, captured before createRoot replaces the prerendered DOM; the client refreshes the same feed without blanking its initial cards.
 

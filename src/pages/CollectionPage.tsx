@@ -27,11 +27,6 @@ const CollectionPage: React.FC = () => {
       : 'The Architectural Lookbook · Nature Haven',
     description: collection ? collection.essence[lang] : '',
     canonical,
-    ogImage: collection
-      ? collection.hero.startsWith('http')
-        ? collection.hero
-        : `${PROPERTY.url}${collection.hero}`
-      : undefined,
   });
 
   const jsonLd = useMemo(
